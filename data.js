@@ -149,13 +149,13 @@ window.PORTFOLIO = {
 
   // Lines chibi-you says when clicked (cycles in order).
   chibiLines: [
-    "Hey, I'm Reise! Thanks for stopping by.",
-    "Games are what got me into CS. The whole story is in About me.",
-    "Want to see how I got here? Check out Story so far, starting back in 2021.",
-    "Right now I'm playing HSR, Valorant and GTA VI. What are you playing?",
-    "I love to travel. Scroll down to Snapshots for a few favorite trips!",
-    "Someday I want to build game worlds people get lost in. My Roblox game is step one.",
-    "I'm looking for 2027 internships. Say hi in Contact & socials!"
+    "Oh, hey there! I'm Reise. Thanks so much for stopping by!",
+    "Fun fact: games are the reason I got into coding. I share more about that in About me!",
+    "If you're curious how I got here, Story so far walks through it all, starting in 2021.",
+    "Lately I've been playing HSR, Valorant and GTA VI. What have you been playing?",
+    "I love exploring new places! Scroll down to Snapshots to see a few of my favorite trips.",
+    "One day I'd love to build game worlds people get lost in. My Roblox game is a first step!",
+    "I'm on the lookout for 2027 internships. Feel free to say hi in Contact & socials!"
   ],
 
   // Tips from Pip, the companion drone in the corner.
