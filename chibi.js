@@ -7,14 +7,17 @@ window.CHIBI = (() => {
     jeans: '#2f5a9a', jeansSh: '#24477c', shoe: '#121418', eye: '#2a1810', blush: '#f29a9a'
   };
 
-  // Comma haircut, styled up: volume swept up and back, one comma-shaped lock on the forehead.
+  // Comma haircut: full fringe from a side part, swept across the forehead, ends curling in like commas.
   const hairBack = `
-    <path d="M46 104 C40 80 42 62 52 50 L150 50 C160 62 162 80 156 104 C150 96 148 88 146 80 L56 80 C54 88 52 96 46 104Z" fill="${C.hair}"/>`;
+    <path d="M46 104 C40 80 42 60 52 46 L150 46 C160 60 162 80 156 104 C152 96 150 88 148 80 L54 80 C52 88 50 96 46 104Z" fill="${C.hair}"/>`;
   const hairFront = `
-    <path d="M46 98 C38 64 52 30 84 16 C106 6 136 10 152 28 C166 44 164 72 156 98 C153 88 150 82 144 76 Q122 62 98 66 Q72 70 58 78 C53 84 49 90 46 98Z" fill="${C.hair}"/>
-    <path d="M58 70 C62 46 82 28 112 20 M74 64 C82 44 104 30 136 28 M96 62 C108 48 128 42 150 48" stroke="${C.hairHi}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <path d="M90 64 C72 70 66 82 72 92 C75 97 80 96 79 92 C75 84 80 74 98 66Z" fill="${C.hair}"/>
-    <path d="M86 70 C76 76 72 84 74 90" stroke="${C.hairHi}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    <path d="M44 100 C38 62 54 24 94 16 C128 10 160 30 162 66 C163 80 161 92 156 100
+             C154 92 151 88 147 87 C151 93 149 100 142 100 C145 92 141 84 133 80
+             Q127 74 121 72 Q112 80 100 83 L97 77 Q87 85 77 85 L75 79 Q67 85 63 92
+             C59 99 63 104 69 102 C61 107 52 103 52 95 C52 90 54 87 56 84
+             C51 90 47 95 44 100Z" fill="${C.hair}"/>
+    <path d="M122 26 C102 32 82 46 72 66 M130 32 C114 42 100 56 94 74 M124 28 C142 36 152 52 152 70" stroke="${C.hairHi}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M121 72 L124 44" stroke="${C.hairHi}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".7"/>`;
 
   const face = `
     <ellipse cx="44" cy="100" rx="9" ry="12" fill="${C.skin}"/>

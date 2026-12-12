@@ -92,6 +92,7 @@
   $('#foot').textContent = `© ${new Date().getFullYear()} ${D.name}`;
 
   // Show resume links only if the PDF is actually there.
+  $('#resumeNav').href = C.resume;
   const showResume = () => { $('#resumeTop').hidden = false; $('#resumeTop').href = C.resume; $('#resumeRow').hidden = false; document.querySelectorAll('.plain-resume').forEach(x => x.hidden = false); };
   if (C.resume) {
     if (location.protocol === 'file:') showResume();
@@ -169,13 +170,10 @@
     $('#game').hidden = on; $('#plain').hidden = !on;
     if (on) $('#plain').innerHTML = plainHTML();
     document.body.classList.toggle('is-plain', on);
-    $('#plainBtn').setAttribute('aria-pressed', on);
-    $('#plainBtn').textContent = on ? 'Portfolio' : 'Resume';
-    $('.links').hidden = on; $('#pipWrap').hidden = on;
+        $('.links').hidden = on; $('#pipWrap').hidden = on;
     if (location.hash !== (on ? '#plain' : '') && (on || location.hash === '#plain')) history.replaceState(null, '', on ? '#plain' : location.pathname);
     window.scrollTo(0, 0);
   };
-  $('#plainBtn').addEventListener('click', () => setPlain($('#plain').hidden));
   if (location.hash === '#plain') setPlain(true);
 
   // ---- warp ----

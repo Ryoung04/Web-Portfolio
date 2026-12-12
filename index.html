@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reise Young portfolio</title>
-<meta name="claude:search" content="A personal software engineering portfolio styled like a sci-fi gacha game, with a chibi cartoon of the owner and a small companion drone that gives tips. Projects are collectible character cards with star rarity, a warp button reveals a random project with an animation, and skills appear as a loadout panel. A plain resume view gives the same content as simple text.">
+<meta name="claude:search" content="A personal software engineering portfolio styled like a sci-fi gacha game, with a chibi cartoon of the owner and a small companion drone that gives tips. Projects are collectible character cards with star rarity, a warp button reveals a random project with an animation, and skills appear as a loadout panel.">
 <meta name="description" content="Reise Young, software engineer intern: projects, experience, skills and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
     <a href="#contact">Contact</a>
   </nav>
   <button class="ghost ach-btn" id="achBtn" aria-expanded="false" aria-controls="achPanel"><span aria-hidden="true">★</span> <span id="achCount">0/0</span><span class="sr"> achievements</span></button>
-  <button class="ghost" id="plainBtn" aria-pressed="false">Resume</button>
+  <a class="btn ghost" id="resumeNav" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
 </header>
 
 <main id="main">
@@ -57,7 +57,7 @@
             <a class="btn" href="#contact">Contact me</a>
             <a class="btn" id="resumeTop" href="resume.pdf" hidden>Resume (PDF)</a>
           </div>
-          <p class="hint">Warp reveals a random project. Everything is also listed below and in the Resume view.</p>
+          <p class="hint">Warp reveals a random project. Every project is also listed below.</p>
         </div>
 
         <article class="pcard" aria-label="Profile">

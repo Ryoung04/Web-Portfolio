@@ -120,7 +120,7 @@ window.PORTFOLIO = {
 
   // Tips from Pip, the companion drone in the corner.
   pipTips: [
-    "Hi, I'm Pip! Recruiters: the Resume button up top gives you the plain version.",
+    "Hi, I'm Pip! Recruiters: the Resume button up top opens Reise's resume as a PDF.",
     "Warp to reveal a random project. Every project is also in the collection below.",
     "Hover a project card to light it up, then open \"What I built\" for details.",
     "Click chibi Reise for a hello.",
