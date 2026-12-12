@@ -44,10 +44,10 @@
     const last = [events[0]?.created_at, repos[0]?.pushed_at].filter(Boolean).sort().at(-1);
     const active = new Set(recent.map(e => e.created_at.slice(0, 10))).size;
     const stats = [
-      ['Public repos', profile.public_repos],
-      commits ? ['Commits (30 days)', commits] : ['Pushes (30 days)', pushes],
-      ['Active days (30)', active],
-      ['Last activity', last ? ago(last) : '—']
+      ['Public Repos', profile.public_repos],
+      commits ? ['Commits (30 Days)', commits] : ['Pushes (30 Days)', pushes],
+      ['Active Days (30)', active],
+      ['Last Activity', last ? ago(last) : '—']
     ];
     $('#ghStats').innerHTML = stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
 

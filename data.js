@@ -5,14 +5,14 @@
 // ============================================================
 window.PORTFOLIO = {
   name: "Reise Young",
-  title: "Software engineer intern",
+  title: "Software Engineer Intern",
   tagline: "Full-stack developer who likes turning messy real-world data into tools people can trust: election software, accessibility maps and route planners.",
   // Optional: path to a photo or avatar image (e.g. "me.png"). Leave "" to show initials.
   avatar: "",
 
   // The "character card" in the hero. Fun labels, real facts.
   profile: {
-    path: "Full-stack",
+    path: "Full-Stack",
     school: "University of California, Irvine",
     degree: "B.S. Computer Science",
     graduation: "June 2028",
@@ -49,7 +49,7 @@ window.PORTFOLIO = {
       caseStudy: {
         page: "projects/beaconsd.html",
         headline: "Warning wheelchair users about sidewalk barriers, with every warning traced back to a city record.",
-        facts: [["2nd", "Place at SanD Hacks 2026"], ["670+", "Geolocated warnings"], ["3", "City data sources merged"], ["~25 h", "Built by a team of 3"]],
+        facts: [["2nd", "Place at SanD Hacks 2026"], ["670+", "Geolocated Warnings"], ["3", "City Data Sources Merged"], ["~25 h", "Built by a Team of 3"]],
         myRole: "Data & backend: city data imports, the shared record format, the Neon/PostGIS API, and branch-validated refreshes.",
         problem: [
           "Map apps don't tell you if a crossing is missing a curb ramp, if a sidewalk is closed for construction, or if a neighbor reported broken pavement. For a wheelchair user, any of these can turn a short trip into a dead end.",
@@ -70,14 +70,14 @@ window.PORTFOLIO = {
           ["Serve", "REST endpoints for map-area queries (paginated) and barriers near a route."]
         ],
         highlights: [
-          ["Safe data refreshes with database branches", "Each import runs on a temporary Neon branch. Counts are checked there, and production is only replaced once validation passes. Records that disappear from a source are marked outdated instead of deleted, expired permits are hidden, and every run is logged."],
-          ["Spatial queries that scale", "PostGIS indexes serve bounding-box queries for the visible map area with cursor pagination. A geography distance query (ST_DWithin) finds every barrier within 30 m of a planned route."],
-          ["Warn, don't pretend", "Curb-ramp data is intersection-level, so it doesn't say which corner is affected. Barriers are shown as warnings and never used to silently reroute, and a missing marker means no record, not no barrier."]
+          ["Safe Data Refreshes with Database Branches", "Each import runs on a temporary Neon branch. Counts are checked there, and production is only replaced once validation passes. Records that disappear from a source are marked outdated instead of deleted, expired permits are hidden, and every run is logged."],
+          ["Spatial Queries That Scale", "PostGIS indexes serve bounding-box queries for the visible map area with cursor pagination. A geography distance query (ST_DWithin) finds every barrier within 30 m of a planned route."],
+          ["Warn, Don't Pretend", "Curb-ramp data is intersection-level, so it doesn't say which corner is affected. Barriers are shown as warnings and never used to silently reroute, and a missing marker means no record, not no barrier."]
         ],
         sources: [
-          ["City accessibility inventory", "The city lists a curb-ramp deficit at this intersection", "Which corner, or that it's still missing today"],
-          ["Traffic-control permits", "A permitted traffic-control plan exists for these dates", "That the sidewalk is actually closed"],
-          ["311 reports", "A resident reported a sidewalk issue", "That it's verified, or that closed means repaired"]
+          ["City Accessibility Inventory", "The city lists a curb-ramp deficit at this intersection", "Which corner, or that it's still missing today"],
+          ["Traffic-Control Permits", "A permitted traffic-control plan exists for these dates", "That the sidewalk is actually closed"],
+          ["311 Reports", "A resident reported a sidewalk issue", "That it's verified, or that closed means repaired"]
         ],
         stack: ["Next.js 14", "TypeScript", "React", "MapLibre GL", "Neon Postgres", "PostGIS", "Neon branching", "Vitest"],
         // Add your own takeaways here to show a "What I learned" section.
@@ -144,36 +144,36 @@ window.PORTFOLIO = {
     { group: "Frameworks", items: ["React", "Next.js", "Node.js", "FoalTS", "Zustand", "Qt"] },
     { group: "Databases", items: ["PostgreSQL (PostGIS)", "SQLite"] },
     { group: "Tools", items: ["Git", "GitHub", "Vite", "Figma"] },
-    { group: "Concepts", items: ["REST APIs", "Auth & RBAC (TOTP 2FA)", "Geospatial queries", "Unit testing"] }
+    { group: "Concepts", items: ["REST APIs", "Auth & RBAC (TOTP 2FA)", "Geospatial Queries", "Unit Testing"] }
   ],
 
   // Lines chibi-you says when clicked (cycles in order).
   chibiLines: [
     "Oh, hey there! I'm Reise. Thanks so much for stopping by!",
-    "Fun fact: games are the reason I got into coding. I share more about that in About me!",
-    "If you're curious how I got here, Story so far walks through it all, starting in 2021.",
+    "Fun fact: games are the reason I got into coding. I share more about that in About Me!",
+    "If you're curious how I got here, Story So Far walks through it all, starting in 2021.",
     "Lately I've been playing HSR, Valorant and GTA VI. What have you been playing?",
     "I love exploring new places! Scroll down to Snapshots to see a few of my favorite trips.",
     "One day I'd love to build game worlds people get lost in. My Roblox game is a first step!",
-    "Thanks for hanging out! If you want to chat, come say hi in Contact & socials."
+    "Thanks for hanging out! If you want to chat, come say hi in Contact & Socials."
   ],
 
   // Tips from Pip, the companion drone in the corner.
   pipTips: [
     "Hi, I'm Pip! Recruiters: the Resume button up top opens Reise's resume as a PDF.",
     "Warp to reveal a random project. Every project is also in the collection below.",
-    "Hover a project card to light it up, then open \"What I built\" for details.",
+    "Hover a project card to light it up, then open \"What I Built\" for details.",
     "Click chibi Reise for a hello.",
     "There are achievements hidden around the page. Check the star counter up top."
   ],
 
   // "Story so far" timeline, oldest first. Set future: true for goals that haven't happened yet.
   journey: [
-    { when: "2021", title: "First line of code", text: "Took AP Computer Science in high school and wrote my first programs." },
-    { when: "Dec 2023", title: "First internship: MyCentrality", text: "Web Design Intern. Redesigned navigation flows that cut user steps by 40% and refactored 50+ pages in Figma with a team of 7." },
-    { when: "Jun 2026", title: "Full-stack at Electify", text: "Shipped TOTP two-factor auth, a live election observer portal, and configurable referendum thresholds across a FoalTS API and two React apps." },
-    { when: "Nov 2026", title: "2nd place at SanD Hacks", text: "Built the data pipeline and backend for BeaconSD, an accessibility map for wheelchair users, in about 25 hours." },
-    { when: "2027", title: "Next chapter", text: "Earning Security+ and AWS Cloud Practitioner, and building my first Roblox game.", future: true },
+    { when: "2021", title: "First Line of Code", text: "Took AP Computer Science in high school and wrote my first programs." },
+    { when: "Dec 2023", title: "First Internship: MyCentrality", text: "Web Design Intern. Redesigned navigation flows that cut user steps by 40% and refactored 50+ pages in Figma with a team of 7." },
+    { when: "Jun 2026", title: "Full-Stack at Electify", text: "Shipped TOTP two-factor auth, a live election observer portal, and configurable referendum thresholds across a FoalTS API and two React apps." },
+    { when: "Nov 2026", title: "2nd Place at SanD Hacks", text: "Built the data pipeline and backend for BeaconSD, an accessibility map for wheelchair users, in about 25 hours." },
+    { when: "2027", title: "Next Chapter", text: "Earning Security+ and AWS Cloud Practitioner, and building my first Roblox game.", future: true },
     { when: "Jun 2028", title: "B.S. Computer Science, UC Irvine", text: "Expected graduation.", future: true }
   ],
 
@@ -187,7 +187,7 @@ window.PORTFOLIO = {
       "Eventually I got curious about the other side of the screen: who builds these worlds, and how? That question is what pulled me into Computer Science. I want to be part of a team that makes games and help build worlds other people can lose themselves in, the same way I did."
     ],
     next: {
-      title: "Up next: my own Roblox game",
+      title: "Up Next: My Own Roblox Game",
       text: "A story-driven game I'm planning now. It's a side project to test myself on every part of what makes a game stick: gameplay that's fun to come back to, holding players' attention, and a story with characters people care about."
     }
   },
@@ -206,7 +206,7 @@ window.PORTFOLIO = {
     intro: "A few things I'm into when I'm away from the keyboard (or at least away from work).",
     interests: [
       { title: "Travel", img: "img/travel-aurora.jpg", alt: "Reise standing under the northern lights in a snowy forest", text: "Whether it's a quick in-state trip, a drive to the next state over, or a flight abroad, I'm always planning the next one." },
-      { title: "Friends and new people", img: "img/friends-bonfire.jpg", alt: "Reise with a big group of friends at a beach bonfire at night", text: "I enjoy meeting new people and spending time with friends." },
+      { title: "Friends and New People", img: "img/friends-bonfire.jpg", alt: "Reise with a big group of friends at a beach bonfire at night", text: "I enjoy meeting new people and spending time with friends." },
       { title: "Gaming", img: "img/gaming-omori.jpg", alt: "Drawing of the OMORI cast lying in a circle on the grass", text: "Gacha games for their stories and characters, and shooters, which I grew up playing." },
       { title: "Certifications", text: "Studying for CompTIA Security+ and AWS Certified Cloud Practitioner." }
     ]

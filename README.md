@@ -6,25 +6,25 @@ My personal portfolio, built with a gacha-game theme. I'm a Computer Science stu
 
 ![Portfolio preview](docs/preview.jpg)
 
-## What's inside
+## What's Inside
 
-- **Warp for a project.** Pull a random project like a gacha banner, rated 3★ to 5★. Every project is also listed in full below.
-- **About me and Currently.** Who I am, what got me into CS, and what I'm learning, playing and building right now.
-- **Story so far.** A timeline from my first AP Computer Science class in 2021 to graduation.
-- **Off the clock and Snapshots.** Travel, friends, games and certifications, plus an auto-sliding photo strip.
+- **Warp for a Project.** Pull a random project like a gacha banner, rated 3★ to 5★. Every project is also listed in full below.
+- **About Me and Currently.** Who I am, what got me into CS, and what I'm learning, playing and building right now.
+- **Story So Far.** A timeline from my first AP Computer Science class in 2021 to graduation.
+- **Off the Clock and Snapshots.** Travel, friends, games and certifications, plus an auto-sliding photo strip.
 - **Live from GitHub.** Recent pushes and active repos, pulled straight from the GitHub API.
-- **Project cards and case studies.** The BeaconSD case study (2nd place, SanD Hacks 2026) has its own page.
-- **Little extras.** A 2D chibi of me at my desk, a helper drone named Pip, and 7 hidden achievements to unlock.
+- **Project Cards and Case Studies.** The BeaconSD case study (2nd Place, SanD Hacks 2026) has its own page.
+- **Little Extras.** A 2D chibi of me at my desk, a helper drone named Pip, and 7 hidden achievements to unlock.
 
-## Built with
+## Built With
 
 Plain HTML, CSS and JavaScript, with no framework and no build step. The site is hosted on Vercel and deploys automatically from `main`.
 
 The site is designed to stay fast and accessible. It works with a keyboard and screen readers, respects reduced-motion settings, and has a plain view for quick reading.
 
-## Project structure
+## Project Structure
 
-| File | What it does |
+| File | What It Does |
 | --- | --- |
 | `data.js` | All the content: bio, projects, experience, skills, timeline, photos and contact links. **Edit this to update the site.** |
 | `app.js` | Renders the page from `data.js`, along with the warp animation, achievements and photo strip. |
@@ -35,7 +35,7 @@ The site is designed to stay fast and accessible. It works with a keyboard and s
 | `img/` | Photos. Location data is stripped before upload. |
 | `resume.pdf` | My resume, linked from the nav and contact section. |
 
-## Run it locally
+## Run It Locally
 
 ```bash
 git clone https://github.com/Ryoung04/Web-Portfolio.git

@@ -39,10 +39,10 @@
         <p class="sum">${esc(p.summary)}</p>
         <ul class="chips" aria-label="Tech stack">${p.stack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
         ${linkRow(p.links, p.caseStudy)}
-        <details><summary>What I built <span class="cnt">${p.details.length} highlights</span></summary><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></details>
+        <details><summary>What I Built <span class="cnt">${p.details.length} highlights</span></summary><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></details>
       </div>
     </article>`;
-  const linkRow = (l, cs) => { const a = []; if (cs?.page) a.push(`<a class="cs" href="${esc(cs.page)}">Case study</a>`); if (l?.devpost) a.push(`<a href="${esc(l.devpost)}" target="_blank" rel="noopener">Devpost</a>`); if (l?.repo) a.push(`<a href="${esc(l.repo)}" target="_blank" rel="noopener">GitHub</a>`); if (l?.demo) a.push(`<a href="${esc(l.demo)}" target="_blank" rel="noopener">Live demo</a>`); return a.length ? `<p class="plinks">${a.join('')}</p>` : ''; };
+  const linkRow = (l, cs) => { const a = []; if (cs?.page) a.push(`<a class="cs" href="${esc(cs.page)}">Case Study</a>`); if (l?.devpost) a.push(`<a href="${esc(l.devpost)}" target="_blank" rel="noopener">Devpost</a>`); if (l?.repo) a.push(`<a href="${esc(l.repo)}" target="_blank" rel="noopener">GitHub</a>`); if (l?.demo) a.push(`<a href="${esc(l.demo)}" target="_blank" rel="noopener">Live demo</a>`); return a.length ? `<p class="plinks">${a.join('')}</p>` : ''; };
 
   // ---- hero ----
   document.title = `${D.name} portfolio`;
@@ -161,13 +161,13 @@
 
   // ---- achievements ----
   const ACH = [
-    ['hi', 'Said hi', 'Talked to chibi Reise'],
-    ['pip', 'Made a friend', 'Asked Pip for a tip'],
-    ['first', 'First warp', 'Pulled your first project'],
-    ['five', 'Lucky star', 'Pulled a 5-star project'],
-    ['all', 'Full collection', 'Pulled every project'],
+    ['hi', 'Said Hi', 'Talked to chibi Reise'],
+    ['pip', 'Made a Friend', 'Asked Pip for a tip'],
+    ['first', 'First Warp', 'Pulled your first project'],
+    ['five', 'Lucky Star', 'Pulled a 5-star project'],
+    ['all', 'Full Collection', 'Pulled every project'],
     ['read', 'Researcher', 'Opened a project\'s details'],
-    ['explore', 'Explorer', 'Made it to Contact & socials']
+    ['explore', 'Explorer', 'Made it to Contact & Socials']
   ];
   const got = new Set(load('ry-ach', []));
   const drawAch = () => {
@@ -177,7 +177,7 @@
   function unlock(id) {
     if (got.has(id)) return; got.add(id); save('ry-ach', [...got]); drawAch();
     const a = ACH.find(x => x[0] === id); const t = document.createElement('div');
-    t.className = 'toast'; t.innerHTML = `<span class="medal" aria-hidden="true">★</span><span>Achievement unlocked<br><b>${esc(a[1])}</b></span>`;
+    t.className = 'toast'; t.innerHTML = `<span class="medal" aria-hidden="true">★</span><span>Achievement Unlocked<br><b>${esc(a[1])}</b></span>`;
     $('#toasts').append(t); setTimeout(() => t.classList.add('out'), 3200); setTimeout(() => t.remove(), 3700);
   }
   drawAch();
@@ -208,7 +208,7 @@
   const plainHTML = () => `<div>
     <h1>${esc(D.name)}</h1>
     <p>${esc(D.title)} · ${[C.email && `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`, C.github && `<a href="${esc(C.github)}">${esc(host(C.github))}</a>`, C.linkedin && `<a href="${esc(C.linkedin)}">${esc(host(C.linkedin))}</a>`].filter(Boolean).join(' · ')}</p>
-    <p class="plain-resume" ${$('#resumeRow')?.hidden === false ? '' : 'hidden'}><a href="${esc(C.resume)}">Download resume (PDF)</a></p>
+    <p class="plain-resume" ${$('#resumeRow')?.hidden === false ? '' : 'hidden'}><a href="${esc(C.resume)}">Download Resume (PDF)</a></p>
     <h2>Education</h2>
     <h3>${esc(P.school)} <span>Expected ${esc(P.graduation)}</span></h3>
     <p>${esc(P.degree)} · GPA ${esc(P.gpa)}</p><p>Coursework: ${esc(P.coursework.join(', '))}</p>
