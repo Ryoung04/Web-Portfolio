@@ -18,7 +18,7 @@ window.PORTFOLIO = {
     graduation: "June 2028",
     gpa: "3.61",
     coursework: ["Data Structures & Algorithms", "ML / Data Mining", "Operating Systems"],
-    status: "Open to 2027 internships" // edit or set to "" to hide
+    status: "" // edit or set to "" to hide
   },
 
   contact: {
@@ -155,7 +155,7 @@ window.PORTFOLIO = {
     "Lately I've been playing HSR, Valorant and GTA VI. What have you been playing?",
     "I love exploring new places! Scroll down to Snapshots to see a few of my favorite trips.",
     "One day I'd love to build game worlds people get lost in. My Roblox game is a first step!",
-    "I'm on the lookout for 2027 internships. Feel free to say hi in Contact & socials!"
+    "Thanks for hanging out! If you want to chat, come say hi in Contact & socials."
   ],
 
   // Tips from Pip, the companion drone in the corner.
@@ -173,7 +173,7 @@ window.PORTFOLIO = {
     { when: "Dec 2023", title: "First internship: MyCentrality", text: "Web Design Intern. Redesigned navigation flows that cut user steps by 40% and refactored 50+ pages in Figma with a team of 7." },
     { when: "Jun 2026", title: "Full-stack at Electify", text: "Shipped TOTP two-factor auth, a live election observer portal, and configurable referendum thresholds across a FoalTS API and two React apps." },
     { when: "Nov 2026", title: "2nd place at SanD Hacks", text: "Built the data pipeline and backend for BeaconSD, an accessibility map for wheelchair users, in about 25 hours." },
-    { when: "2027", title: "Next chapter", text: "Earning Security+ and AWS Cloud Practitioner, building my first Roblox game, and looking for a 2027 internship.", future: true },
+    { when: "2027", title: "Next chapter", text: "Earning Security+ and AWS Cloud Practitioner, and building my first Roblox game.", future: true },
     { when: "Jun 2028", title: "B.S. Computer Science, UC Irvine", text: "Expected graduation.", future: true }
   ],
 
@@ -196,7 +196,6 @@ window.PORTFOLIO = {
   currently: {
     updated: "Dec 2026",
     items: [
-      { label: "Looking for", text: "Software engineering internships for 2027" },
       { label: "Learning", text: "Getting more out of AI models for everyday tasks, and how AI works under the hood" },
       { label: "Playing", text: "Honkai: Star Rail, Valorant, GTA VI and Roblox" },
       { label: "Building", text: "This portfolio, one revamp at a time" }

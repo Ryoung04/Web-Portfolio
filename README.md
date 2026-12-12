@@ -2,7 +2,7 @@
 
 **Live site: [web-portfolio-ochre-beta.vercel.app](https://web-portfolio-ochre-beta.vercel.app)**
 
-My personal portfolio, built with a gacha-game theme. I'm a Computer Science student at UC Irvine (graduating June 2028) and a full-stack software engineer intern, looking for 2027 internships.
+My personal portfolio, built with a gacha-game theme. I'm a Computer Science student at UC Irvine (graduating June 2028) and a full-stack software engineer intern.
 
 ![Portfolio preview](docs/preview.jpg)
 
