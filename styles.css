@@ -425,3 +425,45 @@ body::after{opacity:.55;background:
 .ctas .btn{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);border-radius:0;padding-inline:26px;background:rgba(18,55,73,.85)}
 @media(max-width:860px){.rays{right:-40%;top:70%}}
 @media(prefers-reduced-motion:reduce){.rays{animation:none}}
+
+/* ===== Contact as a game "friend request" panel ===== */
+.contact{background:transparent;padding-block:clamp(48px,7vw,96px)}
+.contact .ct{position:relative;overflow:hidden;align-items:stretch;padding:clamp(24px,4vw,48px);border:1px solid rgba(143,184,255,.45);border-radius:8px;
+  background:radial-gradient(ellipse 60% 90% at 0% 0%,rgba(111,178,255,.35),transparent 60%),radial-gradient(ellipse 50% 80% at 100% 100%,rgba(242,210,122,.14),transparent 60%),linear-gradient(135deg,#123c86,#1f5fbf 55%,#173f8a);
+  box-shadow:0 0 0 1px rgba(10,34,48,.6),0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);--hc:var(--r5)}
+.contact .ct::before{content:"";position:absolute;right:-25%;top:-60%;width:80%;aspect-ratio:1;pointer-events:none;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000,transparent 65%);mask:radial-gradient(circle,#000,transparent 65%)}
+.contact .ct::after{content:"";position:absolute;inset:8px;pointer-events:none;background:
+  linear-gradient(var(--hc),var(--hc)) left top/18px 2px no-repeat,linear-gradient(var(--hc),var(--hc)) left top/2px 18px no-repeat,
+  linear-gradient(var(--hc),var(--hc)) right top/18px 2px no-repeat,linear-gradient(var(--hc),var(--hc)) right top/2px 18px no-repeat,
+  linear-gradient(var(--hc),var(--hc)) left bottom/18px 2px no-repeat,linear-gradient(var(--hc),var(--hc)) left bottom/2px 18px no-repeat,
+  linear-gradient(var(--hc),var(--hc)) right bottom/18px 2px no-repeat,linear-gradient(var(--hc),var(--hc)) right bottom/2px 18px no-repeat}
+.ct-left{display:block;position:relative}
+.contact .ct-lead{margin:0 0 22px;font-size:18px;max-width:46ch;color:#e3eeff}
+.player{display:flex;align-items:center;gap:14px;background:rgba(7,24,34,.45);border:1px solid rgba(255,255,255,.18);border-left:3px solid var(--r5);padding:12px 16px;max-width:380px}
+.player-pic{width:56px;height:56px;object-fit:cover;flex:none;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:var(--r5)}
+.contact .player p{margin:0;font-size:15px}
+.player-name{font:700 18px var(--head)!important;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.player-lv{font:600 12px Inter,sans-serif;background:var(--r5);color:#1b1606;padding:2px 8px;border-radius:999px}
+.player-status{color:#cfe0ff!important;display:flex;align-items:center;gap:8px}
+.online{width:9px;height:9px;border-radius:50%;background:#5fe0a0;box-shadow:0 0 8px #5fe0a0}
+.ct-list{position:relative;gap:12px;align-content:center}
+.ct-list li{position:relative;min-height:64px;padding:12px 18px 12px 12px;border-radius:0;background:rgba(7,24,34,.42);border:1px solid rgba(255,255,255,.16);
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);transition:background .2s ease,translate .2s ease,border-color .2s ease}
+.ct-list li:hover,.ct-list li:focus-within{background:rgba(7,24,34,.62);border-color:rgba(242,210,122,.7);translate:4px 0}
+.ct-name{gap:14px}
+.ct-name svg{width:40px;height:40px;padding:9px;border-radius:8px;background:rgba(255,255,255,.14);box-sizing:border-box}
+.ct-email .ct-name svg{background:linear-gradient(135deg,#f2d27a,#e0a94a);fill:#1b1606}
+.ct-linkedin .ct-name svg{background:#0a66c2}
+.ct-github .ct-name svg{background:#24292f}
+.ct-resume .ct-name svg{background:linear-gradient(135deg,#6fb2ff,#3d7fd6)}
+.ct-list b{font:600 17px var(--head);letter-spacing:.02em}
+.ct-list a,.ct-list .mail-btn{text-decoration:none;color:#e3eeff;font-weight:500}
+.ct-list li:not(.mail-row) a::after{content:"→";margin-left:10px;color:var(--r5);display:inline-block;transition:translate .2s ease}
+.ct-list li:hover a::after{translate:3px 0}
+.ct-list li:not(.mail-row) a::before{content:"";position:absolute;inset:0}
+.ct-list a:hover,.mail-btn:hover{text-decoration:underline}
+.ct-list .mail-row{clip-path:none}
+@media(prefers-reduced-motion:reduce){.ct-list li:hover,.ct-list li:focus-within{translate:none}}
+.contact .ct{overflow:visible}
+.contact .ct::before{right:0;top:0;width:55%;height:100%;aspect-ratio:auto;background:repeating-conic-gradient(from 180deg at 100% 0%,rgba(255,255,255,.07) 0 4deg,transparent 4deg 12deg);-webkit-mask:radial-gradient(circle at 100% 0%,#000,transparent 75%);mask:radial-gradient(circle at 100% 0%,#000,transparent 75%);border-top-right-radius:8px}
+.ct-list .mail-row{z-index:4}
