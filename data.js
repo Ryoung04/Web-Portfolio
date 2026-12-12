@@ -166,6 +166,20 @@ window.PORTFOLIO = {
   ],
 
   // About me: an intro line plus "side quest" cards. Add as many cards as you like.
+  // Your story, shown in the "About me" section with your photo.
+  story: {
+    photo: "img/reise.jpg",
+    photoAlt: "Reise sitting in a cozy café corner",
+    paragraphs: [
+      "Growing up, I was always deep in some game. Every time I played, it felt like stepping into another world, and I'd find myself genuinely connecting with the characters I was playing as.",
+      "Eventually I got curious about the other side of the screen: who builds these worlds, and how? That question is what pulled me into Computer Science. I want to be part of a team that makes games and help build worlds other people can lose themselves in, the same way I did."
+    ],
+    next: {
+      title: "Up next: my own Roblox game",
+      text: "A side project to test myself on every part of what makes a game stick: gameplay that's fun to come back to, holding players' attention, and a story with characters people care about."
+    }
+  },
+
   about: {
     intro: "A few things I'm into when I'm away from the keyboard (or at least away from work).",
     interests: [

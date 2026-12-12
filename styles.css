@@ -306,3 +306,14 @@ details[open] ul{border:1px solid color-mix(in srgb,var(--rc) 55%,var(--line));b
 .contact .mail-menu a{color:#0b2347;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
 .contact .mail-menu a:hover,.contact .mail-menu a:focus-visible{background:#e6efff}
 
+
+/* About me */
+.story-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:760px){.story-in{grid-template-columns:minmax(0,1fr)}.story-photo{max-width:360px}}
+.story-photo{margin:0;position:relative;border-radius:20px;padding:6px;background:linear-gradient(150deg,var(--r5),#3d7fd6 60%,var(--acc));box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.story-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:15px}
+.story-photo::after{content:"★★★★★";position:absolute;left:18px;bottom:16px;color:var(--r5);font-size:20px;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+#storyBody p{font-size:clamp(17px,1.5vw,19px);margin:0 0 16px;max-width:60ch}
+.next{margin-top:24px;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--r5);border-radius:14px;padding:18px 20px}
+.next h3{font-size:22px;color:var(--r5);margin-bottom:6px}
+.next p{margin:0!important;font-size:16px!important}

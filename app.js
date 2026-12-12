@@ -61,6 +61,12 @@
     ['Projects', D.projects.length], ['Coursework', P.coursework.join(', '), 1]
   ].filter(x => x[1] !== '' && x[1] != null).map(([k, v, w]) => `<div${w ? ' class="wide"' : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
 
+  const S = D.story;
+  if (S) {
+    if (S.photo) { $('#storyImg').src = S.photo; $('#storyImg').alt = S.photoAlt || ''; } else $('.story-photo').hidden = true;
+    $('#storyBody').innerHTML = (S.paragraphs || []).map(x => `<p>${esc(x)}</p>`).join('') +
+      (S.next ? `<div class="next"><h3>${esc(S.next.title)}</h3><p>${esc(S.next.text)}</p></div>` : '');
+  } else $('#story').hidden = true;
   const A = D.about || {};
   $('#aboutBody').innerHTML = (A.intro ? `<p class="about-intro">${esc(A.intro)}</p>` : '') +
     `<ul class="quests">${(A.interests || []).map(q => `<li><h3>${esc(q.title)}</h3><p>${esc(q.text)}</p></li>`).join('')}</ul>`;
