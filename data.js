@@ -195,7 +195,7 @@ window.PORTFOLIO = {
     interests: [
       { title: "Travel", img: "img/travel-aurora.jpg", alt: "Reise standing under the northern lights in a snowy forest", text: "Whether it's a quick in-state trip, a drive to the next state over, or a flight abroad, I'm always planning the next one." },
       { title: "Friends and new people", img: "img/friends-bonfire.jpg", alt: "Reise with a big group of friends at a beach bonfire at night", text: "I enjoy meeting new people and spending time with friends." },
-      { title: "Gaming", text: "Gacha games for their stories and characters, and shooters, which I grew up playing." },
+      { title: "Gaming", img: "img/gaming-omori.jpg", alt: "Drawing of the OMORI cast lying in a circle on the grass", text: "Gacha games for their stories and characters, and shooters, which I grew up playing." },
       { title: "Certifications", text: "Studying for CompTIA Security+ and AWS Certified Cloud Practitioner." },
       { title: "Music", text: "Back to playing violin and piano after a break." }
     ]

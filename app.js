@@ -80,9 +80,27 @@
   if (G.length) $('#aboutBody').insertAdjacentHTML('beforeend',
     `<div class="gal-head"><h3 id="galH">Snapshots</h3><div class="gal-nav"><button class="btn ghost sm" type="button" data-g="-1" aria-label="Previous photos">‹</button><button class="btn ghost sm" type="button" data-g="1" aria-label="Next photos">›</button></div></div>` +
     `<ul class="gallery" aria-labelledby="galH" tabindex="0">${G.map(g => `<li><figure><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy" decoding="async">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure></li>`).join('')}</ul>`);
-  document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => {
-    const s = $('.gallery'); s.scrollBy({ left: +b.dataset.g * s.clientWidth * 0.8, behavior: 'smooth' });
-  }));
+  const strip = $('.gallery');
+  const step = dir => {
+    if (!strip) return;
+    const li = strip.querySelector('li'); const w = li ? li.getBoundingClientRect().width + 14 : strip.clientWidth * 0.8;
+    const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+    if (dir > 0 && atEnd) strip.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (dir < 0 && strip.scrollLeft <= 4) strip.scrollTo({ left: strip.scrollWidth, behavior: 'smooth' });
+    else strip.scrollBy({ left: dir * w, behavior: 'smooth' });
+  };
+  document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => { step(+b.dataset.g); hold(8000); }));
+  // Auto-slide: one photo every 3.5s, right to left. Pauses on hover, focus, touch, when off screen,
+  // or when the visitor prefers reduced motion.
+  let paused = false, visible = false, resumeAt = 0;
+  const hold = ms => { resumeAt = Date.now() + ms; };
+  if (strip && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    ['mouseenter', 'focusin', 'touchstart'].forEach(e => strip.addEventListener(e, () => { paused = true; }, { passive: true }));
+    ['mouseleave', 'focusout'].forEach(e => strip.addEventListener(e, () => { paused = false; }));
+    strip.addEventListener('touchend', () => { paused = false; hold(6000); }, { passive: true });
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(strip);
+    setInterval(() => { if (visible && !paused && !document.hidden && Date.now() > resumeAt) step(1); }, 3500);
+  }
   if (!A.intro && !(A.interests || []).length) $('#about').hidden = true;
 
   // ---- collection ----
