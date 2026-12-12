@@ -193,11 +193,24 @@ window.PORTFOLIO = {
   about: {
     intro: "A few things I'm into when I'm away from the keyboard (or at least away from work).",
     interests: [
-      { title: "Travel", text: "Whether it's a quick in-state trip, a drive to the next state over, or a flight abroad, I'm always planning the next one." },
-      { title: "Friends and new people", text: "I enjoy meeting new people and spending time with friends." },
+      { title: "Travel", img: "img/travel-aurora.jpg", alt: "Reise standing under the northern lights in a snowy forest", text: "Whether it's a quick in-state trip, a drive to the next state over, or a flight abroad, I'm always planning the next one." },
+      { title: "Friends and new people", img: "img/friends-lajolla.jpg", alt: "Reise with four friends by the ocean", text: "I enjoy meeting new people and spending time with friends." },
       { title: "Gaming", text: "Gacha games for their stories and characters, and shooters, which I grew up playing." },
       { title: "Certifications", text: "Studying for CompTIA Security+ and AWS Certified Cloud Practitioner." },
       { title: "Music", text: "Back to playing violin and piano after a break." }
     ]
-  }
+  },
+
+  // Photo strip under "Off the clock". Add or remove entries freely.
+  gallery: [
+    { src: "img/g-marinabay.jpg", alt: "Reise on a rooftop looking out at Marina Bay Sands", caption: "Marina Bay, Singapore" },
+    { src: "img/g-hike.jpg", alt: "Reise and friends at a lookout over a quarry lake", caption: "Hiking with friends" },
+    { src: "img/g-husky.jpg", alt: "Reise in snow gear taking a selfie with a husky", caption: "Made a friend in the snow" },
+    { src: "img/g-overlook.jpg", alt: "Reise in a UC Irvine hoodie at a city overlook", caption: "Repping UCI abroad" },
+    { src: "img/g-sushi.jpg", alt: "Reise and friends at a sushi dinner", caption: "Sushi night" },
+    { src: "img/g-garden.jpg", alt: "Reise walking under a leafy garden archway", caption: "Garden walk" },
+    { src: "img/g-train.jpg", alt: "Reise sitting on a train with a backpack", caption: "On the way to the next stop" },
+    { src: "img/g-cafe.jpg", alt: "Reise and five friends in a café", caption: "Café crew" },
+    { src: "img/g-coast.jpg", alt: "Reise sitting on boulders by the sea", caption: "Sitting on the rocks by the sea" }
+  ]
 };
