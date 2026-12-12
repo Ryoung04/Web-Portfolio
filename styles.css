@@ -365,3 +365,63 @@ details[open] ul{border:1px solid color-mix(in srgb,var(--rc) 55%,var(--line));b
 .now dd{margin:0;color:var(--mute)}
 @media(max-width:520px){.now dl>div{grid-template-columns:1fr;gap:0}}
 @media(prefers-reduced-motion:reduce){.now-dot{animation:none}}
+
+/* ===== Gacha game skin ===== */
+/* Fixed cosmic backdrop behind every section */
+body{background:#071822}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:
+  radial-gradient(ellipse 60% 45% at 85% 10%,rgba(61,127,214,.30),transparent 70%),
+  radial-gradient(ellipse 50% 40% at 8% 60%,rgba(40,170,200,.16),transparent 70%),
+  radial-gradient(ellipse 70% 50% at 60% 110%,rgba(90,90,220,.22),transparent 70%),
+  linear-gradient(180deg,#071822,#0a2230 50%,#081a2a)}
+body::after{opacity:.55;background:
+  radial-gradient(circle at 20% 30%,rgba(232,241,244,.9) .6px,transparent 1.4px) 0 0/90px 90px,
+  radial-gradient(circle at 70% 80%,rgba(232,241,244,.7) .5px,transparent 1.2px) 0 0/140px 140px,
+  radial-gradient(circle at 50% 50%,rgba(143,184,255,.8) .8px,transparent 1.6px) 30px 60px/220px 220px,
+  linear-gradient(30deg,transparent 49.6%,rgba(111,178,255,.05) 50%,transparent 50.4%) 0 0/64px 37px,
+  linear-gradient(-30deg,transparent 49.6%,rgba(111,178,255,.05) 50%,transparent 50.4%) 0 0/64px 37px}
+.hero{background:transparent}
+.story,.collection,.loadout{background:transparent}
+.about,.journey,.log{background:linear-gradient(180deg,rgba(14,44,61,.55),rgba(14,44,61,.35))}
+.band:not(.hero):not(.contact){position:relative}
+.band:not(.hero):not(.contact)::before{content:"";position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(111,178,255,.45) 20%,rgba(242,210,122,.6) 50%,rgba(111,178,255,.45) 80%,transparent)}
+.jt .dot{box-shadow:0 0 0 5px #0c2638}
+.jt .future .dot{background:#0c2638}
+.nav{background:rgba(7,24,34,.82)}
+
+/* Section eyebrows, like game menu labels */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:600 13px var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.eyebrow::before{content:"";width:9px;height:9px;rotate:45deg;background:var(--r5);box-shadow:0 0 10px rgba(242,210,122,.7)}
+.eyebrow::after{content:"";flex:0 1 120px;height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
+.contact .eyebrow{color:#dce9ff}
+.contact .eyebrow::after{background:linear-gradient(90deg,#dce9ff,transparent)}
+
+/* HUD corner brackets on panels */
+.pcard,.card,.group,.quests li,.now,.next{position:relative;--hc:color-mix(in srgb,var(--acc) 70%,transparent)}
+.card{--hc:var(--rc)}
+.card::after,.group::after,.quests li::after,.now::after,.next::after,.banner::after{content:"";position:absolute;inset:5px;pointer-events:none;z-index:2;opacity:.8;background:
+  linear-gradient(var(--hc),var(--hc)) left top/14px 2px no-repeat,linear-gradient(var(--hc),var(--hc)) left top/2px 14px no-repeat,
+  linear-gradient(var(--hc),var(--hc)) right top/14px 2px no-repeat,linear-gradient(var(--hc),var(--hc)) right top/2px 14px no-repeat,
+  linear-gradient(var(--hc),var(--hc)) left bottom/14px 2px no-repeat,linear-gradient(var(--hc),var(--hc)) left bottom/2px 14px no-repeat,
+  linear-gradient(var(--hc),var(--hc)) right bottom/14px 2px no-repeat,linear-gradient(var(--hc),var(--hc)) right bottom/2px 14px no-repeat}
+.card,.group,.quests li,.next,.now{background-color:rgba(10,34,48,.78)}
+
+/* Hero as a limited event banner */
+.banner{position:relative;padding:clamp(20px,3vw,40px);background:linear-gradient(120deg,rgba(10,34,48,.75),rgba(18,55,73,.35) 55%,rgba(31,95,191,.18));border:1px solid rgba(111,178,255,.28);border-radius:6px;--hc:var(--r5)}
+.banner::after{inset:8px}
+.bn-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.bn-type,.bn-up{font:600 12px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px}
+.bn-type{background:linear-gradient(90deg,#1f5fbf,#3d7fd6);color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);padding-right:18px}
+.bn-up{background:var(--r5);color:#1b1606;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%);padding-left:16px}
+.bn-end{margin:18px 0 0;font:600 14px var(--head);letter-spacing:.06em;color:var(--ink);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bn-end span{color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:12px;border:1px solid var(--line);padding:4px 8px}
+.rays{position:absolute;right:-10%;top:50%;width:min(1100px,110vw);aspect-ratio:1;translate:0 -50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(143,184,255,.10) 0 6deg,transparent 6deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%);animation:raySpin 90s linear infinite}
+@keyframes raySpin{to{rotate:360deg}}
+.warp{position:relative;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);border-radius:0;padding-inline:26px;box-shadow:none;background:linear-gradient(180deg,#f7de9a,var(--r5))}
+.warp:hover{background:linear-gradient(180deg,#fff0c4,#f7de9a)}
+.ctas .btn{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);border-radius:0;padding-inline:26px;background:rgba(18,55,73,.85)}
+@media(max-width:860px){.rays{right:-40%;top:70%}}
+@media(prefers-reduced-motion:reduce){.rays{animation:none}}
