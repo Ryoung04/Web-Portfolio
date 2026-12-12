@@ -165,6 +165,16 @@ window.PORTFOLIO = {
     "There are achievements hidden around the page. Check the star counter up top."
   ],
 
+  // "Story so far" timeline, oldest first. Set future: true for goals that haven't happened yet.
+  journey: [
+    { when: "2021", title: "First line of code", text: "Took AP Computer Science in high school and wrote my first programs." },
+    { when: "Dec 2023", title: "First internship: MyCentrality", text: "Web Design Intern. Redesigned navigation flows that cut user steps by 40% and refactored 50+ pages in Figma with a team of 7." },
+    { when: "Jun 2026", title: "Full-stack at Electify", text: "Shipped TOTP two-factor auth, a live election observer portal, and configurable referendum thresholds across a FoalTS API and two React apps." },
+    { when: "Nov 2026", title: "2nd place at SanD Hacks", text: "Built the data pipeline and backend for BeaconSD, an accessibility map for wheelchair users, in about 25 hours." },
+    { when: "2027", title: "Next chapter", text: "Earning Security+ and AWS Cloud Practitioner, building my first Roblox game, and looking for a 2027 internship.", future: true },
+    { when: "Jun 2028", title: "B.S. Computer Science, UC Irvine", text: "Expected graduation.", future: true }
+  ],
+
   // About me: an intro line plus "side quest" cards. Add as many cards as you like.
   // Your story, shown in the "About me" section with your photo.
   story: {

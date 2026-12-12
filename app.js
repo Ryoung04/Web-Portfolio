@@ -67,6 +67,12 @@
     $('#storyBody').innerHTML = (S.paragraphs || []).map(x => `<p>${esc(x)}</p>`).join('') +
       (S.next ? `<div class="next"><h3>${esc(S.next.title)}</h3><p>${esc(S.next.text)}</p></div>` : '');
   } else $('#story').hidden = true;
+  if (D.journey?.length) $('#jt').style.setProperty('--n', D.journey.length);
+  if (D.journey?.length) $('#jt').innerHTML = D.journey.map((j, i) => `
+    <li class="${j.future ? 'future' : ''}"><span class="dot" aria-hidden="true">${j.future ? '' : '★'}</span>
+      <p class="jw">${esc(j.when)}${j.future ? ' <span class="soon">Upcoming</span>' : ''}</p>
+      <h3>${esc(j.title)}</h3><p class="jx">${esc(j.text)}</p></li>`).join('');
+  else $('#journey').hidden = true;
   const A = D.about || {};
   $('#aboutBody').innerHTML = (A.intro ? `<p class="about-intro">${esc(A.intro)}</p>` : '') +
     `<ul class="quests">${(A.interests || []).map(q => `<li><h3>${esc(q.title)}</h3><p>${esc(q.text)}</p></li>`).join('')}</ul>`;
