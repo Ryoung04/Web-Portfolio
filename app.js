@@ -93,11 +93,28 @@
   };
   const row = (k, label, href, text, extra = '') => `<li${extra}><span class="ct-name"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><b>${label}</b></span><a href="${esc(href)}"${k === 'email' ? '' : ' target="_blank" rel="noopener"'}>${esc(text)}</a></li>`;
   const rows = [];
-  if (C.email) rows.push(row('email', 'Email', 'mailto:' + C.email, C.email));
+  if (C.email) {
+    const to = encodeURIComponent(C.email);
+    rows.push(`<li class="mail-row"><span class="ct-name"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.email}</svg><b>Email</b></span>
+      <button class="mail-btn" id="mailBtn" aria-expanded="false" aria-controls="mailMenu">${esc(C.email)}</button>
+      <div class="mail-menu" id="mailMenu" hidden>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${to}" target="_blank" rel="noopener">Gmail</a>
+        <a href="https://outlook.office.com/mail/deeplink/compose?to=${to}" target="_blank" rel="noopener">Outlook</a>
+        <a href="mailto:${esc(C.email)}">Default mail app</a>
+      </div></li>`);
+  }
   if (C.linkedin) rows.push(row('linkedin', 'LinkedIn', C.linkedin, host(C.linkedin)));
   if (C.github) rows.push(row('github', 'GitHub', C.github, host(C.github)));
   rows.push(row('resume', 'Resume', C.resume, 'View PDF', ' id="resumeRow" hidden'));
   $('#ctList').innerHTML = rows.join('');
+  if ($('#mailBtn')) {
+    const mb = $('#mailBtn'), mm = $('#mailMenu');
+    const setMail = open => { mm.hidden = !open; mb.setAttribute('aria-expanded', open); };
+    mb.addEventListener('click', e => { e.stopPropagation(); setMail(mm.hidden); });
+    mm.addEventListener('click', () => setMail(false));
+    document.addEventListener('click', e => { if (!e.target.closest('.mail-row')) setMail(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { setMail(false); mb.focus(); } });
+  }
   $('#foot').textContent = `© ${new Date().getFullYear()} ${D.name}`;
 
   // Show resume links only if the PDF is actually there.
