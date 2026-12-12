@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reise Young portfolio</title>
+<meta name="claude:search" content="A personal software engineering portfolio styled like a sci-fi gacha game. Projects are collectible character cards with star rarity, a warp button reveals a random project with an animation, and skills appear as a loadout panel. A plain resume view gives the same content as simple text.">
+<meta name="description" content="Reise Young, software engineer intern: projects, experience, skills and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top" id="brand">Reise Young</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#collection">Projects</a>
+    <a href="#log">Experience</a>
+    <a href="#loadout">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="ghost" id="plainBtn" aria-pressed="false">Plain resume view</button>
+</header>
+
+<main id="main">
+  <!-- GAME VIEW -->
+  <div id="game">
+    <section class="hero band" id="top">
+      <svg class="sky" aria-hidden="true" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="planet" cx="35%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#2f7c8c"/><stop offset="1" stop-color="#0c2c3a"/>
+          </radialGradient>
+          <linearGradient id="ring" x1="0" x2="1"><stop offset="0" stop-color="#ff8a6b" stop-opacity=".1"/><stop offset=".5" stop-color="#ff8a6b" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a6b" stop-opacity=".1"/></linearGradient>
+        </defs>
+        <g id="stars"></g>
+        <circle cx="1020" cy="610" r="300" fill="url(#planet)"/>
+        <path d="M1020 310a300 300 0 0 1 0 600" fill="#071820" opacity=".55"/>
+        <ellipse cx="1020" cy="610" rx="470" ry="70" fill="none" stroke="url(#ring)" stroke-width="3" transform="rotate(-14 1020 610)"/>
+        <ellipse cx="600" cy="360" rx="560" ry="250" fill="none" stroke="#e8f1f4" stroke-opacity=".07" stroke-dasharray="2 10"/>
+        <ellipse cx="600" cy="360" rx="420" ry="180" fill="none" stroke="#e8f1f4" stroke-opacity=".06"/>
+        <circle cx="180" cy="130" r="26" fill="#f2d27a" opacity=".85"/>
+        <circle cx="172" cy="124" r="26" fill="#0a2230" opacity=".6"/>
+      </svg>
+
+      <div class="hero-in">
+        <div class="intro">
+          <p class="kicker" id="title"></p>
+          <h1 id="name"></h1>
+          <p class="tag" id="tagline"></p>
+          <div class="ctas">
+            <button class="warp" id="warpBtn"><span class="spark" aria-hidden="true"></span>Warp for a project</button>
+            <a class="btn" href="#contact">Contact me</a>
+            <a class="btn" id="resumeTop" href="resume.pdf" hidden>Resume (PDF)</a>
+          </div>
+          <p class="hint">Warp reveals a random project. Everything is also listed below and in the plain resume view.</p>
+        </div>
+
+        <article class="pcard" aria-label="Profile">
+          <div class="pc-top">
+            <div class="avatar" id="avatar" aria-hidden="true"></div>
+            <div>
+              <p class="stars5" aria-label="5 star">★★★★★</p>
+              <h2 id="pcName"></h2>
+              <p class="path" id="pcPath"></p>
+            </div>
+          </div>
+          <dl class="stats" id="stats"></dl>
+          <p class="status" id="status"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band about" id="about" aria-labelledby="aboutH">
+      <div class="wrap">
+        <h2 id="aboutH">About</h2>
+        <div id="aboutBody" class="about-body"></div>
+      </div>
+    </section>
+
+    <section class="band collection" id="collection" aria-labelledby="colH">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="colH">Project collection</h2>
+          <p id="colCount"></p>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <section class="band log" id="log" aria-labelledby="logH">
+      <div class="wrap">
+        <h2 id="logH">Mission log</h2>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section class="band loadout" id="loadout" aria-labelledby="loH">
+      <div class="wrap">
+        <h2 id="loH">Loadout</h2>
+        <div class="groups" id="groups"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PLAIN VIEW: same data, no game styling -->
+  <div id="plain" class="plain" hidden></div>
+
+  <section class="band contact" id="contact" aria-labelledby="ctH">
+    <div class="wrap ct">
+      <div>
+        <h2 id="ctH">Let's talk</h2>
+        <p>I'm looking for software engineering internships. The fastest way to reach me is email.</p>
+      </div>
+      <ul class="ct-list" id="ctList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot band"><p id="foot"></p></footer>
+
+<!-- Warp overlay -->
+<div class="warp-ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="streaks" aria-hidden="true"></div>
+  <div class="ov-in">
+    <h2 id="ovTitle" class="sr">Warp result</h2>
+    <div id="ovCard"></div>
+    <div class="ov-actions">
+      <button class="warp" id="againBtn">Warp again</button>
+      <button class="ghost" id="closeBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
