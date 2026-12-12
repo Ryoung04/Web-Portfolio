@@ -99,7 +99,7 @@ window.CHIBI = (() => {
   const reise = () => {
     const rays = Array.from({length: 12}, (_, k) => { const a = k * Math.PI / 6, x = 222 + Math.cos(a) * 60, y = 102 + Math.sin(a) * 60; return `<path d="M222 102 L${(x - Math.sin(a) * 5).toFixed(1)} ${(y + Math.cos(a) * 5).toFixed(1)} L${(x + Math.sin(a) * 5).toFixed(1)} ${(y - Math.cos(a) * 5).toFixed(1)}Z"/>`; }).join('');
     return `
-    <svg class="chibi scene" viewBox="0 -26 364 266" role="img" aria-label="Cartoon of Reise at a desk playing a gacha game on a PC">
+    <svg class="chibi scene" viewBox="0 -74 364 314" role="img" aria-label="Cartoon of Reise at a desk playing a gacha game on a PC">
       <defs>
         <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a7a"/><stop offset="1" stop-color="#0b1f45"/></linearGradient>
         <clipPath id="scrClip"><rect x="176" y="66" width="92" height="72" rx="3"/></clipPath>

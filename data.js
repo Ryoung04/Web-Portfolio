@@ -44,7 +44,45 @@ window.PORTFOLIO = {
         "Designed a REST API on Neon PostgreSQL with PostGIS spatial indexes that serves paginated map-area queries and flags barriers within 30 m of a planned route.",
         "Made data refreshes safe: each import runs on a temporary database branch and only replaces production after passing validation, with stale records marked and every run logged."
       ],
-      links: { devpost: "https://devpost.com/software/beacon-sd", repo: "", demo: "" }
+      links: { devpost: "https://devpost.com/software/beacon-sd", repo: "https://github.com/Ryoung04/SanD-Hackathon-Project", demo: "" },
+      // Case-study page (projects/beaconsd.html). Delete this block to hide the page link.
+      caseStudy: {
+        page: "projects/beaconsd.html",
+        headline: "Warning wheelchair users about sidewalk barriers, with every warning traced back to a city record.",
+        facts: [["2nd", "Place at SanD Hacks 2026"], ["670+", "Geolocated warnings"], ["3", "City data sources merged"], ["~25 h", "Built by a team of 3"]],
+        myRole: "Data & backend: city data imports, the shared record format, the Neon/PostGIS API, and branch-validated refreshes.",
+        problem: [
+          "Map apps don't tell you if a crossing is missing a curb ramp, if a sidewalk is closed for construction, or if a neighbor reported broken pavement. For a wheelchair user, any of these can turn a short trip into a dead end.",
+          "San Diego publishes much of this, but it's spread across three systems with different formats, dates and levels of reliability. BeaconSD puts them on one map and is honest about what each record does and doesn't prove."
+        ],
+        built: [
+          "One map of potential barriers from the city's accessibility inventory, active traffic-control permits and 311 reports.",
+          "Every warning shows its publisher, source date, a link to the original record and its verification status.",
+          "Route warnings: plan a pedestrian route and see barriers within 30 m of it, labeled as approximate.",
+          "A trust panel per source with current vs. outdated counts and the last refresh time.",
+          "Extras from teammates: an AI evidence brief that cites every claim, read-aloud for on-screen text, and a 3D map."
+        ],
+        pipeline: [
+          ["Import", "Scripts pull the city's ArcGIS layers, permits and the 311 export for the downtown study area."],
+          ["Normalize", "Each record becomes one shared observation format with a stable ID, GeoJSON geometry, source link, dates and status."],
+          ["Validate", "Records are checked before saving. AI or community records can never be stored as confirmed."],
+          ["Store", "Neon Postgres with PostGIS spatial indexes."],
+          ["Serve", "REST endpoints for map-area queries (paginated) and barriers near a route."]
+        ],
+        highlights: [
+          ["Safe data refreshes with database branches", "Each import runs on a temporary Neon branch. Counts are checked there, and production is only replaced once validation passes. Records that disappear from a source are marked outdated instead of deleted, expired permits are hidden, and every run is logged."],
+          ["Spatial queries that scale", "PostGIS indexes serve bounding-box queries for the visible map area with cursor pagination. A geography distance query (ST_DWithin) finds every barrier within 30 m of a planned route."],
+          ["Warn, don't pretend", "Curb-ramp data is intersection-level, so it doesn't say which corner is affected. Barriers are shown as warnings and never used to silently reroute, and a missing marker means no record, not no barrier."]
+        ],
+        sources: [
+          ["City accessibility inventory", "The city lists a curb-ramp deficit at this intersection", "Which corner, or that it's still missing today"],
+          ["Traffic-control permits", "A permitted traffic-control plan exists for these dates", "That the sidewalk is actually closed"],
+          ["311 reports", "A resident reported a sidewalk issue", "That it's verified, or that closed means repaired"]
+        ],
+        stack: ["Next.js 14", "TypeScript", "React", "MapLibre GL", "Neon Postgres", "PostGIS", "Neon branching", "Vitest"],
+        // Add your own takeaways here to show a "What I learned" section.
+        learned: []
+      }
     },
     {
       id: "ballot",
