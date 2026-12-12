@@ -109,6 +109,24 @@ window.PORTFOLIO = {
     { group: "Concepts", items: ["REST APIs", "Auth & RBAC (TOTP 2FA)", "Geospatial queries", "Unit testing"] }
   ],
 
+  // Lines chibi-you says when clicked (cycles in order).
+  chibiLines: [
+    "Hey! I'm Reise. Thanks for stopping by!",
+    "BeaconSD took 2nd place at the SanD Hackathon. Try pulling it from the warp!",
+    "Last summer I shipped 2FA and a live election dashboard at Electify.",
+    "I'm a CS student at UC Irvine, graduating in 2028.",
+    "Looking for 2027 internships. My email is at the bottom!"
+  ],
+
+  // Tips from Pip, the companion drone in the corner.
+  pipTips: [
+    "Hi, I'm Pip! Recruiters: the Resume button up top gives you the plain version.",
+    "Warp to reveal a random project. Every project is also in the collection below.",
+    "Hover a project card to light it up, then open \"What I built\" for details.",
+    "Click chibi Reise for a hello.",
+    "There are achievements hidden around the page. Check the star counter up top."
+  ],
+
   // Optional "about me" lines for the personal side. Add as many as you like.
   about: [
     "I'm a CS student at UC Irvine who enjoys the whole stack, from schema migrations to the pixel-level feel of a drag preview.",

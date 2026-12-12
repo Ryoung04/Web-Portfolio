@@ -53,6 +53,7 @@
   $('#pcName').textContent = D.name;
   $('#pcPath').textContent = `Path: ${D.profile.path}`;
   $('#status').textContent = D.profile.status || '';
+  $('#lv').textContent = `UCI '${String(D.profile.graduation).slice(-2)}`;
   if (D.avatar) { const img = new Image(); img.src = D.avatar; img.alt = ''; $('#avatar').append(img); } else $('#avatar').textContent = initials;
   const P = D.profile;
   $('#stats').innerHTML = [
@@ -97,6 +98,58 @@
     else fetch(C.resume, {method: 'HEAD'}).then(r => { if (r.ok && !/text\/html/.test(r.headers.get('content-type') || '')) showResume(); }).catch(() => {});
   }
 
+
+  // ---- storage helpers (optional; the site works without them) ----
+  function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+
+  // ---- achievements ----
+  const ACH = [
+    ['hi', 'Said hi', 'Talked to chibi Reise'],
+    ['pip', 'Made a friend', 'Asked Pip for a tip'],
+    ['first', 'First warp', 'Pulled your first project'],
+    ['five', 'Lucky star', 'Pulled a 5-star project'],
+    ['all', 'Full collection', 'Pulled every project'],
+    ['read', 'Researcher', 'Opened a project\'s details'],
+    ['explore', 'Explorer', 'Made it to Contact & socials']
+  ];
+  const got = new Set(load('ry-ach', []));
+  const drawAch = () => {
+    $('#achCount').textContent = `${got.size}/${ACH.length}`;
+    $('#achList').innerHTML = ACH.map(([id, t, d]) => `<li class="${got.has(id) ? 'on' : ''}"><span class="medal" aria-hidden="true">★</span><span><b>${got.has(id) ? esc(t) : '???'}</b><br>${got.has(id) ? esc(d) : 'Keep exploring'}</span></li>`).join('');
+  };
+  function unlock(id) {
+    if (got.has(id)) return; got.add(id); save('ry-ach', [...got]); drawAch();
+    const a = ACH.find(x => x[0] === id); const t = document.createElement('div');
+    t.className = 'toast'; t.innerHTML = `<span class="medal" aria-hidden="true">★</span><span>Achievement unlocked<br><b>${esc(a[1])}</b></span>`;
+    $('#toasts').append(t); setTimeout(() => t.classList.add('out'), 3200); setTimeout(() => t.remove(), 3700);
+  }
+  drawAch();
+  $('#achBtn').addEventListener('click', e => { e.stopPropagation(); const p = $('#achPanel'); p.hidden = !p.hidden; $('#achBtn').setAttribute('aria-expanded', !p.hidden); });
+  document.addEventListener('click', e => { if (!e.target.closest('#achPanel')) { $('#achPanel').hidden = true; $('#achBtn').setAttribute('aria-expanded', false); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#achPanel').hidden) { $('#achPanel').hidden = true; $('#achBtn').focus(); } });
+  document.addEventListener('toggle', e => { if (e.target.matches?.('details') && e.target.open) unlock('read'); }, true);
+  { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { unlock('explore'); io.disconnect(); } }, {threshold: .4}); io.observe($('#contact')); }
+
+  // ---- chibi Reise ----
+  const K = window.CHIBI;
+  if (K) {
+    $('#chibiBtn').innerHTML = K.reise('peace');
+    $('#ctChibi').innerHTML = K.reise('wave');
+    let li = 0, bt;
+    $('#chibiBtn').addEventListener('click', () => {
+      const b = $('#bubble'); b.textContent = D.chibiLines[li++ % D.chibiLines.length]; b.classList.add('show');
+      const c = $('#chibiBtn'); c.classList.remove('jump'); void c.offsetWidth; c.classList.add('jump');
+      clearTimeout(bt); bt = setTimeout(() => b.classList.remove('show'), 4500); unlock('hi');
+    });
+    // Pip
+    $('#pipBtn').innerHTML = K.pip();
+    let ti = 0, pt;
+    const say = txt => { const s2 = $('#pipSay'); s2.textContent = txt; s2.hidden = false; clearTimeout(pt); pt = setTimeout(() => s2.hidden = true, 6000); };
+    $('#pipBtn').addEventListener('click', () => { say(D.pipTips[ti++ % D.pipTips.length]); unlock('pip'); });
+    if (!load('ry-pip', false)) setTimeout(() => { say(D.pipTips[ti++]); save('ry-pip', true); }, 2500);
+  }
+
   // ---- plain resume view ----
   const plainHTML = () => `<div>
     <h1>${esc(D.name)}</h1>
@@ -118,7 +171,7 @@
     document.body.classList.toggle('is-plain', on);
     $('#plainBtn').setAttribute('aria-pressed', on);
     $('#plainBtn').textContent = on ? 'Portfolio' : 'Resume';
-    $('.links').hidden = on;
+    $('.links').hidden = on; $('#pipWrap').hidden = on;
     if (location.hash !== (on ? '#plain' : '') && (on || location.hash === '#plain')) history.replaceState(null, '', on ? '#plain' : location.pathname);
     window.scrollTo(0, 0);
   };
@@ -126,13 +179,17 @@
   if (location.hash === '#plain') setPlain(true);
 
   // ---- warp ----
-  const ov = $('#ov'); let lastFocus, bag = [];
+  const ov = $('#ov'); let lastFocus, bag = [], pulls = 0;
+  const seen = new Set(load('ry-seen', []));
   const pull = () => {
     if (!bag.length) bag = [...D.projects].sort(() => Math.random() - .5);
     const p = bag.pop();
     const c = p.rarity >= 5 ? '#f2d27a' : p.rarity == 3 ? '#7fd3e6' : '#8fb8ff';
     const st = ov.querySelector('.streaks');
     st.innerHTML = Array.from({length: 36}, (_, i) => `<i style="--a:${i*10 + Math.random()*8}deg;--c:${c};animation-delay:${(Math.random()*.25).toFixed(2)}s"></i>`).join('') + `<div class="flash" style="--c:${c}"></div>`;
+    pulls++; const isNew = !seen.has(p.id); seen.add(p.id); save('ry-seen', [...seen]);
+    $('#ovMeta').innerHTML = `Pull #${pulls}${isNew ? ' <b class="new">NEW!</b>' : ''}`;
+    unlock('first'); if (p.rarity >= 5) unlock('five'); if (D.projects.every(x => seen.has(x.id))) unlock('all');
     const box = $('#ovCard'); box.innerHTML = card(p).replace(/ id="card-[^"]*"/, '');
     $('#ovTitle').textContent = `Warp result: ${p.name}, ${p.rarity} star`;
     box.querySelector('.card').addEventListener('click', () => { close(); setPlain(false); const t = document.getElementById('card-' + p.id); t.scrollIntoView({block: 'center'}); t.querySelector('details').open = true; t.querySelector('summary').focus({preventScroll: true}); });

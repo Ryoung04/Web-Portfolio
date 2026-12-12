@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reise Young portfolio</title>
-<meta name="claude:search" content="A personal software engineering portfolio styled like a sci-fi gacha game. Projects are collectible character cards with star rarity, a warp button reveals a random project with an animation, and skills appear as a loadout panel. A plain resume view gives the same content as simple text.">
+<meta name="claude:search" content="A personal software engineering portfolio styled like a sci-fi gacha game, with a chibi cartoon of the owner and a small companion drone that gives tips. Projects are collectible character cards with star rarity, a warp button reveals a random project with an animation, and skills appear as a loadout panel. A plain resume view gives the same content as simple text.">
 <meta name="description" content="Reise Young, software engineer intern: projects, experience, skills and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,7 @@
     <a href="#loadout">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="ghost ach-btn" id="achBtn" aria-expanded="false" aria-controls="achPanel"><span aria-hidden="true">★</span> <span id="achCount">0/0</span><span class="sr"> achievements</span></button>
   <button class="ghost" id="plainBtn" aria-pressed="false">Resume</button>
 </header>
 
@@ -60,13 +61,20 @@
         </div>
 
         <article class="pcard" aria-label="Profile">
+          <div class="splash">
+            <div class="halo" aria-hidden="true"></div>
+            <button class="chibi-btn" id="chibiBtn" aria-label="Say hi to Reise"></button>
+            <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+            <div class="plate" aria-hidden="true"></div>
+          </div>
           <div class="pc-top">
-            <div class="avatar" id="avatar" aria-hidden="true"></div>
+            <div class="avatar" id="avatar" aria-hidden="true" hidden></div>
             <div>
               <p class="stars5" aria-label="5 star">★★★★★</p>
               <h2 id="pcName"></h2>
               <p class="path" id="pcPath"></p>
             </div>
+            <p class="lv" id="lv"></p>
           </div>
           <dl class="stats" id="stats"></dl>
           <p class="status" id="status"></p>
@@ -111,9 +119,12 @@
 
   <section class="band contact" id="contact" aria-labelledby="ctH">
     <div class="wrap ct">
-      <div>
+      <div class="ct-left">
+        <div class="ct-chibi" id="ctChibi" aria-hidden="true"></div>
+        <div>
         <h2 id="ctH">Contact & socials</h2>
         <p>I'm looking for software engineering internships. The fastest way to reach me is email.</p>
+        </div>
       </div>
       <ul class="ct-list" id="ctList"></ul>
     </div>
@@ -127,6 +138,7 @@
   <div class="streaks" aria-hidden="true"></div>
   <div class="ov-in">
     <h2 id="ovTitle" class="sr">Warp result</h2>
+    <p class="ov-meta" id="ovMeta"></p>
     <div id="ovCard"></div>
     <div class="ov-actions">
       <button class="warp" id="againBtn">Warp again</button>
@@ -135,7 +147,19 @@
   </div>
 </div>
 
+<div class="ach-panel" id="achPanel" hidden role="dialog" aria-label="Achievements">
+  <h2>Achievements</h2>
+  <ul id="achList"></ul>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="pip-wrap" id="pipWrap">
+  <p class="pip-say" id="pipSay" hidden></p>
+  <button class="pip-btn" id="pipBtn" aria-label="Pip, your guide: tap for a tip"></button>
+</div>
+
 <script src="data.js"></script>
+<script src="chibi.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
