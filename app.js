@@ -76,35 +76,12 @@
   else $('#journey').hidden = true;
   const A = D.about || {};
   $('#aboutBody').innerHTML = (A.intro ? `<p class="about-intro">${esc(A.intro)}</p>` : '') +
-    `<ul class="quests">${(A.interests || []).map(q => `<li${q.img ? ' class="has-img"' : ''}>${q.img ? `<img src="${esc(q.img)}" alt="${esc(q.alt || '')}" loading="lazy" decoding="async">` : ''}<div class="q-txt"><h3>${esc(q.title)}</h3><p>${esc(q.text)}</p></div></li>`).join('')}</ul>`;
-  // ---- Game Shelf ----
-  const SH = D.shelf || [];
-  if (SH.length) {
-    const hts = [212, 188, 224, 200, 180, 216, 194];
-    $('#aboutBody').insertAdjacentHTML('beforeend', `<div class="shelf-wrap">
-      <div class="gal-head"><h3 id="shelfH">Game Shelf</h3><p class="shelf-hint">Pick a game off the shelf.</p></div>
-      <div class="shelf" role="group" aria-labelledby="shelfH">
-        <div class="shelf-row">${SH.map((g, i) => `<button class="spine" type="button" data-i="${i}" aria-expanded="false" aria-controls="gameOpen" style="--sc:${esc(g.color)};--si:${esc(g.ink)};--sh:${hts[i % hts.length]}px"><span class="sp-band" aria-hidden="true"></span><span class="sp-t">${esc(g.short || g.title)}</span><span class="sr"> (open)</span><span class="sp-star" aria-hidden="true">★</span></button>`).join('')}
-          <span class="bookend" aria-hidden="true"></span><span class="shelf-plant" aria-hidden="true"></span></div>
-        <div class="plank" aria-hidden="true"></div>
-      </div>
-      <div class="game-open" id="gameOpen" hidden></div></div>`);
-    const box = $('#gameOpen'), spines = [...document.querySelectorAll('.spine')], seen = new Set();
-    const show = i => {
-      const g = SH[i], was = box.dataset.i === String(i) && !box.hidden;
-      spines.forEach((s, k) => { const on = k === i && !was; s.classList.toggle('out', on); s.setAttribute('aria-expanded', on); });
-      if (was) { box.hidden = true; box.dataset.i = ''; return; }
-      box.dataset.i = i; box.style.setProperty('--sc', g.color); box.style.setProperty('--si', g.ink);
-      box.innerHTML = `<div class="go-cover" aria-hidden="true"><span class="go-stars">★★★★★</span><b>${esc(g.title)}</b><span>${esc(g.genre)}</span></div>
-        <div class="go-body"><p class="go-k">${esc(g.genre)}${g.status ? ` · <span class="go-st">${esc(g.status)}</span>` : ''}</p><h4>${esc(g.title)}</h4>
-        <h5>Why It Stuck With Me</h5><p>${esc(g.why)}</p><h5>What I'd Borrow as a Game Dev</h5><p>${esc(g.borrow)}</p>
-        <button class="go-close btn ghost" type="button">Put It Back</button></div>`;
-      box.hidden = false; box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
-      box.querySelector('.go-close').addEventListener('click', () => { show(i); spines[i].focus(); });
-      seen.add(i); if (seen.size >= 3) unlock('shelf');
-    };
-    spines.forEach((s, i) => s.addEventListener('click', () => show(i)));
-  }
+    (A.pages ? `<p class="quest-tip"><span class="tap" aria-hidden="true">☞</span> Click for more info. Each card opens its own page.</p>` : '') +
+    `<ul class="quests">${(A.interests || []).map(q => {
+      const inner = `${q.img ? `<img src="${esc(q.img)}" alt="${esc(q.alt || '')}" loading="lazy" decoding="async">` : ''}<div class="q-txt"><h3>${esc(q.title)}</h3><p>${esc(q.text)}</p>${q.slug && A.pages?.[q.slug] ? `<span class="q-more">More Info <span aria-hidden="true">→</span></span>` : ''}</div>`;
+      const link = q.slug && A.pages?.[q.slug];
+      return `<li class="${[q.img ? 'has-img' : '', link ? 'is-link' : ''].join(' ').trim()}">${link ? `<a class="q-link" href="side/${esc(q.slug)}.html">${inner}</a>` : inner}</li>`;
+    }).join('')}</ul>`;
   const G = D.gallery || [];
   if (G.length) $('#aboutBody').insertAdjacentHTML('beforeend',
     `<div class="gal-head"><h3 id="galH">Snapshots</h3><div class="gal-nav"><button class="btn ghost sm" type="button" data-g="-1" aria-label="Previous photos">‹</button><button class="btn ghost sm" type="button" data-g="1" aria-label="Next photos">›</button></div></div>` +

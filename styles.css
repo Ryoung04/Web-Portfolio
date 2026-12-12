@@ -536,10 +536,62 @@ body::after{opacity:.55;background:
 .go-cover b{font:700 24px/1.05 var(--head)}
 .go-cover span{font-size:13px;opacity:.85}
 .go-stars{position:absolute;top:12px;left:16px;letter-spacing:2px;color:#f2d27a!important;opacity:1!important;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.go-body h4{font:700 26px var(--head);margin:2px 0 12px}
-.go-body h5{font:600 13px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:14px 0 4px}
+.go-body .go-h{font:700 26px var(--head);margin:2px 0 12px}
+.go-body h4{font:600 13px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:14px 0 4px}
 .go-body p{margin:0}
 .go-k{color:var(--mute);font-size:14px}
 .go-st{color:#5fe0a0}
 .go-close{margin-top:16px;min-height:40px}
 @media(prefers-reduced-motion:reduce){.spine,.game-open.pop{transition:none;animation:none}.spine.out{transform:translateY(-12px)}}
+
+/* Off the Clock cards as links */
+.quest-tip{display:inline-flex;align-items:center;gap:10px;margin:-10px 0 18px;padding:8px 14px;background:rgba(242,210,122,.12);border:1px solid rgba(242,210,122,.5);color:var(--r5);font:600 14px var(--head);letter-spacing:.04em}
+.quest-tip .tap{font-size:18px;animation:tapNudge 1.6s ease-in-out infinite}
+@keyframes tapNudge{50%{translate:4px 0}}
+.quests li.is-link{padding:0;cursor:pointer}
+.quests li.is-link:not(.has-img) .q-txt{padding:18px 20px}
+.q-link{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit}
+.q-link .q-txt{flex:1;display:flex;flex-direction:column}
+.q-more{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:8px;color:var(--r5);font:600 14px var(--head);letter-spacing:.06em;text-transform:uppercase}
+.q-more span{transition:translate .2s ease}
+.quests li.is-link:hover,.quests li.is-link:focus-within{border-color:var(--r5);box-shadow:0 0 0 1px var(--r5),0 14px 34px rgba(242,210,122,.18)}
+.quests li.is-link:hover .q-more span{translate:5px 0}
+.quests li.is-link:hover img{filter:brightness(1.12)}
+.quests li.is-link img{transition:filter .25s ease}
+.q-link:focus-visible{outline:3px solid var(--r5);outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.quest-tip .tap{animation:none}}
+
+/* Side quest pages */
+.side-hero{background:radial-gradient(90% 120% at 85% 0%,rgba(31,95,191,.55) 0%,rgba(18,58,110,.4) 35%,transparent 75%)}
+.side-hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.side-hero-in.no-img{grid-template-columns:minmax(0,1fr)}
+@media(max-width:800px){.side-hero-in{grid-template-columns:minmax(0,1fr)}}
+.side-hero h1{font-size:clamp(40px,6vw,72px);margin-bottom:14px}
+.side-chips{margin-top:8px}
+.side-cover{margin:0;padding:6px;background:linear-gradient(150deg,var(--r5),#3d7fd6 60%,var(--acc));border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.side-cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:13px}
+.side-text p{max-width:68ch;font-size:clamp(17px,1.5vw,19px);margin:0 0 16px}
+.side-photos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.ph{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);min-height:0;cursor:zoom-in;transition:border-color .2s ease,transform .2s ease}
+.ph:hover{border-color:var(--acc);transform:translateY(-3px)}
+.ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:90vh}
+.lightbox::backdrop{background:rgba(4,12,18,.85)}
+.lightbox img{display:block;max-width:100%;max-height:80vh;border-radius:12px}
+.lb-x{margin:12px auto 0;display:flex;background:rgba(10,34,48,.9)}
+.side-more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.side-more a{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;text-decoration:none;background:rgba(10,34,48,.78);border:1px solid var(--line);font:600 18px var(--head);transition:border-color .2s ease,translate .2s ease}
+.side-more a:hover{border-color:var(--r5);translate:3px 0}
+.side-more img,.sm-ph{width:64px;height:48px;object-fit:cover;flex:none;border-radius:6px}
+.sm-ph{display:grid;place-items:center;background:linear-gradient(135deg,#1f5fbf,#3d7fd6);color:var(--r5)}
+.side-more a span:last-child{margin-left:auto;color:var(--r5)}
+.side-note{color:var(--mute);margin:16px 0 0}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.cert{display:flex;gap:18px;padding:20px;background:rgba(10,34,48,.78);border:1px solid var(--line);border-left:3px solid var(--r5)}
+.cert-badge{flex:none;width:64px;height:72px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#24506a,#123749);color:var(--mute);font:700 26px var(--head)}
+.cert h3{font-size:22px;margin:2px 0 10px}
+.cert-st{margin:0;color:#5fe0a0;font:600 13px var(--head);letter-spacing:.1em;text-transform:uppercase}
+.cert-k{margin:0 0 4px;color:var(--acc);font:600 13px var(--head);letter-spacing:.1em;text-transform:uppercase}
+.cert ul{margin:0;padding-left:18px;color:var(--mute)}
+.side-sec .gal-head{margin-top:0}
+.side-sec .gal-head h2{margin:0}

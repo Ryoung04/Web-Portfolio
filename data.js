@@ -205,11 +205,51 @@ window.PORTFOLIO = {
   about: {
     intro: "A few things I'm into when I'm away from the keyboard (or at least away from work).",
     interests: [
-      { title: "Travel", img: "img/travel-aurora.jpg", alt: "Reise standing under the northern lights in a snowy forest", text: "Whether it's a quick in-state trip, a drive to the next state over, or a flight abroad, I'm always planning the next one." },
-      { title: "Friends and New People", img: "img/friends-bonfire.jpg", alt: "Reise with a big group of friends at a beach bonfire at night", text: "I enjoy meeting new people and spending time with friends." },
-      { title: "Gaming", img: "img/gaming-omori.jpg", alt: "Drawing of the OMORI cast lying in a circle on the grass", text: "Gacha games for their stories and characters, and shooters, which I grew up playing." },
-      { title: "Certifications", text: "Studying for CompTIA Security+ and AWS Certified Cloud Practitioner." }
-    ]
+      { title: "Travel", slug: "travel", img: "img/travel-aurora.jpg", alt: "Reise standing under the northern lights in a snowy forest", text: "Whether it's a quick in-state trip, a drive to the next state over, or a flight abroad, I'm always planning the next one." },
+      { title: "Friends and New People", slug: "friends", img: "img/friends-bonfire.jpg", alt: "Reise with a big group of friends at a beach bonfire at night", text: "I enjoy meeting new people and spending time with friends." },
+      { title: "Gaming", slug: "gaming", img: "img/gaming-omori.jpg", alt: "Drawing of the OMORI cast lying in a circle on the grass", text: "Gacha games for their stories and characters, and shooters, which I grew up playing." },
+      { title: "Certifications", slug: "certifications", text: "Studying for CompTIA Security+ and AWS Certified Cloud Practitioner." }
+    ],
+
+    // Each card opens its own page in side/<slug>.html. Words here are drafts: edit freely.
+    pages: {
+      travel: {
+        headline: "Always planning the next trip.",
+        paragraphs: [
+          "Some of my favorite memories come from being somewhere new. It could be a quick in-state trip, a drive to the next state over, or a long flight abroad. I like wandering without a strict plan, trying the local food and finding the spots that aren't in every guide.",
+          "Traveling also keeps me curious. Seeing how other places design their cities, transit and spaces gives me ideas for the worlds I want to build someday."
+        ],
+        chips: ["Singapore", "Japan", "Chasing the Northern Lights", "Road Trips"],
+        photos: ["img/travel-aurora.jpg", "img/g-snow.jpg", "img/g-husky.jpg", "img/g-marinabay.jpg", "img/g-torii.jpg", "img/g-overlook.jpg", "img/g-train.jpg", "img/g-tunnel.jpg", "img/g-jelly.jpg", "img/g-coast.jpg"]
+      },
+      friends: {
+        headline: "The people make it.",
+        paragraphs: [
+          "I enjoy meeting new people and spending time with friends, whether that's a late-night beach bonfire, a hike, or just sitting around a table over good food.",
+          "The same goes for work. My favorite projects, like BeaconSD, came from building something with a team, and I like being the person who helps everyone feel like part of the group."
+        ],
+        photos: ["img/friends-bonfire.jpg", "img/g-lajolla.jpg", "img/g-hike.jpg", "img/g-cafe.jpg", "img/g-sushi.jpg"]
+      },
+      gaming: {
+        headline: "Games are what got me into all of this.",
+        paragraphs: [
+          "Growing up, I was always deep in some game. Gacha games pull me in with their stories and characters, and shooters are what I grew up playing with friends.",
+          "These days I play with a second goal in mind: figuring out what makes a game stick, so I can build my own. That starts with the story-driven Roblox game I'm planning now."
+        ],
+        shelf: true
+      },
+      certifications: {
+        headline: "Leveling up outside of class.",
+        paragraphs: [
+          "Working on two-factor login at Electify and on BeaconSD's cloud database got me interested in how systems stay secure and how they run in the cloud. I'm studying for these two certifications to build a solid base in both."
+        ],
+        certs: [
+          { name: "CompTIA Security+", status: "Studying", covers: ["Threats, attacks and vulnerabilities", "Network and system security", "Identity and access management", "Incident response and risk"] },
+          { name: "AWS Certified Cloud Practitioner", status: "Studying", covers: ["Cloud concepts and how AWS is organized", "Core AWS services", "Security and shared responsibility", "Pricing and billing"] }
+        ],
+        note: "Badges will go here once I pass."
+      }
+    }
   },
 
   // Game Shelf in "Off the Clock". Each entry is a game case on the shelf; click one to open it.
