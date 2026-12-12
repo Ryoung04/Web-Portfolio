@@ -186,8 +186,19 @@ window.PORTFOLIO = {
     ],
     next: {
       title: "Up next: my own Roblox game",
-      text: "A side project to test myself on every part of what makes a game stick: gameplay that's fun to come back to, holding players' attention, and a story with characters people care about."
+      text: "A story-driven game I'm planning now. It's a side project to test myself on every part of what makes a game stick: gameplay that's fun to come back to, holding players' attention, and a story with characters people care about."
     }
+  },
+
+  // "Currently" card in the About me section. Update the date when you change it.
+  currently: {
+    updated: "Dec 2026",
+    items: [
+      { label: "Looking for", text: "Software engineering internships for 2027" },
+      { label: "Learning", text: "Getting more out of AI models for everyday tasks, and how AI works under the hood" },
+      { label: "Playing", text: "Honkai: Star Rail, Valorant, GTA VI and Roblox" },
+      { label: "Building", text: "This portfolio, one revamp at a time" }
+    ]
   },
 
   about: {

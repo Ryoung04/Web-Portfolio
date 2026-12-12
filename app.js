@@ -65,6 +65,7 @@
   if (S) {
     if (S.photo) { $('#storyImg').src = S.photo; $('#storyImg').alt = S.photoAlt || ''; } else $('.story-photo').hidden = true;
     $('#storyBody').innerHTML = (S.paragraphs || []).map(x => `<p>${esc(x)}</p>`).join('') +
+      (D.currently && (D.currently.items || []).length ? `<div class="now"><div class="now-head"><h3><span class="now-dot" aria-hidden="true"></span>Currently</h3>${D.currently.updated ? `<span class="now-date">Updated ${esc(D.currently.updated)}</span>` : ''}</div><dl>${D.currently.items.map(i => `<div><dt>${esc(i.label)}</dt><dd>${esc(i.text)}</dd></div>`).join('')}</dl></div>` : '') +
       (S.next ? `<div class="next"><h3>${esc(S.next.title)}</h3><p>${esc(S.next.text)}</p></div>` : '');
   } else $('#story').hidden = true;
   if (D.journey?.length) $('#jt').style.setProperty('--n', D.journey.length);

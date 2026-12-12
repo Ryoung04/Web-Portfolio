@@ -351,3 +351,17 @@ details[open] ul{border:1px solid color-mix(in srgb,var(--rc) 55%,var(--line));b
   .jt::before{left:15px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(var(--r5),#3d7fd6 70%,var(--line))}
   .jt li{padding:0 0 26px 54px}
 }
+
+/* Currently card */
+.now{margin:22px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.now-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.now h3{margin:0;font-size:19px;color:var(--acc);display:flex;align-items:center;gap:10px}
+.now-dot{width:9px;height:9px;border-radius:50%;background:#5fe0a0;box-shadow:0 0 0 0 rgba(95,224,160,.6);animation:nowPulse 2s infinite}
+@keyframes nowPulse{70%{box-shadow:0 0 0 8px rgba(95,224,160,0)}100%{box-shadow:0 0 0 0 rgba(95,224,160,0)}}
+.now-date{font-size:13px;color:var(--mute)}
+.now dl{margin:0;display:grid;gap:8px}
+.now dl>div{display:grid;grid-template-columns:110px 1fr;gap:12px}
+.now dt{font-weight:600;color:var(--ink)}
+.now dd{margin:0;color:var(--mute)}
+@media(max-width:520px){.now dl>div{grid-template-columns:1fr;gap:0}}
+@media(prefers-reduced-motion:reduce){.now-dot{animation:none}}
