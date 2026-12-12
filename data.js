@@ -38,11 +38,11 @@ window.PORTFOLIO = {
       rarity: 5,
       badge: "2nd Place, SanD Hackathon",
       stack: ["Next.js", "TypeScript", "PostgreSQL", "PostGIS", "Neon"],
-      summary: "A map that warns wheelchair users about sidewalk barriers, built on 3 San Diego public datasets.",
+      summary: "An accessibility map that warns wheelchair users about sidewalk barriers before they head out.",
       details: [
-        "Engineered the data pipeline and backend, unifying 3 public datasets into 670+ geolocated warnings, each citing its original city source record.",
-        "Built a REST API on Neon PostgreSQL with PostGIS spatial indexes, serving map-area queries with pagination and flagging barriers within 30 m of a planned walking route.",
-        "Automated safe data refreshes: each import runs on a temporary database branch and replaces production only after passing validation, with stale records marked outdated and every run logged."
+        "Built the data pipeline and backend, merging 3 San Diego public datasets into 670+ geolocated warnings, each linked to its original city record.",
+        "Designed a REST API on Neon PostgreSQL with PostGIS spatial indexes that serves paginated map-area queries and flags barriers within 30 m of a planned route.",
+        "Made data refreshes safe: each import runs on a temporary database branch and only replaces production after passing validation, with stale records marked and every run logged."
       ],
       links: { devpost: "https://devpost.com/software/beacon-sd", repo: "", demo: "" }
     },
@@ -53,13 +53,13 @@ window.PORTFOLIO = {
       rarity: 4,
       badge: "",
       stack: ["React", "TypeScript", "Zustand"],
-      summary: "A modular ballot-authoring tool with drag-and-drop ordering, party tickets and multi-language ballots.",
+      summary: "A ballot editor with drag-and-drop ordering, party tickets and multilingual ballots.",
       details: [
-        "Rebuilt a monolithic ballot-authoring form into modular ballot, question and candidate components reused across the app.",
-        "Engineered custom drag-and-drop reordering with live position-delta computation and a floating drag preview.",
-        "Extended ballots with party-ticket voting and multi-language support for partisan slate elections and multilingual voters."
+        "Broke a monolithic ballot form into reusable ballot, question and candidate components, making new features faster to build.",
+        "Wrote custom drag-and-drop with live position tracking and a floating preview, so reordering questions and candidates feels smooth and precise.",
+        "Added party-ticket voting and multi-language support, opening the builder up to partisan slate elections and multilingual organizations."
       ],
-      links: { repo: "", demo: "" }
+      links: { devpost: "", repo: "", demo: "" }
     },
     {
       id: "collegetour",
@@ -68,12 +68,12 @@ window.PORTFOLIO = {
       rarity: 4,
       badge: "",
       stack: ["C++", "Qt", "SQLite"],
-      summary: "A desktop trip planner that finds the shortest tour across 100+ colleges.",
+      summary: "A desktop trip planner that finds the shortest route across 100+ college campuses.",
       details: [
-        "Engineered route optimization for 100+ colleges, using graph algorithms to compute the shortest tour path from CSV distance data.",
-        "Built a Qt desktop interface backed by SQLite for custom itineraries, including a souvenir tracker that updates purchases and trip totals in real time."
+        "Used graph algorithms on CSV distance data to compute the shortest tour across 100+ colleges.",
+        "Built a Qt interface backed by SQLite for custom itineraries, including a souvenir cart that updates trip totals in real time."
       ],
-      links: { repo: "", demo: "" }
+      links: { devpost: "", repo: "", demo: "" }
     }
   ],
 
@@ -127,9 +127,16 @@ window.PORTFOLIO = {
     "There are achievements hidden around the page. Check the star counter up top."
   ],
 
-  // Optional "about me" lines for the personal side. Add as many as you like.
-  about: [
-    "I'm a CS student at UC Irvine who enjoys the whole stack, from schema migrations to the pixel-level feel of a drag preview.",
-    "Outside of code: add your hobbies, games you're playing, or what you're learning next."
-  ]
+  // About me: an intro line plus "side quest" cards. Add as many cards as you like.
+  about: {
+    intro: "Outside of code, I'm usually planning the next trip, hanging out with friends, or deep in a game's story. Here's what keeps me busy.",
+    interests: [
+      { title: "Explorer", text: "I love to travel, whether it's a weekend in-state, a road trip one state over, or a flight to another country." },
+      { title: "People person", text: "Meeting new people and spending time with friends recharges me, and it makes me a better teammate too." },
+      { title: "Gacha storyteller", text: "My quiet time goes to gacha games. I get immersed in their stories and love pulling for the characters I connect with." },
+      { title: "FPS veteran", text: "I grew up on shooters, and they're still my go-to for some competitive fun." },
+      { title: "Leveling up", text: "Currently studying for CompTIA Security+ and AWS Certified Cloud Practitioner." },
+      { title: "Musician, again", text: "I recently picked the violin and piano back up." }
+    ]
+  }
 };

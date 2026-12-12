@@ -7,17 +7,16 @@ window.CHIBI = (() => {
     jeans: '#2f5a9a', jeansSh: '#24477c', shoe: '#121418', eye: '#2a1810', blush: '#f29a9a'
   };
 
-  // Comma haircut: full fringe from a side part, swept across the forehead, ends curling in like commas.
+  // Messy textured cut: tousled volume on top, piecey fringe falling to the brows, flicks over the ears.
+  const locks = [[46,72,46,102],[60,86,64,92],[76,100,80,96],[92,112,98,86],[106,128,118,94],[120,144,136,92],[134,160,158,102]];
   const hairBack = `
-    <path d="M46 104 C40 80 42 60 52 46 L150 46 C160 60 162 80 156 104 C152 96 150 88 148 80 L54 80 C52 88 50 96 46 104Z" fill="${C.hair}"/>`;
+    <path d="M46 106 C38 80 42 58 52 44 L150 44 C160 58 164 80 156 106 C150 96 149 86 148 78 L54 78 C53 86 52 96 46 106Z" fill="${C.hair}"/>`;
   const hairFront = `
-    <path d="M44 100 C38 62 54 24 94 16 C128 10 160 30 162 66 C163 80 161 92 156 100
-             C154 92 151 88 147 87 C151 93 149 100 142 100 C145 92 141 84 133 80
-             Q127 74 121 72 Q112 80 100 83 L97 77 Q87 85 77 85 L75 79 Q67 85 63 92
-             C59 99 63 104 69 102 C61 107 52 103 52 95 C52 90 54 87 56 84
-             C51 90 47 95 44 100Z" fill="${C.hair}"/>
-    <path d="M122 26 C102 32 82 46 72 66 M130 32 C114 42 100 56 94 74 M124 28 C142 36 152 52 152 70" stroke="${C.hairHi}" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M121 72 L124 44" stroke="${C.hairHi}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".7"/>`;
+    <path d="M44 92 C36 66 46 40 64 32 C68 20 84 12 98 18 C108 8 128 8 138 20 C154 22 168 44 160 70 C162 80 160 88 158 92 L150 64 L52 64Z" fill="${C.hair}"/>
+    ${locks.map(([a,b,tx,ty]) => `<path d="M${a} 56 C${a} 70 ${tx-6} ${ty-10} ${tx} ${ty} C${tx+4} ${ty-14} ${b} 74 ${b} 56Z" fill="${C.hair}"/>`).join('')}
+    <path d="M72 26 q-2-10 8-14 M118 14 q6-8 16-6" stroke="${C.hair}" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M62 46 C72 32 88 26 100 28 M106 24 C120 22 136 30 146 44 M84 50 C92 42 104 40 114 44" stroke="${C.hairHi}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M84 66 C84 76 82 84 80 90 M112 66 C116 76 118 84 118 90 M136 68 C140 76 138 84 136 88" stroke="${C.hairHi}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>`;
 
   const face = `
     <ellipse cx="44" cy="100" rx="9" ry="12" fill="${C.skin}"/>

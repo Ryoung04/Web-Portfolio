@@ -61,8 +61,10 @@
     ['Projects', D.projects.length], ['Coursework', P.coursework.join(', '), 1]
   ].filter(x => x[1] !== '' && x[1] != null).map(([k, v, w]) => `<div${w ? ' class="wide"' : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
 
-  $('#aboutBody').innerHTML = D.about.map(a => `<p>${esc(a)}</p>`).join('');
-  if (!D.about.length) $('#about').hidden = true;
+  const A = D.about || {};
+  $('#aboutBody').innerHTML = (A.intro ? `<p class="about-intro">${esc(A.intro)}</p>` : '') +
+    `<ul class="quests">${(A.interests || []).map(q => `<li><h3>${esc(q.title)}</h3><p>${esc(q.text)}</p></li>`).join('')}</ul>`;
+  if (!A.intro && !(A.interests || []).length) $('#about').hidden = true;
 
   // ---- collection ----
   const sorted = [...D.projects].sort((a, b) => b.rarity - a.rarity);
