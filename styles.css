@@ -207,7 +207,7 @@ body.is-plain .contact{display:none}
 .chibi-btn.jump .bob{animation:jump .5s ease-out}
 @keyframes jump{40%{transform:translateY(-22px)}}
 .chibi-btn:hover .chibi{filter:drop-shadow(0 0 10px rgba(143,184,255,.45))}
-.bubble{position:absolute;left:10px;top:10px;max-width:min(46%,220px);margin:0;background:#fff;color:#0b2347;font-size:14px;line-height:1.4;padding:10px 12px;border-radius:12px 12px 12px 2px;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:2;opacity:0;translate:0 6px;transition:opacity .2s,translate .2s;pointer-events:none}
+.bubble{position:absolute;right:43%;top:13%;width:max-content;max-width:min(50%,230px);margin:0;background:#fff;color:#0b2347;font-size:14px;line-height:1.4;padding:10px 12px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:2;opacity:0;translate:0 6px;transition:opacity .2s,translate .2s;pointer-events:none}
 .bubble.show{opacity:1;translate:0 0}
 .pc-top{position:relative}
 .lv{margin:0 0 0 auto;align-self:flex-start;background:var(--r5);color:#1b1606;font:700 14px var(--head);padding:4px 10px;border-radius:6px}
@@ -253,3 +253,4 @@ body.is-plain .contact{display:none}
 
 .ct-name{display:flex;align-items:center;gap:12px}
 .ct-name svg{width:22px;height:22px;fill:#fff;flex:none}
+.bubble::after{content:"";position:absolute;right:-11px;bottom:12px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
