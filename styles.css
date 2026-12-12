@@ -286,3 +286,14 @@ body.is-plain .contact{display:none}
 .cs-next .wrap{display:flex;justify-content:center}
 .plinks a.cs{background:var(--rc);color:#071a2e}
 @media(max-width:600px){.cs-table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-weight:500}}
+
+/* "What I built" as an obvious expandable bar */
+details summary{list-style:none;justify-content:space-between;gap:12px;padding:0 14px;border:1px solid color-mix(in srgb,var(--rc) 55%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--rc) 10%,transparent);transition:background .2s ease,border-color .2s ease}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;rotate:45deg;translate:0 -3px;transition:rotate .2s ease,translate .2s ease}
+details[open] summary::after{rotate:225deg;translate:0 3px}
+details summary:hover{background:color-mix(in srgb,var(--rc) 22%,transparent);border-color:var(--rc)}
+details summary .cnt{margin-left:auto;font-weight:500;font-size:14px;color:var(--mute)}
+details{border-top:0;padding-top:4px}
+details[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+details[open] ul{border:1px solid color-mix(in srgb,var(--rc) 55%,var(--line));border-top:0;border-radius:0 0 10px 10px;margin:0;padding:12px 14px 6px 32px}

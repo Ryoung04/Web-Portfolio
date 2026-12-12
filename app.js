@@ -39,7 +39,7 @@
         <p class="sum">${esc(p.summary)}</p>
         <ul class="chips" aria-label="Tech stack">${p.stack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
         ${linkRow(p.links, p.caseStudy)}
-        <details><summary>What I built</summary><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></details>
+        <details><summary>What I built <span class="cnt">${p.details.length} highlights</span></summary><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></details>
       </div>
     </article>`;
   const linkRow = (l, cs) => { const a = []; if (cs?.page) a.push(`<a class="cs" href="${esc(cs.page)}">Case study</a>`); if (l?.devpost) a.push(`<a href="${esc(l.devpost)}" target="_blank" rel="noopener">Devpost</a>`); if (l?.repo) a.push(`<a href="${esc(l.repo)}" target="_blank" rel="noopener">GitHub</a>`); if (l?.demo) a.push(`<a href="${esc(l.demo)}" target="_blank" rel="noopener">Live demo</a>`); return a.length ? `<p class="plinks">${a.join('')}</p>` : ''; };
