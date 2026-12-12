@@ -1,10 +1,50 @@
-# Reise Young portfolio (baseline)
+# Reise Young · Portfolio
 
-A static site with no build step. Open `index.html` in a browser, or host the folder on GitHub Pages, Netlify or Vercel.
+**Live site: [web-portfolio-ochre-beta.vercel.app](https://web-portfolio-ochre-beta.vercel.app)**
 
-- `data.js`: all content (bio, profile card, projects, experience, skills, contact). Edit this to update the site.
-- `styles.css`: colors and layout. The palette is at the top (`--bg`, `--acc`, rarity colors `--r5`, `--r4`, `--r3`).
-- `app.js`: renders the page from `data.js`, the warp animation and the plain resume view.
-- `resume.pdf`: linked from the site; the Resume buttons hide automatically if this file is missing.
+My personal portfolio, built with a gacha-game theme. I'm a Computer Science student at UC Irvine (graduating June 2028) and a full-stack software engineer intern, looking for 2027 internships.
 
-Ideas for later: add `links.repo`/`links.demo` per project, a photo via `avatar`, more `about` lines, more projects (rarity 3, 4 or 5).
+![Portfolio preview](docs/preview.jpg)
+
+## What's inside
+
+- **Warp for a project.** Pull a random project like a gacha banner, rated 3★ to 5★. Every project is also listed in full below.
+- **About me and Currently.** Who I am, what got me into CS, and what I'm learning, playing and building right now.
+- **Story so far.** A timeline from my first AP Computer Science class in 2021 to graduation.
+- **Off the clock and Snapshots.** Travel, friends, games and certifications, plus an auto-sliding photo strip.
+- **Project cards and case studies.** The BeaconSD case study (2nd place, SanD Hacks 2026) has its own page.
+- **Little extras.** A 2D chibi of me at my desk, a helper drone named Pip, and 7 hidden achievements to unlock.
+
+## Built with
+
+Plain HTML, CSS and JavaScript, with no framework and no build step. The site is hosted on Vercel and deploys automatically from `main`.
+
+The site is designed to stay fast and accessible. It works with a keyboard and screen readers, respects reduced-motion settings, and has a plain view for quick reading.
+
+## Project structure
+
+| File | What it does |
+| --- | --- |
+| `data.js` | All the content: bio, projects, experience, skills, timeline, photos and contact links. **Edit this to update the site.** |
+| `app.js` | Renders the page from `data.js`, along with the warp animation, achievements and photo strip. |
+| `chibi.js` | Hand-written SVG drawings of the desk scene and Pip. |
+| `case.js` and `projects/` | Case-study pages, built from each project's `caseStudy` data. |
+| `styles.css` | Colors and layout. The palette variables are at the top. |
+| `img/` | Photos. Location data is stripped before upload. |
+| `resume.pdf` | My resume, linked from the nav and contact section. |
+
+## Run it locally
+
+```bash
+git clone https://github.com/Ryoung04/Web-Portfolio.git
+cd Web-Portfolio
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+## Contact
+
+- LinkedIn: [linkedin.com/in/reise-young](https://linkedin.com/in/reise-young)
+- GitHub: [Ryoung04](https://github.com/Ryoung04)
+- Or use the contact section on the [live site](https://web-portfolio-ochre-beta.vercel.app).
+
+The gacha theme is inspired by the genre and isn't affiliated with any game.
