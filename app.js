@@ -42,7 +42,7 @@
         <details><summary>What I built</summary><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></details>
       </div>
     </article>`;
-  const linkRow = l => { const a = []; if (l?.repo) a.push(`<a href="${esc(l.repo)}" target="_blank" rel="noopener">Code</a>`); if (l?.demo) a.push(`<a href="${esc(l.demo)}" target="_blank" rel="noopener">Live demo</a>`); return a.length ? `<p class="plinks">${a.join('')}</p>` : ''; };
+  const linkRow = l => { const a = []; if (l?.devpost) a.push(`<a href="${esc(l.devpost)}" target="_blank" rel="noopener">Devpost</a>`); if (l?.repo) a.push(`<a href="${esc(l.repo)}" target="_blank" rel="noopener">Code</a>`); if (l?.demo) a.push(`<a href="${esc(l.demo)}" target="_blank" rel="noopener">Live demo</a>`); return a.length ? `<p class="plinks">${a.join('')}</p>` : ''; };
 
   // ---- hero ----
   document.title = `${D.name} portfolio`;
@@ -83,16 +83,11 @@
   // ---- contact ----
   const C = D.contact;
   const rows = [];
-  if (C.email) rows.push(`<li><span><b>Email</b><br><a href="mailto:${esc(C.email)}">${esc(C.email)}</a></span><button class="copy" data-copy="${esc(C.email)}">Copy</button></li>`);
+  if (C.email) rows.push(`<li><b>Email</b><a href="mailto:${esc(C.email)}">${esc(C.email)}</a></li>`);
   if (C.linkedin) rows.push(`<li><b>LinkedIn</b><a href="${esc(C.linkedin)}" target="_blank" rel="noopener">${esc(host(C.linkedin))}</a></li>`);
   if (C.github) rows.push(`<li><b>GitHub</b><a href="${esc(C.github)}" target="_blank" rel="noopener">${esc(host(C.github))}</a></li>`);
   rows.push(`<li id="resumeRow" hidden><b>Resume</b><a href="${esc(C.resume)}" target="_blank" rel="noopener">Download PDF</a></li>`);
   $('#ctList').innerHTML = rows.join('');
-  $('#ctList').addEventListener('click', async e => {
-    const b = e.target.closest('.copy'); if (!b) return;
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select to copy'; }
-    setTimeout(() => b.textContent = 'Copy', 1800);
-  });
   $('#foot').textContent = `© ${new Date().getFullYear()} ${D.name}`;
 
   // Show resume links only if the PDF is actually there.
@@ -113,7 +108,7 @@
     <h2>Experience</h2>
     ${D.experience.map(e => `<h3>${esc(e.org)}, ${esc(e.role)} <span>${esc(e.dates)}</span></h3><ul>${e.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
     <h2>Projects</h2>
-    ${D.projects.map(p => `<h3>${esc(p.name)}${p.badge ? `, ${esc(p.badge)}` : ''} <span>${esc(p.stack.join(', '))}</span></h3><ul>${p.details.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
+    ${D.projects.map(p => `<h3>${esc(p.name)}${p.badge ? `, ${esc(p.badge)}` : ''} <span>${esc(p.stack.join(', '))}</span></h3><ul>${p.details.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${p.links?.devpost ? `<p><a href="${esc(p.links.devpost)}">Devpost</a></p>` : ''}`).join('')}
     <h2>Skills</h2>
     ${D.skills.map(g => `<p><b>${esc(g.group)}:</b> ${esc(g.items.join(', '))}</p>`).join('')}
   </div>`;
@@ -122,7 +117,7 @@
     if (on) $('#plain').innerHTML = plainHTML();
     document.body.classList.toggle('is-plain', on);
     $('#plainBtn').setAttribute('aria-pressed', on);
-    $('#plainBtn').textContent = on ? 'Back to game view' : 'Plain resume view';
+    $('#plainBtn').textContent = on ? 'Portfolio' : 'Resume';
     $('.links').hidden = on;
     if (location.hash !== (on ? '#plain' : '') && (on || location.hash === '#plain')) history.replaceState(null, '', on ? '#plain' : location.pathname);
     window.scrollTo(0, 0);
@@ -135,7 +130,7 @@
   const pull = () => {
     if (!bag.length) bag = [...D.projects].sort(() => Math.random() - .5);
     const p = bag.pop();
-    const c = p.rarity >= 5 ? '#f2d27a' : p.rarity == 3 ? '#7fd3e6' : '#b9a3ff';
+    const c = p.rarity >= 5 ? '#f2d27a' : p.rarity == 3 ? '#7fd3e6' : '#8fb8ff';
     const st = ov.querySelector('.streaks');
     st.innerHTML = Array.from({length: 36}, (_, i) => `<i style="--a:${i*10 + Math.random()*8}deg;--c:${c};animation-delay:${(Math.random()*.25).toFixed(2)}s"></i>`).join('') + `<div class="flash" style="--c:${c}"></div>`;
     const box = $('#ovCard'); box.innerHTML = card(p).replace(/ id="card-[^"]*"/, '');

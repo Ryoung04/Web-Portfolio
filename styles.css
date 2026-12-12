@@ -7,9 +7,9 @@
   --ink:#e8f1f4;
   --mute:#a9c0c9;
   --line:#24506a;
-  --acc:#ff8a6b;       /* coral accent */
+  --acc:#6fb2ff;       /* sky-blue accent */
   --r5:#f2d27a;        /* 5-star */
-  --r4:#b9a3ff;        /* 4-star */
+  --r4:#8fb8ff;        /* 4-star */
   --r3:#7fd3e6;        /* 3-star */
   --head:"Chakra Petch",system-ui,sans-serif;
 }
@@ -58,7 +58,7 @@ h1{font-size:clamp(44px,7vw,80px);margin-bottom:18px}
 .pcard{background:linear-gradient(160deg,var(--bg3),#0b2533);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px rgba(0,0,0,.35);position:relative}
 .pcard::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(140deg,var(--r5),transparent 40%,transparent 70%,var(--acc));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .pc-top{display:flex;gap:18px;align-items:center;margin-bottom:20px}
-.avatar{flex:none;width:96px;height:96px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:linear-gradient(150deg,#2f7c8c,#0c2c3a);display:grid;place-items:center;font:700 34px var(--head);color:var(--r5)}
+.avatar{flex:none;width:96px;height:96px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:linear-gradient(150deg,#3d7fd6,#0b2347);display:grid;place-items:center;font:700 34px var(--head);color:var(--r5)}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .stars5{color:var(--r5);margin:0 0 4px;letter-spacing:2px}
 .pcard h2{font-size:28px;margin:0}
@@ -84,13 +84,30 @@ h1{font-size:clamp(44px,7vw,80px);margin-bottom:18px}
 .card{--rc:var(--r4);background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
 .card[data-r="5"]{--rc:var(--r5)}
 .card[data-r="3"]{--rc:var(--r3)}
+.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover,.card:focus-within{transform:translateY(-6px);border-color:var(--rc);box-shadow:0 0 0 1px var(--rc),0 18px 44px color-mix(in srgb,var(--rc) 35%,transparent)}
+.card .art svg{transition:transform .5s ease,filter .3s ease}
+.card:hover .art svg,.card:focus-within .art svg{transform:scale(1.06);filter:brightness(1.35) saturate(1.3)}
+.card h3{transition:color .25s ease}
+.card:hover h3,.card:focus-within h3{color:var(--rc)}
+.card:hover .chips li,.card:focus-within .chips li{border-color:color-mix(in srgb,var(--rc) 60%,var(--line))}
+.plinks a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--rc);border-radius:8px;text-decoration:none;font-weight:600}
+.plinks a:hover{background:var(--rc);color:#071a2e}
+.group{transition:border-color .25s ease,transform .25s ease}
+.group:hover{border-color:var(--acc);transform:translateY(-3px)}
+.chips li{transition:background .2s ease,color .2s ease}
+.group .chips li:hover{background:var(--acc);color:#06203f;border-color:var(--acc)}
+.timeline>li{transition:border-color .25s ease}
+.timeline>li:hover{border-top-color:var(--acc)}
+.ct-list li{transition:background .2s ease}
+.ct-list li:hover{background:rgba(255,255,255,.22)}
 .card .art{height:170px;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 35%,#0a2230),#0a2230 75%);border-bottom:2px solid var(--rc)}
 .card .art svg{position:absolute;inset:0;width:100%;height:100%}
 .card .rar{position:absolute;left:16px;bottom:12px;color:var(--rc);font-size:20px;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .card .role{position:absolute;right:14px;top:14px;background:rgba(10,34,48,.8);border:1px solid var(--rc);color:var(--rc);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
 .card .body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .card h3{font-size:24px}
-.badge{align-self:flex-start;background:var(--acc);color:#2a0f07;font-weight:600;font-size:13px;padding:4px 10px;border-radius:6px}
+.badge{align-self:flex-start;background:var(--acc);color:#06203f;font-weight:600;font-size:13px;padding:4px 10px;border-radius:6px}
 .card .sum{margin:0;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .chips li{background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px}
@@ -100,6 +117,7 @@ details ul{margin:6px 0 0;padding-left:20px}
 details li{margin-bottom:8px}
 .plinks{display:flex;gap:16px;flex-wrap:wrap}
 .plinks a{color:var(--rc)}
+.plinks a:hover{color:#071a2e}
 
 /* timeline */
 .log{background:var(--bg2)}
@@ -119,17 +137,16 @@ details li{margin-bottom:8px}
 .group h3 span{color:var(--mute);font:500 14px Inter,sans-serif}
 
 /* contact */
-.contact{background:var(--acc);color:#2a0f07}
-.contact a{color:#2a0f07}
+.contact{background:#1f5fbf;color:#fff}
+.contact a{color:#fff}
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:center}
 @media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}}
 .contact h2{margin-bottom:12px}
-.contact p{margin:0;font-size:18px;max-width:46ch}
+.contact p{margin:0;font-size:18px;max-width:46ch;color:#dce9ff}
 .ct-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.ct-list li{background:rgba(255,255,255,.25);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.ct-list li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .ct-list b{font-weight:600}
 .ct-list a{font-weight:600;overflow-wrap:anywhere}
-.copy{background:#2a0f07;color:#ffe9e2;border:0;min-height:36px;padding:0 12px;font-size:14px}
 
 .foot{padding-block:24px;color:var(--mute);font-size:14px;text-align:center}
 
@@ -161,6 +178,7 @@ body.is-plain .contact{display:none}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .card:hover,.card:focus-within,.group:hover{transform:none}
   .streaks{display:none}
 }

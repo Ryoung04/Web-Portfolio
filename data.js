@@ -29,7 +29,7 @@ window.PORTFOLIO = {
   },
 
   // Projects become collectible cards. rarity: 5 or 4 (or 3).
-  // "role" is the card's class label; "art" picks the card's pattern seed.
+  // "role" is the card's class label. links: devpost / repo / demo URLs; empty ones are hidden.
   projects: [
     {
       id: "beaconsd",
@@ -44,7 +44,7 @@ window.PORTFOLIO = {
         "Built a REST API on Neon PostgreSQL with PostGIS spatial indexes, serving map-area queries with pagination and flagging barriers within 30 m of a planned walking route.",
         "Automated safe data refreshes: each import runs on a temporary database branch and replaces production only after passing validation, with stale records marked outdated and every run logged."
       ],
-      links: { repo: "", demo: "" }
+      links: { devpost: "", repo: "", demo: "" }
     },
     {
       id: "ballot",
