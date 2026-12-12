@@ -79,7 +79,7 @@
   const G = D.gallery || [];
   if (G.length) $('#aboutBody').insertAdjacentHTML('beforeend',
     `<div class="gal-head"><h3 id="galH">Snapshots</h3><div class="gal-nav"><button class="btn ghost sm" type="button" data-g="-1" aria-label="Previous photos">‹</button><button class="btn ghost sm" type="button" data-g="1" aria-label="Next photos">›</button></div></div>` +
-    `<ul class="gallery" aria-labelledby="galH" tabindex="0">${G.map(g => `<li><figure><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy" decoding="async"><figcaption>${esc(g.caption || '')}</figcaption></figure></li>`).join('')}</ul>`);
+    `<ul class="gallery" aria-labelledby="galH" tabindex="0">${G.map(g => `<li><figure><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy" decoding="async">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure></li>`).join('')}</ul>`);
   document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => {
     const s = $('.gallery'); s.scrollBy({ left: +b.dataset.g * s.clientWidth * 0.8, behavior: 'smooth' });
   }));
