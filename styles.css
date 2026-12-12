@@ -148,7 +148,7 @@ details li{margin-bottom:8px}
 .contact h2{margin-bottom:12px}
 .contact p{margin:0;font-size:18px;max-width:46ch;color:#dce9ff}
 .ct-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.ct-list li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.ct-list li{min-height:56px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .ct-list b{font-weight:600}
 .ct-list a{font-weight:600;overflow-wrap:anywhere}
 
@@ -188,13 +188,13 @@ body.is-plain .contact{display:none}
 }
 
 /* ===== characters & gacha extras ===== */
-.splash{position:relative;height:270px;margin:-8px -8px 12px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#1f5fbf 0%,#123a6e 45%,#0b2347 100%)}
+.splash{position:relative;height:auto;min-height:250px;aspect-ratio:16/10;margin:-8px -8px 12px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#1f5fbf 0%,#123a6e 45%,#0b2347 100%)}
 .splash::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fff 1px,transparent 1.5px) 0 0/38px 38px,radial-gradient(circle at 70% 60%,#cfe3ff 1px,transparent 1.5px) 0 0/54px 54px;opacity:.5}
 .halo{position:absolute;left:38%;top:44%;width:210px;height:210px;translate:-50% -50%;border-radius:50%;border:2px dashed rgba(242,210,122,.45);animation:spin 40s linear infinite}
 .halo::after{content:"";position:absolute;inset:22px;border-radius:50%;border:1px solid rgba(143,184,255,.35)}
 @keyframes spin{to{rotate:360deg}}
 .plate{position:absolute;left:38%;bottom:10px;width:170px;height:26px;translate:-50% 0;border-radius:50%;background:radial-gradient(#8fb8ff 0,#3d7fd6 45%,transparent 70%);opacity:.6}
-.chibi-btn{position:absolute;left:38%;bottom:12px;translate:-50% 0;width:200px;height:256px;padding:0;background:none;border:0;border-radius:16px;z-index:1}
+.chibi-btn{position:absolute;left:50%;bottom:6px;translate:-50% 0;width:min(100%,360px);height:auto;aspect-ratio:4/3;cursor:pointer;padding:0;background:none;border:0;border-radius:16px;z-index:1}
 .chibi{width:100%;height:100%;overflow:visible;display:block}
 .bob{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes bob{50%{transform:translateY(-5px)}}
@@ -206,8 +206,8 @@ body.is-plain .contact{display:none}
 @keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .chibi-btn.jump .bob{animation:jump .5s ease-out}
 @keyframes jump{40%{transform:translateY(-22px)}}
-.chibi-btn:hover .chibi{filter:drop-shadow(0 0 12px rgba(242,210,122,.6))}
-.bubble{position:absolute;right:10px;top:12px;max-width:min(40%,200px);margin:0;background:#fff;color:#0b2347;font-size:14px;line-height:1.4;padding:10px 12px;border-radius:12px 12px 12px 2px;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:2;opacity:0;translate:0 6px;transition:opacity .2s,translate .2s;pointer-events:none}
+.chibi-btn:hover .chibi{filter:drop-shadow(0 0 10px rgba(143,184,255,.45))}
+.bubble{position:absolute;right:10px;top:10px;max-width:min(46%,220px);margin:0;background:#fff;color:#0b2347;font-size:14px;line-height:1.4;padding:10px 12px;border-radius:12px 12px 12px 2px;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:2;opacity:0;translate:0 6px;transition:opacity .2s,translate .2s;pointer-events:none}
 .bubble.show{opacity:1;translate:0 0}
 .pc-top{position:relative}
 .lv{margin:0 0 0 auto;align-self:flex-start;background:var(--r5);color:#1b1606;font:700 14px var(--head);padding:4px 10px;border-radius:6px}
@@ -250,3 +250,6 @@ body.is-plain .contact{display:none}
 @media(prefers-reduced-motion:reduce){
   .bob,.peace,.wave,.eyes,.halo,.pip,.pip-eyes,.pip-jet,.card[data-r="5"] .art::after{animation:none!important}
 }
+
+.ct-name{display:flex;align-items:center;gap:12px}
+.ct-name svg{width:22px;height:22px;fill:#fff;flex:none}

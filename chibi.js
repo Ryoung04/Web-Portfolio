@@ -70,15 +70,104 @@ window.CHIBI = (() => {
     <path d="M132 162 Q150 176 146 198" stroke="${C.jacket}" stroke-width="20" fill="none" stroke-linecap="round"/>
     <circle cx="145" cy="204" r="10" fill="${C.skin}"/>`;
 
-  const reise = (pose = 'peace') => `
-    <svg class="chibi" viewBox="0 0 200 256" role="img" aria-label="Cartoon of Reise ${pose === 'wave' ? 'waving' : 'making a peace sign'}">
-      <ellipse cx="101" cy="246" rx="58" ry="8" fill="#000" opacity=".25"/>
-      <g class="bob">
-        ${legs}${torso}${restArm}
-        <g class="head">${hairBack}${face}${hairFront}</g>
-        ${pose === 'wave' ? waveArm : peaceArm}
+  // Static 2D scene: Reise at a desk, playing a gacha game on the monitor, PC tower beside the desk.
+  const reise = () => {
+    const rays = Array.from({length: 12}, (_, k) => { const a = k * Math.PI / 6, x = 222 + Math.cos(a) * 60, y = 102 + Math.sin(a) * 60; return `<path d="M222 102 L${(x - Math.sin(a) * 5).toFixed(1)} ${(y + Math.cos(a) * 5).toFixed(1)} L${(x + Math.sin(a) * 5).toFixed(1)} ${(y - Math.cos(a) * 5).toFixed(1)}Z"/>`; }).join('');
+    return `
+    <svg class="chibi scene" viewBox="0 -14 320 254" role="img" aria-label="Cartoon of Reise at a desk playing a gacha game on a PC">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a7a"/><stop offset="1" stop-color="#0b1f45"/></linearGradient>
+        <clipPath id="scrClip"><rect x="176" y="66" width="92" height="72" rx="3"/></clipPath>
+      </defs>
+      <ellipse cx="170" cy="222" rx="150" ry="10" fill="#000" opacity=".25"/>
+
+      <!-- glow from the screen -->
+      <path d="M176 70 L112 64 L112 120 L176 136Z" fill="#8fb8ff" opacity=".08"/>
+
+      <!-- chair -->
+      <rect x="52" y="88" width="30" height="82" rx="12" fill="#13161c"/>
+      <rect x="62" y="96" width="10" height="62" rx="5" fill="#3d7fd6"/>
+      <rect x="60" y="162" width="64" height="12" rx="6" fill="#13161c"/>
+      <rect x="88" y="174" width="6" height="26" fill="#2a2f38"/>
+      <path d="M62 206 L120 206" stroke="#2a2f38" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="64" cy="212" r="5" fill="#13161c"/><circle cx="118" cy="212" r="5" fill="#13161c"/>
+
+      <!-- desk -->
+      <rect x="126" y="146" width="168" height="10" rx="3" fill="#6b4a32"/>
+      <rect x="126" y="146" width="168" height="3" rx="1.5" fill="#8a6345"/>
+      <rect x="134" y="156" width="8" height="62" fill="#4f3624"/><rect x="278" y="156" width="8" height="62" fill="#4f3624"/>
+
+      <!-- monitor -->
+      <rect x="216" y="138" width="12" height="8" fill="#2a2f38"/>
+      <rect x="204" y="143" width="36" height="4" rx="2" fill="#2a2f38"/>
+      <rect x="171" y="61" width="102" height="82" rx="6" fill="#16191f"/>
+      <rect x="176" y="66" width="92" height="72" rx="3" fill="url(#scr)"/>
+      <g clip-path="url(#scrClip)">
+        <g fill="#f2d27a" opacity=".35">${rays}</g>
+        <circle cx="222" cy="102" r="22" fill="#f2d27a" opacity=".25"/>
+        <rect x="208" y="80" width="28" height="40" rx="3" fill="#0e2c3d" stroke="#f2d27a" stroke-width="2"/>
+        <circle cx="222" cy="94" r="7" fill="#8fb8ff"/>
+        <path d="M212 118 C212 106 232 106 232 118Z" fill="#8fb8ff"/>
+        <text x="222" y="131" text-anchor="middle" font-size="8" fill="#f2d27a" font-family="sans-serif">★★★★★</text>
+        <rect x="180" y="70" width="20" height="5" rx="2.5" fill="#e8f1f4" opacity=".5"/>
+        <rect x="246" y="70" width="18" height="5" rx="2.5" fill="#f2d27a" opacity=".7"/>
+      </g>
+
+      <!-- keyboard, mouse, mug -->
+      <rect x="146" y="141" width="48" height="5" rx="2" fill="#2a2f38"/>
+      <rect x="148" y="141" width="44" height="2" rx="1" fill="#3d7fd6" opacity=".7"/>
+      <ellipse cx="202" cy="144" rx="5" ry="3" fill="#2a2f38"/>
+      <rect x="250" y="128" width="13" height="18" rx="2" fill="#e8f1f4"/>
+      <path d="M263 132 q7 0 7 6 q0 6-7 6" stroke="#e8f1f4" stroke-width="2.5" fill="none"/>
+      <rect x="250" y="134" width="13" height="4" fill="#3d7fd6"/>
+
+      <!-- PC tower -->
+      <rect x="292" y="112" width="26" height="106" rx="3" fill="#16191f"/>
+      <rect x="295" y="118" width="20" height="92" rx="2" fill="#0b1f45"/>
+      <g fill="none" stroke-width="2.5"><circle cx="305" cy="136" r="7" stroke="#6fd3ff"/><circle cx="305" cy="160" r="7" stroke="#8fb8ff"/><circle cx="305" cy="184" r="7" stroke="#6fd3ff"/></g>
+      <g fill="#6fd3ff" opacity=".4"><circle cx="305" cy="136" r="2"/><circle cx="305" cy="160" r="2"/><circle cx="305" cy="184" r="2"/></g>
+      <rect x="295" y="203" width="20" height="3" rx="1.5" fill="#f2d27a" opacity=".8"/>
+
+      <!-- Reise: legs -->
+      <path d="M86 160 L134 160 Q142 160 142 168 L142 172 L92 176 Q82 172 86 160Z" fill="${C.jeans}"/>
+      <path d="M126 162 L144 162 L148 206 L128 206Z" fill="${C.jeans}"/>
+      <path d="M136 164 L144 164 L148 206 L140 206Z" fill="${C.jeansSh}" opacity=".6"/>
+      <path d="M124 204 L150 204 Q160 205 160 212 L124 212Z" fill="${C.shoe}"/>
+
+      <!-- body -->
+      <path d="M74 118 Q74 104 90 104 L104 104 Q118 106 118 122 L118 164 L78 166 Q72 150 74 118Z" fill="${C.jacket}"/>
+      <path d="M104 106 Q114 110 116 124 L116 160 L108 162 L106 116Z" fill="${C.hoodie}"/>
+      <path d="M76 104 Q72 92 84 90 L98 92 Q88 98 86 108Z" fill="${C.hoodie}"/>
+      <path d="M80 104 Q78 96 86 94" stroke="${C.hoodieSh}" stroke-width="3" fill="none"/>
+      <path d="M90 108 L88 162" stroke="${C.jacketHi}" stroke-width="2"/>
+
+      <!-- arm to keyboard -->
+      <path d="M96 118 Q112 140 146 140" stroke="${C.jacket}" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M100 124 Q114 140 140 138" stroke="${C.jacketHi}" stroke-width="2" fill="none"/>
+      <ellipse cx="152" cy="139" rx="7" ry="5" fill="${C.skin}"/>
+
+      <!-- head (three-quarter view, facing the monitor) -->
+      <g>
+        <path d="M60 52 C56 30 74 14 98 14 C124 14 142 30 140 56 C140 66 138 72 134 76 L66 76 C62 70 60 62 60 52Z" fill="${C.hair}"/>
+        <path d="M68 60 C66 40 82 28 102 28 C124 28 140 42 138 64 C138 86 124 100 104 100 C84 100 70 86 68 60Z" fill="${C.skin}"/>
+
+        <path d="M60 52 C58 40 64 30 74 26 L78 56 C76 64 72 70 68 72 C64 66 61 60 60 52Z" fill="${C.hair}"/>
+        <path d="M74 22 C88 12 116 10 132 22 C142 30 144 44 140 56 L134 50 L132 62 L126 48 L120 60 L116 46 L108 56 L106 44 L96 52 L94 40 L84 46 L78 34Z" fill="${C.hair}"/>
+        <path d="M78 58 C70 56 68 70 74 76 C78 80 84 78 84 72Z" fill="${C.skin}"/>
+        <path d="M77 63 C74 64 74 70 78 73" stroke="${C.skinSh}" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="78" cy="79" r="2.4" fill="#e9eef5" stroke="#9aa6b5" stroke-width=".8"/>
+        <path d="M86 22 C98 16 114 16 126 22 M100 30 C110 26 122 28 130 36" stroke="${C.hairHi}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M74 22 q-4-8 4-12 M104 12 q4-8 12-6" stroke="${C.hair}" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M116 60 q6-3 12 0" stroke="${C.hair}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="123" cy="70" rx="5" ry="6.5" fill="${C.eye}"/>
+        <circle cx="125" cy="67.5" r="2" fill="#fff"/>
+        <circle cx="121.5" cy="73" r="1" fill="#fff" opacity=".8"/>
+        <ellipse cx="110" cy="80" rx="6" ry="3.5" fill="${C.blush}" opacity=".55"/>
+        <path d="M137 72 q3 3 0 6" stroke="${C.skinSh}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M118 88 q6 4 11 -1" stroke="#7a2b2b" stroke-width="2.2" fill="none" stroke-linecap="round"/>
       </g>
     </svg>`;
+  };
 
   // Pip: a little companion drone.
   const pip = () => `

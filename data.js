@@ -129,14 +129,13 @@ window.PORTFOLIO = {
 
   // About me: an intro line plus "side quest" cards. Add as many cards as you like.
   about: {
-    intro: "Outside of code, I'm usually planning the next trip, hanging out with friends, or deep in a game's story. Here's what keeps me busy.",
+    intro: "A few things I'm into when I'm away from the keyboard (or at least away from work).",
     interests: [
-      { title: "Explorer", text: "I love to travel, whether it's a weekend in-state, a road trip one state over, or a flight to another country." },
-      { title: "People person", text: "Meeting new people and spending time with friends recharges me, and it makes me a better teammate too." },
-      { title: "Gacha storyteller", text: "My quiet time goes to gacha games. I get immersed in their stories and love pulling for the characters I connect with." },
-      { title: "FPS veteran", text: "I grew up on shooters, and they're still my go-to for some competitive fun." },
-      { title: "Leveling up", text: "Currently studying for CompTIA Security+ and AWS Certified Cloud Practitioner." },
-      { title: "Musician, again", text: "I recently picked the violin and piano back up." }
+      { title: "Travel", text: "Whether it's a quick in-state trip, a drive to the next state over, or a flight abroad, I'm always planning the next one." },
+      { title: "Friends and new people", text: "I enjoy meeting new people and spending time with friends." },
+      { title: "Gaming", text: "Gacha games for their stories and characters, and shooters, which I grew up playing." },
+      { title: "Certifications", text: "Studying for CompTIA Security+ and AWS Certified Cloud Practitioner." },
+      { title: "Music", text: "Back to playing violin and piano after a break." }
     ]
   }
 };
