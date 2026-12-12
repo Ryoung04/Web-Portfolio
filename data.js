@@ -212,6 +212,26 @@ window.PORTFOLIO = {
     ]
   },
 
+  // Game Shelf in "Off the Clock". Each entry is a game case on the shelf; click one to open it.
+  // color/ink are the spine colors. Edit the words freely, they're drafts.
+  shelf: [
+    { title: "Honkai: Star Rail", short: "HSR", genre: "Turn-Based RPG", status: "Playing Now", color: "#1f3f8f", ink: "#f2d27a",
+      why: "The stories and characters are what keep me coming back. Every new update feels like opening the next chapter of a book.",
+      borrow: "How every character feels like a real person with their own story, not just a set of stats." },
+    { title: "Omori", genre: "Psychological RPG", status: "Finished", color: "#eceaf4", ink: "#1b1b2a",
+      why: "A small game with a story that hits harder than most big ones. It stayed with me long after the credits.",
+      borrow: "Letting the art style and music carry the emotion, and a twist that makes you want to play it again." },
+    { title: "Valorant", genre: "Tactical Shooter", status: "Playing Now", color: "#c8323c", ink: "#fff3f0",
+      why: "I grew up on shooters, and this is the one I keep coming back to with friends.",
+      borrow: "Clean, readable gameplay where every round feels fair and every win feels earned." },
+    { title: "Grand Theft Auto VI", short: "GTA VI", genre: "Open World", status: "Playing Now", color: "#6a3fa0", ink: "#ffd9a8",
+      why: "An open world that feels alive. There's always something happening around the next corner.",
+      borrow: "Building a world through small details, so it feels lived-in instead of just big." },
+    { title: "Roblox", genre: "Sandbox · Creation", status: "Playing and Building", color: "#2c2f36", ink: "#e8f1f4",
+      why: "It's where I play with friends, and where I'm starting to build my own story-driven game.",
+      borrow: "How fast you can go from an idea to something people can actually play and share." }
+  ],
+
   // Photo strip under "Off the clock". Add or remove entries freely.
   gallery: [
     { src: "img/g-snow.jpg", alt: "Reise standing in deep snow by a misty river" },

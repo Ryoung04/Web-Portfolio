@@ -12,9 +12,10 @@ My personal portfolio, built with a gacha-game theme. I'm a Computer Science stu
 - **About Me and Currently.** Who I am, what got me into CS, and what I'm learning, playing and building right now.
 - **Story So Far.** A timeline from my first AP Computer Science class in 2021 to graduation.
 - **Off the Clock and Snapshots.** Travel, friends, games and certifications, plus an auto-sliding photo strip.
+- **Game Shelf.** Pull a game off the shelf to see why it stuck with me and what I would borrow from it as a game developer.
 - **Live from GitHub.** Recent pushes and active repos, pulled straight from the GitHub API.
 - **Project Cards and Case Studies.** The BeaconSD case study (2nd Place, SanD Hacks 2026) has its own page.
-- **Little Extras.** A 2D chibi of me at my desk, a helper drone named Pip, and 7 hidden achievements to unlock.
+- **Little Extras.** A 2D chibi of me at my desk, a helper drone named Pip, and 8 hidden achievements to unlock.
 
 ## Built With
 
