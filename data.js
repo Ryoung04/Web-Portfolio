@@ -44,7 +44,7 @@ window.PORTFOLIO = {
         "Built a REST API on Neon PostgreSQL with PostGIS spatial indexes, serving map-area queries with pagination and flagging barriers within 30 m of a planned walking route.",
         "Automated safe data refreshes: each import runs on a temporary database branch and replaces production only after passing validation, with stale records marked outdated and every run logged."
       ],
-      links: { devpost: "", repo: "", demo: "" }
+      links: { devpost: "https://devpost.com/software/beacon-sd", repo: "", demo: "" }
     },
     {
       id: "ballot",

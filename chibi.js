@@ -7,13 +7,14 @@ window.CHIBI = (() => {
     jeans: '#2f5a9a', jeansSh: '#24477c', shoe: '#121418', eye: '#2a1810', blush: '#f29a9a'
   };
 
-  // Curly hair: a cap plus a crown of curls.
-  const curls = [[52,70,16],[62,50,18],[82,38,19],[104,34,20],[126,38,19],[145,50,18],[152,70,15],[70,42,14],[118,30,14],[94,30,13],[138,60,13],[58,60,13]];
-  const hair = `
-    <path d="M44 96 C40 56 70 30 102 30 C136 30 164 54 158 98 C150 80 140 74 128 72 C118 82 98 84 86 76 C72 82 58 86 44 96Z" fill="${C.hair}"/>
-    ${curls.map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.hair}"/>`).join('')}
-    <path d="M70 46 q10-8 22-4 M110 36 q12-4 22 4 M128 54 q10 2 14 12" stroke="${C.hairHi}" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M78 74 q8 10 2 22 q10-8 12-20 q6 8 14 8 q-2-6 0-12" fill="${C.hair}"/>`;
+  // Comma haircut, styled up: volume swept up and back, one comma-shaped lock on the forehead.
+  const hairBack = `
+    <path d="M46 104 C40 80 42 62 52 50 L150 50 C160 62 162 80 156 104 C150 96 148 88 146 80 L56 80 C54 88 52 96 46 104Z" fill="${C.hair}"/>`;
+  const hairFront = `
+    <path d="M46 98 C38 64 52 30 84 16 C106 6 136 10 152 28 C166 44 164 72 156 98 C153 88 150 82 144 76 Q122 62 98 66 Q72 70 58 78 C53 84 49 90 46 98Z" fill="${C.hair}"/>
+    <path d="M58 70 C62 46 82 28 112 20 M74 64 C82 44 104 30 136 28 M96 62 C108 48 128 42 150 48" stroke="${C.hairHi}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M90 64 C72 70 66 82 72 92 C75 97 80 96 79 92 C75 84 80 74 98 66Z" fill="${C.hair}"/>
+    <path d="M86 70 C76 76 72 84 74 90" stroke="${C.hairHi}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
 
   const face = `
     <ellipse cx="44" cy="100" rx="9" ry="12" fill="${C.skin}"/>
@@ -72,7 +73,7 @@ window.CHIBI = (() => {
       <ellipse cx="101" cy="246" rx="58" ry="8" fill="#000" opacity=".25"/>
       <g class="bob">
         ${legs}${torso}${restArm}
-        <g class="head">${hair.split('\n')[1]}${face}${hair.split('\n').slice(2).join('')}</g>
+        <g class="head">${hairBack}${face}${hairFront}</g>
         ${pose === 'wave' ? waveArm : peaceArm}
       </g>
     </svg>`;
