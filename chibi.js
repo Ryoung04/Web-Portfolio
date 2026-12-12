@@ -74,7 +74,7 @@ window.CHIBI = (() => {
   const reise = () => {
     const rays = Array.from({length: 12}, (_, k) => { const a = k * Math.PI / 6, x = 222 + Math.cos(a) * 60, y = 102 + Math.sin(a) * 60; return `<path d="M222 102 L${(x - Math.sin(a) * 5).toFixed(1)} ${(y + Math.cos(a) * 5).toFixed(1)} L${(x + Math.sin(a) * 5).toFixed(1)} ${(y - Math.cos(a) * 5).toFixed(1)}Z"/>`; }).join('');
     return `
-    <svg class="chibi scene" viewBox="0 -14 320 254" role="img" aria-label="Cartoon of Reise at a desk playing a gacha game on a PC">
+    <svg class="chibi scene" viewBox="0 -14 364 254" role="img" aria-label="Cartoon of Reise at a desk playing a gacha game on a PC">
       <defs>
         <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a7a"/><stop offset="1" stop-color="#0b1f45"/></linearGradient>
         <clipPath id="scrClip"><rect x="176" y="66" width="92" height="72" rx="3"/></clipPath>
@@ -92,12 +92,27 @@ window.CHIBI = (() => {
       <path d="M62 206 L120 206" stroke="#2a2f38" stroke-width="6" stroke-linecap="round"/>
       <circle cx="64" cy="212" r="5" fill="#13161c"/><circle cx="118" cy="212" r="5" fill="#13161c"/>
 
-      <!-- desk -->
-      <rect x="126" y="146" width="168" height="10" rx="3" fill="#6b4a32"/>
-      <rect x="126" y="146" width="168" height="3" rx="1.5" fill="#8a6345"/>
-      <rect x="134" y="156" width="8" height="62" fill="#4f3624"/><rect x="278" y="156" width="8" height="62" fill="#4f3624"/>
+      <!-- wall shelf with hackathon trophy and a figure -->
+      <rect x="250" y="22" width="96" height="5" rx="2" fill="#6b4a32"/>
+      <path d="M262 22 l-4-14 h16 l-4 14Z M260 8 q-6 0-6 5 q0 4 5 4 M272 8 q6 0 6 5 q0 4-5 4" fill="#c9ced6" stroke="#c9ced6" stroke-width="1"/>
+      <rect x="261" y="17" width="10" height="5" fill="#9aa1ab"/>
+      <rect x="290" y="4" width="16" height="18" rx="2" fill="#8fb8ff" opacity=".35" stroke="#8fb8ff"/>
+      <circle cx="298" cy="10" r="3.5" fill="#f2d27a"/><path d="M293 21 q5-8 10 0Z" fill="#f2d27a"/>
+      <path d="M322 22 q-2-10 6-14 q4 8-2 14Z M330 22 q2-12 10-12 q0 9-8 12Z" fill="#4c9a6a"/>
+      <rect x="318" y="14" width="20" height="8" rx="2" fill="#e8f1f4"/>
 
-      <!-- monitor -->
+      <!-- desk -->
+      <rect x="126" y="146" width="226" height="10" rx="3" fill="#6b4a32"/>
+      <rect x="126" y="146" width="226" height="3" rx="1.5" fill="#8a6345"/>
+      <rect x="134" y="156" width="8" height="62" fill="#4f3624"/><rect x="336" y="156" width="8" height="62" fill="#4f3624"/>
+
+      <!-- PC tower under the desk -->
+      <rect x="286" y="160" width="40" height="58" rx="3" fill="#16191f"/>
+      <rect x="290" y="165" width="26" height="48" rx="2" fill="#0b1f45"/>
+      <g fill="none" stroke-width="2.2"><circle cx="303" cy="177" r="6" stroke="#6fd3ff"/><circle cx="303" cy="198" r="6" stroke="#8fb8ff"/></g>
+      <rect x="319" y="166" width="3" height="46" rx="1.5" fill="#6fd3ff" opacity=".8"/>
+
+      <!-- main monitor: gacha pull -->
       <rect x="216" y="138" width="12" height="8" fill="#2a2f38"/>
       <rect x="204" y="143" width="36" height="4" rx="2" fill="#2a2f38"/>
       <rect x="171" y="61" width="102" height="82" rx="6" fill="#16191f"/>
@@ -113,20 +128,28 @@ window.CHIBI = (() => {
         <rect x="246" y="70" width="18" height="5" rx="2.5" fill="#f2d27a" opacity=".7"/>
       </g>
 
-      <!-- keyboard, mouse, mug -->
+      <!-- second monitor (vertical): code editor -->
+      <rect x="298" y="134" width="8" height="12" fill="#2a2f38"/>
+      <rect x="290" y="143" width="24" height="4" rx="2" fill="#2a2f38"/>
+      <rect x="280" y="44" width="44" height="92" rx="5" fill="#16191f"/>
+      <rect x="284" y="48" width="36" height="84" rx="2" fill="#0a1620"/>
+      <g stroke-width="3" stroke-linecap="round">
+        <path d="M288 56 h14" stroke="#8fb8ff"/><path d="M292 63 h20" stroke="#e8f1f4" opacity=".6"/><path d="M292 70 h12" stroke="#f2d27a"/>
+        <path d="M296 77 h18" stroke="#6fd3ff"/><path d="M296 84 h10" stroke="#e8f1f4" opacity=".6"/><path d="M292 91 h16" stroke="#8fb8ff"/>
+        <path d="M288 98 h8" stroke="#e8f1f4" opacity=".6"/><path d="M288 108 h18" stroke="#f2d27a"/><path d="M292 115 h14" stroke="#6fd3ff"/><path d="M292 122 h20" stroke="#e8f1f4" opacity=".6"/>
+      </g>
+
+      <!-- keyboard, mouse, mug, lamp -->
       <rect x="146" y="141" width="48" height="5" rx="2" fill="#2a2f38"/>
       <rect x="148" y="141" width="44" height="2" rx="1" fill="#3d7fd6" opacity=".7"/>
       <ellipse cx="202" cy="144" rx="5" ry="3" fill="#2a2f38"/>
-      <rect x="250" y="128" width="13" height="18" rx="2" fill="#e8f1f4"/>
-      <path d="M263 132 q7 0 7 6 q0 6-7 6" stroke="#e8f1f4" stroke-width="2.5" fill="none"/>
-      <rect x="250" y="134" width="13" height="4" fill="#3d7fd6"/>
-
-      <!-- PC tower -->
-      <rect x="292" y="112" width="26" height="106" rx="3" fill="#16191f"/>
-      <rect x="295" y="118" width="20" height="92" rx="2" fill="#0b1f45"/>
-      <g fill="none" stroke-width="2.5"><circle cx="305" cy="136" r="7" stroke="#6fd3ff"/><circle cx="305" cy="160" r="7" stroke="#8fb8ff"/><circle cx="305" cy="184" r="7" stroke="#6fd3ff"/></g>
-      <g fill="#6fd3ff" opacity=".4"><circle cx="305" cy="136" r="2"/><circle cx="305" cy="160" r="2"/><circle cx="305" cy="184" r="2"/></g>
-      <rect x="295" y="203" width="20" height="3" rx="1.5" fill="#f2d27a" opacity=".8"/>
+      <rect x="252" y="130" width="12" height="16" rx="2" fill="#e8f1f4"/>
+      <path d="M264 134 q6 0 6 5 q0 5-6 5" stroke="#e8f1f4" stroke-width="2.5" fill="none"/>
+      <rect x="252" y="135" width="12" height="4" fill="#3d7fd6"/>
+      <path d="M336 146 L336 110 L346 96" stroke="#2a2f38" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M338 92 L354 100 L348 106Z" fill="#2a2f38"/>
+      <path d="M349 104 L340 146 L360 146Z" fill="#f2d27a" opacity=".12"/>
+      <rect x="330" y="144" width="14" height="3" rx="1.5" fill="#2a2f38"/>
 
       <!-- Reise: legs -->
       <path d="M86 160 L134 160 Q142 160 142 168 L142 172 L92 176 Q82 172 86 160Z" fill="${C.jeans}"/>
@@ -155,7 +178,9 @@ window.CHIBI = (() => {
         <path d="M74 22 C88 12 116 10 132 22 C142 30 144 44 140 56 L134 50 L132 62 L126 48 L120 60 L116 46 L108 56 L106 44 L96 52 L94 40 L84 46 L78 34Z" fill="${C.hair}"/>
         <path d="M78 58 C70 56 68 70 74 76 C78 80 84 78 84 72Z" fill="${C.skin}"/>
         <path d="M77 63 C74 64 74 70 78 73" stroke="${C.skinSh}" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <circle cx="78" cy="79" r="2.4" fill="#e9eef5" stroke="#9aa6b5" stroke-width=".8"/>
+        <path d="M62 32 C72 26 88 30 94 42 L94 58 L90 70 L86 62 L83 78 L78 66 L72 76 L70 64 L64 70 C60 58 58 44 62 32Z" fill="${C.hair}"/>
+        <path d="M70 40 C76 46 80 56 80 66 M84 40 C88 48 90 56 88 64" stroke="${C.hairHi}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+        <circle cx="79" cy="81" r="2.4" fill="#e9eef5" stroke="#9aa6b5" stroke-width=".8"/>
         <path d="M86 22 C98 16 114 16 126 22 M100 30 C110 26 122 28 130 36" stroke="${C.hairHi}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         <path d="M74 22 q-4-8 4-12 M104 12 q4-8 12-6" stroke="${C.hair}" stroke-width="4" fill="none" stroke-linecap="round"/>
         <path d="M116 60 q6-3 12 0" stroke="${C.hair}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
