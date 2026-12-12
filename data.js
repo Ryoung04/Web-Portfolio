@@ -203,18 +203,18 @@ window.PORTFOLIO = {
 
   // Photo strip under "Off the clock". Add or remove entries freely.
   gallery: [
-    { src: "img/g-marinabay.jpg", alt: "Reise on a rooftop looking out at Marina Bay Sands" },
-    { src: "img/g-jelly.jpg", alt: "Reise watching orange jellyfish in an aquarium tank" },
-    { src: "img/g-hike.jpg", alt: "Reise and friends at a lookout over a quarry lake" },
     { src: "img/g-snow.jpg", alt: "Reise standing in deep snow by a misty river" },
     { src: "img/g-husky.jpg", alt: "Reise in snow gear taking a selfie with a husky" },
-    { src: "img/g-lajolla.jpg", alt: "Reise with four friends by the ocean" },
-    { src: "img/g-tunnel.jpg", alt: "Reise looking up at sharks in an aquarium tunnel" },
+    { src: "img/g-hike.jpg", alt: "Reise and friends at a lookout over a quarry lake" },
     { src: "img/g-overlook.jpg", alt: "Reise in a UC Irvine hoodie at a city overlook" },
     { src: "img/g-torii.jpg", alt: "A red torii gate standing in the sea, framed by pine branches" },
-    { src: "img/g-sushi.jpg", alt: "Reise and friends at a sushi dinner" },
+    { src: "img/g-coast.jpg", alt: "Reise sitting on boulders by the sea" },
+    { src: "img/g-lajolla.jpg", alt: "Reise with four friends by the ocean" },
     { src: "img/g-train.jpg", alt: "Reise sitting on a train with a backpack" },
+    { src: "img/g-tunnel.jpg", alt: "Reise looking up at sharks in an aquarium tunnel" },
     { src: "img/g-cafe.jpg", alt: "Reise and five friends in a café" },
-    { src: "img/g-coast.jpg", alt: "Reise sitting on boulders by the sea" }
+    { src: "img/g-marinabay.jpg", alt: "Reise on a rooftop looking out at Marina Bay Sands" },
+    { src: "img/g-jelly.jpg", alt: "Reise watching orange jellyfish in an aquarium tank" },
+    { src: "img/g-sushi.jpg", alt: "Reise and friends at a sushi dinner" }
   ]
 };
