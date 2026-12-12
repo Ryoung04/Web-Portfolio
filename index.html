@@ -122,6 +122,30 @@
       </div>
     </section>
 
+    <section class="band gh" id="github" aria-labelledby="ghH" hidden>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow" aria-hidden="true">Daily commissions</p>
+            <h2 id="ghH">Live from GitHub</h2>
+          </div>
+          <a class="btn ghost" id="ghProfile" href="#" target="_blank" rel="noopener">View profile <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="gh-grid">
+          <div class="gh-panel">
+            <dl class="gh-stats" id="ghStats"></dl>
+            <h3 class="gh-sub">Recent activity</h3>
+            <ol class="gh-feed" id="ghFeed"></ol>
+          </div>
+          <div class="gh-panel">
+            <h3 class="gh-sub">Recently active repos</h3>
+            <ul class="gh-repos" id="ghRepos"></ul>
+          </div>
+        </div>
+        <p class="gh-note" id="ghNote">Pulled live from the public GitHub API.</p>
+      </div>
+    </section>
+
     <section class="band log" id="log" aria-labelledby="logH">
       <div class="wrap">
         <p class="eyebrow" aria-hidden="true">Records</p>
@@ -191,5 +215,6 @@
 <script src="data.js"></script>
 <script src="chibi.js"></script>
 <script src="app.js"></script>
+<script src="gh.js"></script>
 </body>
 </html>

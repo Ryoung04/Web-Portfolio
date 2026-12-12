@@ -12,6 +12,7 @@ My personal portfolio, built with a gacha-game theme. I'm a Computer Science stu
 - **About me and Currently.** Who I am, what got me into CS, and what I'm learning, playing and building right now.
 - **Story so far.** A timeline from my first AP Computer Science class in 2021 to graduation.
 - **Off the clock and Snapshots.** Travel, friends, games and certifications, plus an auto-sliding photo strip.
+- **Live from GitHub.** Recent pushes and active repos, pulled straight from the GitHub API.
 - **Project cards and case studies.** The BeaconSD case study (2nd place, SanD Hacks 2026) has its own page.
 - **Little extras.** A 2D chibi of me at my desk, a helper drone named Pip, and 7 hidden achievements to unlock.
 
@@ -28,6 +29,7 @@ The site is designed to stay fast and accessible. It works with a keyboard and s
 | `data.js` | All the content: bio, projects, experience, skills, timeline, photos and contact links. **Edit this to update the site.** |
 | `app.js` | Renders the page from `data.js`, along with the warp animation, achievements and photo strip. |
 | `chibi.js` | Hand-written SVG drawings of the desk scene and Pip. |
+| `gh.js` | The "Live from GitHub" panel. Pulls public activity from the GitHub API and caches it for 30 minutes. |
 | `case.js` and `projects/` | Case-study pages, built from each project's `caseStudy` data. |
 | `styles.css` | Colors and layout. The palette variables are at the top. |
 | `img/` | Photos. Location data is stripped before upload. |
