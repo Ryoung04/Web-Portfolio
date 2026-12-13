@@ -248,7 +248,7 @@
     st.innerHTML = lines + `<svg class="sigil" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" class="sg1"/><circle cx="100" cy="100" r="74" class="sg2"/><circle cx="100" cy="100" r="56" class="sg3"/><path class="sg4" d="M100 8 L108 92 L192 100 L108 108 L100 192 L92 108 L8 100 L92 92Z"/></svg><div class="orb"></div><div class="shock"></div><div class="flash"></div>`;
     ov.classList.remove('play', 'skipped'); void ov.offsetWidth; ov.classList.add('play');
     pulls++; const isNew = !seen.has(p.id); seen.add(p.id); save('ry-seen', [...seen]);
-    $('#ovMeta').innerHTML = `Pull #${pulls}${isNew ? ' <b class="new">NEW!</b>' : ''}`;
+    $('#ovMeta').innerHTML = isNew ? '<b class="new">NEW!</b>' : '';
     unlock('first'); if (p.rarity >= 5) unlock('five'); if (D.projects.every(x => seen.has(x.id))) unlock('all');
     const box = $('#ovCard'); box.innerHTML = card(p).replace(/ id="card-[^"]*"/, '');
     $('#ovTitle').textContent = `Warp result: ${p.name}, ${p.rarity} star`;
