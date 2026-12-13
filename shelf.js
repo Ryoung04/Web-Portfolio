@@ -35,12 +35,22 @@
       <rect x="20" y="180" width="40" height="40" rx="4" fill="${k}" opacity=".4"/><rect x="140" y="40" width="34" height="34" rx="4" fill="${k}" opacity=".35"/><rect x="150" y="170" width="24" height="24" rx="3" fill="${k}" opacity=".25"/>`
   };
   if (mount && SH.length) {
+    const PC = D.about?.pages?.gaming?.pc || {}, DEV = PC.devlog, BIN = PC.bin || [];
+    const others = (D.about?.interests || []).filter(x => x.slug && x.slug !== 'gaming' && D.about?.pages?.[x.slug]);
     const svg = (g, cls) => ART[g.art] ? `<svg class="${cls}" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[g.art](g.ink)}</svg>` : '';
-    const playing = SH.filter(g => /^playing/i.test(g.status || ''));
+    const isPlay = g => /^playing/i.test(g.status || '');
+    const playing = SH.filter(isPlay);
     const finished = SH.filter(g => /finished/i.test(g.status || '')).length;
-    const gc = {}; SH.forEach(g => { const w = (g.genre || '').split(' ').pop(); gc[w] = (gc[w] || 0) + 1; }); const top = Object.keys(gc).sort((a, b) => gc[b] - gc[a])[0] || '';
+    const bucket = g => /RPG/.test(g.genre) ? 'RPG' : /Shooter/.test(g.genre) ? 'Shooter' : /Sandbox/.test(g.genre) ? 'Sandbox' : /Open.World/.test(g.genre) ? 'Open World' : (g.genre || 'Other');
+    const gc = {}; SH.forEach(g => { const w = bucket(g); gc[w] = (gc[w] || 0) + 1; });
+    const ranked = Object.keys(gc).sort((a, b) => gc[b] - gc[a]), top = ranked[0] || '';
+    const SYS = [
+      DEV && { id: 'devlog', name: 'Roblox Devlog.txt', icon: '<span class="si si-note"><i></i><i></i><i></i></span>' },
+      { id: 'stats', name: 'Genre Stats', icon: '<span class="si si-chart"><i style="--h:80%"></i><i style="--h:45%"></i><i style="--h:60%"></i><i style="--h:30%"></i></span>' },
+      BIN.length && { id: 'bin', name: 'Recycle Bin', icon: '<span class="si si-bin"><i></i></span>' }
+    ].filter(Boolean);
     mount.innerHTML = `<div class="rig">
-      <div class="gal-head"><h2 id="rigH">Game Library</h2><p class="shelf-hint">The PC's on. Click a game on the screen to launch it.</p></div>
+      <div class="gal-head"><h2 id="rigH">Game Library</h2><p class="shelf-hint">The PC's on. Click a game on the screen to launch it, or open the apps on the right.</p></div>
       <ul class="rig-stats">
         <li><b>${SH.length}</b><span>Games in Library</span></li>
         <li><b>${playing.length}</b><span>Playing Now</span></li>
@@ -51,21 +61,35 @@
         <div class="monitor">
           <div class="screen" id="rigScreen">
             <div class="desk-area">
-              <div class="lib-tabs" role="tablist" aria-label="Filter games">
-                <button role="tab" aria-selected="true" data-f="all">All Games <span>${SH.length}</span></button>
-                <button role="tab" aria-selected="false" data-f="playing">Playing Now <span>${playing.length}</span></button>
+              <div class="desk-main">
+                <div class="lib-tabs" role="tablist" aria-label="Filter games">
+                  <button role="tab" aria-selected="true" data-f="all">All Games <span>${SH.length}</span></button>
+                  <button role="tab" aria-selected="false" data-f="playing">Playing Now <span>${playing.length}</span></button>
+                </div>
+                <ul class="gicons" aria-labelledby="rigH">${SH.map((g, i) => `
+                  <li data-play="${isPlay(g) ? 1 : 0}" data-name="${esc((g.title + ' ' + (g.short || '') + ' ' + g.genre).toLowerCase())}"><button class="gicon" type="button" data-i="${i}" style="--sc:${esc(g.color)};--si:${esc(g.ink)}">
+                    <span class="gi-tile">${svg(g, 'gi-art')}${isPlay(g) ? '<i class="gi-live" title="Playing now"></i>' : ''}</span>
+                    <span class="gi-name">${esc(g.short || g.title)}</span></button></li>`).join('')}
+                </ul>
+                <p class="gi-none" id="giNone" hidden>No games match that search.</p>
               </div>
-              <ul class="gicons" aria-labelledby="rigH">${SH.map((g, i) => `
-                <li data-play="${/^playing/i.test(g.status || '') ? 1 : 0}"><button class="gicon" type="button" data-i="${i}" style="--sc:${esc(g.color)};--si:${esc(g.ink)}">
-                  <span class="gi-tile">${svg(g, 'gi-art')}${/^playing/i.test(g.status || '') ? '<i class="gi-live" title="Playing now"></i>' : ''}</span>
-                  <span class="gi-name">${esc(g.short || g.title)}</span></button></li>`).join('')}
-              </ul>
+              <div class="desk-side">
+                ${playing.length ? `<div class="np-widget" aria-live="off"><p class="np-k"><i></i>Now Playing</p><div class="np-slot" id="npSlot"></div></div>` : ''}
+                <ul class="sys-icons">${SYS.map(a => `<li><button class="gicon sys" type="button" data-app="${a.id}">${a.icon}<span class="gi-name">${esc(a.name)}</span></button></li>`).join('')}</ul>
+              </div>
               <div class="launch" id="rigLaunch" hidden aria-hidden="true"></div>
               <div class="gwin" id="gameOpen" role="dialog" aria-modal="false" aria-labelledby="gwinT" hidden></div>
+              <div class="start-menu" id="startMenu" hidden>
+                <div class="sm-user"><span class="sm-av">R</span><div><b>Reise Young</b><span>Player · Software Engineer</span></div></div>
+                <p class="sm-k">Other Side Quests</p>
+                <ul>${others.map(o => `<li><a href="${esc(o.slug)}.html">${esc(o.title || o.slug)}</a></li>`).join('')}</ul>
+                <p class="sm-k">Leave the PC</p>
+                <ul><li><a href="../index.html">Back to Portfolio</a></li><li><a href="../index.html#contact">Contact Me</a></li></ul>
+              </div>
             </div>
             <div class="taskbar">
-              <span class="tb-start" aria-hidden="true">R</span>
-              <span class="tb-search" aria-hidden="true">Search games</span>
+              <button class="tb-start" id="tbStart" type="button" aria-expanded="false" aria-controls="startMenu" aria-label="Start menu">R</button>
+              <label class="tb-search"><span class="sr">Search games</span><input id="tbSearch" type="search" placeholder="Search games" autocomplete="off"></label>
               <span class="tb-open" id="tbOpen"></span>
               <span class="tb-tray" aria-hidden="true"><i class="tb-wifi"></i><span id="tbClock"></span></span>
             </div>
@@ -75,44 +99,93 @@
         </div>
         <div class="tower" aria-hidden="true"><i class="fan"></i><i class="fan"></i><i class="fan"></i><span class="t-strip"></span></div>
         <div class="kb" aria-hidden="true"></div><div class="mouse" aria-hidden="true"></div>
-      </div></div>`;
-    const box = document.getElementById('gameOpen'), launch = document.getElementById('rigLaunch'), tbOpen = document.getElementById('tbOpen');
-    const icons = [...mount.querySelectorAll('.gicon')], seen = new Set();
+      </div></div>
+      ${(PC.moods || []).length ? `<div class="g-sec rec" aria-labelledby="recH"><div class="gal-head"><h2 id="recH">Ask Me for a Rec</h2><p class="shelf-hint">What are you in the mood for? I'll pick something from my library.</p></div>
+        <div class="rec-moods" role="group" aria-label="Pick a mood">${PC.moods.map((m, i) => `<button class="rec-m" type="button" data-m="${i}">${esc(m.label)}</button>`).join('')}</div>
+        <div class="rec-out" id="recOut" aria-live="polite"></div></div>` : ''}
+      ${(PC.lessons || []).length ? `<div class="g-sec" aria-labelledby="lsH"><div class="gal-head"><h2 id="lsH">What Gaming Taught Me as an Engineer</h2></div>
+        <ul class="lessons">${PC.lessons.map(l => `<li><p class="ls-from">${esc(l.from)}</p><p class="ls-arrow" aria-hidden="true">▼</p><h3>${esc(l.to)}</h3><p>${esc(l.text)}</p></li>`).join('')}</ul></div>` : ''}
+      ${(PC.roadmap || []).length ? `<div class="g-sec" aria-labelledby="rmH"><div class="gal-head"><h2 id="rmH">Quest Line: My First Game</h2><p class="shelf-hint">The road from player to game developer.</p></div>
+        <ol class="roadmap">${PC.roadmap.map((r, i) => `<li class="rm-${esc(r.state)}"><span class="rm-node" aria-hidden="true">${r.state === 'done' ? '✓' : i + 1}</span><div><p class="rm-k">${r.state === 'done' ? 'Cleared' : r.state === 'now' ? 'In Progress' : 'Locked'}</p><h3>${esc(r.step)}</h3><p>${esc(r.text)}</p></div></li>`).join('')}</ol></div>` : ''}`;
+    const $m = sel => mount.querySelector(sel);
+    const box = $m('#gameOpen'), launch = $m('#rigLaunch'), tbOpen = $m('#tbOpen'), menu = $m('#startMenu'), startBtn = $m('#tbStart');
+    const icons = [...mount.querySelectorAll('.gicons .gicon')], seen = new Set();
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const clock = document.getElementById('tbClock');
-    const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+    const clock = $m('#tbClock'), tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
     tick(); setInterval(tick, 30000);
     const unlock = () => { try { const s = new Set(JSON.parse(localStorage.getItem('ry-ach')) || []); s.add('shelf'); localStorage.setItem('ry-ach', JSON.stringify([...s])); } catch {} };
     let lastIcon = null, timer;
-    const close = () => { box.hidden = true; launch.hidden = true; clearTimeout(timer); tbOpen.innerHTML = ''; icons.forEach(b => b.classList.remove('on')); lastIcon?.focus(); };
-    const openWin = i => {
-      const g = SH[i];
-      box.style.setProperty('--sc', g.color); box.style.setProperty('--si', g.ink);
-      box.innerHTML = `<div class="gw-bar"><span class="gw-ic" style="background:${esc(g.color)}"></span><b id="gwinT">${esc(g.title)}</b><span class="gw-dots" aria-hidden="true"><i>—</i><i>▢</i></span><button class="gw-x" type="button" aria-label="Close ${esc(g.title)}">✕</button></div>
-        <div class="gw-body"><div class="go-cover" aria-hidden="true">${svg(g, 'go-art')}<span class="go-stars">★★★★★</span><b>${esc(g.title)}</b><span>${esc(g.genre)}</span></div>
-        <div class="go-body"><p class="go-k">${esc(g.genre)}${g.status ? ` · <span class="go-st">${esc(g.status)}</span>` : ''}</p><h3 class="go-h">${esc(g.title)}</h3>
-        <h4>Why It Stuck With Me</h4><p>${esc(g.why)}</p><h4>What I'd Borrow as a Game Dev</h4><p>${esc(g.borrow)}</p></div></div>`;
+    const allIcons = () => [...mount.querySelectorAll('.gicon')];
+    const close = () => { box.hidden = true; launch.hidden = true; clearTimeout(timer); tbOpen.innerHTML = ''; allIcons().forEach(b => b.classList.remove('on')); lastIcon?.focus(); };
+    const toggleMenu = open => { menu.hidden = !open; startBtn.setAttribute('aria-expanded', open); };
+    const win = (title, color, ink, body, wide) => {
+      toggleMenu(false);
+      box.style.setProperty('--sc', color); box.style.setProperty('--si', ink);
+      box.classList.toggle('app-win', !!wide);
+      box.innerHTML = `<div class="gw-bar"><span class="gw-ic" style="background:${esc(color)}"></span><b id="gwinT">${esc(title)}</b><span class="gw-dots" aria-hidden="true"><i>—</i><i>▢</i></span><button class="gw-x" type="button" aria-label="Close ${esc(title)}">✕</button></div>${body}`;
       launch.hidden = true; box.hidden = false; box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
-      tbOpen.innerHTML = `<span class="tb-app" style="--sc:${esc(g.color)}">${esc(g.short || g.title)}</span>`;
+      tbOpen.innerHTML = `<span class="tb-app" style="--sc:${esc(color)}">${esc(title)}</span>`;
       box.querySelector('.gw-x').addEventListener('click', close);
       box.querySelector('.gw-x').focus({ preventScroll: true });
+    };
+    const openGame = i => {
+      const g = SH[i];
+      win(g.title, g.color, g.ink, `<div class="gw-body"><div class="go-cover" aria-hidden="true">${svg(g, 'go-art')}<span class="go-stars">★★★★★</span><b>${esc(g.title)}</b><span>${esc(g.genre)}</span></div>
+        <div class="go-body"><p class="go-k">${esc(g.genre)}${g.status ? ` · <span class="go-st">${esc(g.status)}</span>` : ''}</p><h3 class="go-h">${esc(g.title)}</h3>
+        <h4>Why It Stuck With Me</h4><p>${esc(g.why)}</p><h4>What I'd Borrow as a Game Dev</h4><p>${esc(g.borrow)}</p></div></div>`);
       seen.add(i); if (seen.size >= 3) unlock();
     };
     const show = i => {
-      const g = SH[i]; lastIcon = icons[i]; clearTimeout(timer);
-      icons.forEach((b, k) => b.classList.toggle('on', k === i));
+      const g = SH[i]; lastIcon = icons[i]; clearTimeout(timer); toggleMenu(false);
+      allIcons().forEach(b => b.classList.toggle('on', b === icons[i]));
       box.hidden = true;
-      if (calm) return openWin(i);
+      if (calm) return openGame(i);
       launch.style.setProperty('--sc', g.color); launch.style.setProperty('--si', g.ink);
       launch.innerHTML = `${svg(g, 'ln-art')}<div class="ln-in"><b>${esc(g.title)}</b><span>Launching…</span><i class="ln-bar"><i></i></i></div>`;
       launch.hidden = false; launch.classList.remove('go'); void launch.offsetWidth; launch.classList.add('go');
-      timer = setTimeout(() => openWin(i), 1100);
+      timer = setTimeout(() => openGame(i), 1100);
+    };
+    const APPS = {
+      devlog: () => win('Roblox Devlog.txt', '#e8f1f4', '#0b2347', `<div class="gw-note"><p class="nt-h"># ${esc(DEV.title)}</p>
+        <p><b>Status:</b> ${esc(DEV.status)} &nbsp; <b>Engine:</b> ${esc(DEV.engine)}</p><p>${esc(DEV.pitch)}</p>
+        <p class="nt-h">## Goals</p><ul>${(DEV.goals || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <p class="nt-h">## Log</p><ul class="nt-log">${(DEV.log || []).map(x => `<li><b>${esc(x.when)}</b> ${esc(x.text)}</li>`).join('')}</ul><span class="nt-caret" aria-hidden="true"></span></div>`, true),
+      stats: () => { const max = Math.max(...ranked.map(k => gc[k]));
+        win('Genre Stats', '#6fb2ff', '#06203f', `<div class="gw-stats"><p class="go-k">What my library looks like, by genre.</p><ul class="bars">${ranked.map(k => `<li><span>${esc(k)}</span><i style="--w:${(gc[k] / max * 100).toFixed(0)}%"><b>${gc[k]}</b></i></li>`).join('')}</ul>
+          <p class="go-k">Status</p><ul class="bars">${[['Playing Now', playing.length], ['Finished', finished], ['In the Library', SH.length]].map(([k, n]) => `<li><span>${k}</span><i style="--w:${(n / SH.length * 100).toFixed(0)}%"><b>${n}</b></i></li>`).join('')}</ul></div>`, true); },
+      bin: () => win('Recycle Bin', '#8fa6b4', '#0b2347', `<div class="gw-bin"><p class="go-k">${BIN.length} items deleted. None of them are coming back.</p><ul>${BIN.map(f => `<li><span class="bf-ic" aria-hidden="true"></span><b>${esc(f.name)}</b><span>${esc(f.note)}</span></li>`).join('')}</ul></div>`, true)
     };
     icons.forEach((b, i) => b.addEventListener('click', () => show(i)));
-    document.getElementById('rigScreen').addEventListener('keydown', e => { if (e.key === 'Escape' && (!box.hidden || !launch.hidden)) close(); });
+    mount.querySelectorAll('.gicon.sys').forEach(b => b.addEventListener('click', () => { lastIcon = b; clearTimeout(timer); allIcons().forEach(x => x.classList.toggle('on', x === b)); APPS[b.dataset.app]?.(); }));
+    startBtn.addEventListener('click', () => toggleMenu(menu.hidden));
+    $m('#rigScreen').addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!menu.hidden) { toggleMenu(false); startBtn.focus(); } else if (!box.hidden || !launch.hidden) close(); });
+    document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && e.target !== startBtn) toggleMenu(false); });
+    // filters + search
+    let filt = 'all';
+    const apply = () => { const q = $m('#tbSearch').value.trim().toLowerCase(); let n = 0;
+      mount.querySelectorAll('.gicons li').forEach(li => { const ok = (filt === 'all' || li.dataset.play === '1') && (!q || li.dataset.name.includes(q)); li.hidden = !ok; n += ok; });
+      $m('#giNone').hidden = n > 0; };
     mount.querySelectorAll('.lib-tabs button').forEach(t => t.addEventListener('click', () => {
-      mount.querySelectorAll('.lib-tabs button').forEach(x => x.setAttribute('aria-selected', x === t));
-      const f = t.dataset.f; mount.querySelectorAll('.gicons li').forEach(li => { li.hidden = f === 'playing' && li.dataset.play !== '1'; });
+      mount.querySelectorAll('.lib-tabs button').forEach(x => x.setAttribute('aria-selected', x === t)); filt = t.dataset.f; apply(); }));
+    $m('#tbSearch').addEventListener('input', apply);
+    // now playing widget
+    const slot = $m('#npSlot');
+    if (slot) { let k = 0; const np = () => { const g = playing[k++ % playing.length];
+        slot.innerHTML = `<button class="np-g" type="button" data-i="${SH.indexOf(g)}" style="--sc:${esc(g.color)};--si:${esc(g.ink)}"><span class="gi-tile">${svg(g, 'gi-art')}</span><span><b>${esc(g.short || g.title)}</b><span>${esc(g.status)}</span></span></button>`;
+        slot.firstChild.addEventListener('click', () => show(+slot.firstChild.dataset.i)); };
+      np(); if (!calm && playing.length > 1) setInterval(() => { if (!slot.contains(document.activeElement)) np(); }, 4000); }
+    // mood-based rec
+    const out = $m('#recOut'); let lastRec = -1;
+    mount.querySelectorAll('.rec-m').forEach(b => b.addEventListener('click', () => {
+      mount.querySelectorAll('.rec-m').forEach(x => x.classList.toggle('on', x === b));
+      const m = PC.moods[+b.dataset.m], pool = SH.map((g, i) => i).filter(i => m.match.some(t => (SH[i].genre || '').includes(t)));
+      if (!pool.length) return;
+      let i = pool[Math.floor(Math.random() * pool.length)]; if (pool.length > 1 && i === lastRec) i = pool[(pool.indexOf(i) + 1) % pool.length]; lastRec = i;
+      const g = SH[i];
+      out.innerHTML = `<div class="rec-card" style="--sc:${esc(g.color)};--si:${esc(g.ink)}"><span class="gi-tile">${svg(g, 'gi-art')}</span><div><p class="go-k">${esc(g.genre)}</p><h3>${esc(g.title)}</h3><p>${esc(g.why)}</p>
+        <button class="btn ghost rec-open" type="button">Launch It on the PC</button> <button class="btn ghost rec-again" type="button">Pick Another</button></div></div>`;
+      out.querySelector('.rec-open').addEventListener('click', () => { $m('.monitor').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); show(i); });
+      out.querySelector('.rec-again').addEventListener('click', () => b.click());
     }));
   }
 }

@@ -248,7 +248,47 @@ window.PORTFOLIO = {
           "Growing up, I was always deep in some game. Gacha games pull me in with their stories and characters, and shooters are what I grew up playing with friends.",
           "These days I play with a second goal in mind: figuring out what makes a game stick, so I can build my own. That starts with the story-driven Roblox game I'm planning now."
         ],
-        shelf: true
+        shelf: true,
+        // Extra apps on the Gaming PC. Edit freely.
+        pc: {
+          devlog: {
+            title: "Untitled Story Game",
+            status: "Planning",
+            engine: "Roblox Studio",
+            pitch: "A story-driven Roblox game. It's my side project to test myself on every part of what makes a game stick.",
+            goals: ["Gameplay that's fun to come back to", "Holding players' attention from the first minute", "A story with characters people care about"],
+            log: [
+              { when: "Dec 2026", text: "Writing the story outline and sketching the main characters." },
+              { when: "Next", text: "Learning Luau scripting and blocking out the first area in Roblox Studio." }
+            ]
+          },
+          // Shown under the PC. Drafts: edit them so they sound like you.
+          lessons: [
+            { from: "Theorycrafting Team Builds", to: "Breaking Problems Down", text: "Planning the right team for a hard fight is a lot like debugging: split the problem into parts, test one change at a time, and keep what works." },
+            { from: "Ranked Matches with Friends", to: "Clear Team Communication", text: "Shooters taught me to give short, clear callouts and stay calm when a round goes wrong. The same habits help in stand-ups and code reviews." },
+            { from: "Story-Driven Games", to: "Caring About the User", text: "The games I remember most made me feel something. I try to build software the same way, thinking about the person on the other side of the screen." }
+          ],
+          roadmap: [
+            { step: "Play and Study", text: "Figure out what makes my favorite games stick.", state: "done" },
+            { step: "Write the Story", text: "Outline the plot and sketch the main characters.", state: "now" },
+            { step: "Learn Roblox Studio", text: "Pick up Luau scripting and the editor.", state: "next" },
+            { step: "First Playable Area", text: "Build one small area that's fun to explore.", state: "next" },
+            { step: "Playtest with Friends", text: "Watch people play, take notes, and fix what's confusing.", state: "next" },
+            { step: "Launch", text: "Publish the first chapter on Roblox.", state: "next" }
+          ],
+          moods: [
+            { label: "A Good Story", match: ["RPG"] },
+            { label: "Competitive", match: ["Shooter"] },
+            { label: "Explore a Big World", match: ["Open-World", "Open World"] },
+            { label: "Build Something", match: ["Sandbox"] }
+          ],
+          bin: [
+            { name: "sleep_schedule.txt", note: "Corrupted after one more match." },
+            { name: "one_more_game.exe", note: "Ran 14 times tonight." },
+            { name: "pity_counter.log", note: "Too painful to keep." },
+            { name: "patience_for_loading_screens.dll", note: "Missing." }
+          ]
+        }
       },
       certifications: {
         headline: "Leveling up outside of class.",
