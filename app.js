@@ -272,7 +272,6 @@
     if (card && stage && fine && !calm) {
       stage.addEventListener('pointermove', e => {
         const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-        card.style.setProperty('--rx', `${(0.5 - y) * 10}deg`); card.style.setProperty('--ry', `${(x - 0.5) * 12}deg`);
         card.style.setProperty('--fx', `${x * 100}%`); card.style.setProperty('--fy', `${y * 100}%`); card.classList.add('tilting');
       });
       stage.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); card.classList.remove('tilting'); });

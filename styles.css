@@ -626,9 +626,9 @@ body::after{opacity:.55;background:
   -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 64.5%,transparent 65.5%,transparent 70%,#000 70.5%,#000 71%,transparent 71.5%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 64.5%,transparent 65.5%,transparent 70%,#000 70.5%,#000 71%,transparent 71.5%);
   animation:raySpin 40s linear infinite}
 .stage-plate{position:absolute;left:8%;right:8%;bottom:0;height:40px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(111,178,255,.55),rgba(31,95,191,.25) 40%,transparent 70%);filter:blur(4px);pointer-events:none}
-.pcard{--rx:0deg;--ry:0deg;--fx:50%;--fy:50%;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.3,1),box-shadow .3s ease;
+.pcard{--rx:0deg;--ry:0deg;--fx:50%;--fy:50%;transition:transform .5s cubic-bezier(.2,.8,.3,1),box-shadow .3s ease;
   box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(242,210,122,.25),0 0 50px rgba(111,178,255,.18);animation:cardFloat 6s ease-in-out infinite}
-.pcard.tilting{transition:transform .08s linear;animation-play-state:paused}
+
 @keyframes cardFloat{50%{translate:0 -8px}}
 .foil{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;mix-blend-mode:color-dodge;opacity:.0;transition:opacity .3s ease;
   background:radial-gradient(circle at var(--fx) var(--fy),rgba(255,255,255,.35),transparent 35%),linear-gradient(115deg,transparent 20%,rgba(111,178,255,.35) 35%,rgba(242,210,122,.35) 50%,rgba(200,140,255,.3) 62%,transparent 78%) var(--fx) var(--fy)/200% 200%}
