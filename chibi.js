@@ -227,5 +227,42 @@ window.CHIBI = (() => {
       <ellipse cx="40" cy="72" rx="10" ry="3" fill="#6fb2ff" opacity=".5" class="pip-jet"/>
     </svg>`;
 
-  return { reise, pip };
+
+  // Original floating companions for the hero background (not based on any specific game character).
+  const cface = (skin, eye) => `<circle cx="50" cy="46" r="24" fill="${skin}"/>
+      <g fill="${eye}"><ellipse cx="41" cy="50" rx="4" ry="5.5"/><ellipse cx="59" cy="50" rx="4" ry="5.5"/></g>
+      <g fill="#fff"><circle cx="42.4" cy="47.8" r="1.6"/><circle cx="60.4" cy="47.8" r="1.6"/></g>
+      <g fill="#f4a3a8" opacity=".6"><ellipse cx="35" cy="57" rx="4" ry="2.2"/><ellipse cx="65" cy="57" rx="4" ry="2.2"/></g>
+      <path d="M46 59 q4 3.5 8 0" stroke="#7a3b3b" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  const party = () => [
+    // Star mage: silver-blue hair, pointed hat, star wand
+    `<svg viewBox="0 0 100 124" aria-hidden="true">
+      <path d="M24 44 q-6 30 6 46 l40 0 q12 -16 6 -46z" fill="#cfe0ff"/>
+      <path d="M34 78 q16 10 32 0 l6 34 q-22 8 -44 0z" fill="#3b4fa8"/><path d="M42 80 l8 8 8 -8" fill="#f2d27a"/>
+      ${cface('#ffe3cf', '#4a6cd4')}
+      <path d="M26 42 q4 -16 24 -18 q20 2 24 18 q-10 -6 -14 -2 q-4 -8 -10 -6 q-6 -2 -10 6 q-6 -4 -14 2z" fill="#dbe8ff"/>
+      <path d="M18 30 q32 -10 64 0 l-8 6 q-24 -6 -48 0z" fill="#26307a"/><path d="M30 28 q14 -34 34 -26 q-6 6 -4 26z" fill="#2f3c94"/>
+      <path d="M58 2 l2.4 5 5.4 .6 -4 3.6 1.2 5.4 -5 -2.8 -4.8 2.8 1 -5.4 -4 -3.6 5.4 -.6z" fill="#f2d27a"/>
+      <path d="M78 64 l2 48" stroke="#a87a4a" stroke-width="3" stroke-linecap="round"/><path d="M79 52 l3 6.5 7 .8 -5.2 4.6 1.5 7 -6.3 -3.6 -6.3 3.6 1.5 -7 -5.2 -4.6 7 -.8z" fill="#f2d27a"/>
+    </svg>`,
+    // Visor gunner: hood, glowing visor, tiny blaster
+    `<svg viewBox="0 0 100 124" aria-hidden="true">
+      <path d="M30 76 q20 -6 40 0 l6 36 q-26 8 -52 0z" fill="#22283a"/><path d="M48 78 h4 v32 h-4z" fill="#6fd3ff" opacity=".7"/>
+      ${cface('#f6d2b8', '#2b2b3a')}
+      <path d="M22 50 q-2 -30 28 -32 q30 2 28 32 q-4 -14 -28 -16 q-24 2 -28 16z" fill="#2c3550"/>
+      <path d="M24 52 q2 18 10 26 l-8 -2 q-6 -10 -2 -24z M76 52 q-2 18 -10 26 l8 -2 q6 -10 2 -24z" fill="#2c3550"/>
+      <rect x="30" y="42" width="40" height="11" rx="5.5" fill="#0d1726"/><rect x="33" y="45" width="34" height="5" rx="2.5" fill="#6fd3ff"/>
+      <path d="M70 90 h18 v6 h-10 v6 h-6z" fill="#8f9bb3"/><rect x="86" y="91" width="4" height="4" fill="#ff6a7a"/>
+    </svg>`,
+    // Lantern fox: fox ears, warm lantern
+    `<svg viewBox="0 0 100 124" aria-hidden="true">
+      <path d="M28 30 l-6 -24 20 14z M72 30 l6 -24 -20 14z" fill="#f08a3c"/><path d="M30 26 l-3 -12 9 7z M70 26 l3 -12 -9 7z" fill="#ffe0c8"/>
+      <path d="M32 78 q18 -6 36 0 l6 34 q-24 8 -48 0z" fill="#f4f1ea"/><path d="M32 80 l18 10 18 -10 -2 8 -16 8 -16 -8z" fill="#c8323c"/>
+      ${cface('#ffe6d4', '#a2502a')}
+      <path d="M26 46 q2 -24 24 -26 q22 2 24 26 q-8 -10 -16 -8 q-4 -6 -8 -2 q-4 -4 -8 2 q-8 -2 -16 8z" fill="#f08a3c"/>
+      <path d="M74 98 q22 -4 18 18 q-14 2 -18 -18z" fill="#f08a3c"/><path d="M86 108 q4 2 6 8 q-6 0 -8 -6z" fill="#fff"/>
+      <path d="M14 78 v10" stroke="#5a4636" stroke-width="2"/><rect x="6" y="88" width="16" height="20" rx="5" fill="#ffd27a"/><rect x="9" y="92" width="10" height="12" rx="3" fill="#fff4c9"/>
+    </svg>`
+  ];
+  return { reise, pip, party };
 })();

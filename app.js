@@ -263,6 +263,8 @@
     if (e.key === 'Tab') { const f = [...ov.querySelectorAll('button')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
   });
 
+  // ---- floating companion chibis in the hero background ----
+  { const f = $('#floaters'); if (f && window.CHIBI?.party) f.innerHTML = window.CHIBI.party().map((svg, i) => `<div class="floater f${i + 1}"><div class="fl-bob">${svg}</div></div>`).join(''); }
   // ---- hero showcase: floating motes + card tilt ----
   { const m = $('#motes'); if (m) { const r = rng('motes'); m.innerHTML = Array.from({ length: 26 }, () => `<i style="left:${(r()*100).toFixed(1)}%;--d:${(6 + r()*10).toFixed(1)}s;--t:${(-r()*14).toFixed(1)}s;--s:${(2 + r()*4).toFixed(1)}px;--x:${((r()-.5)*60).toFixed(0)}px"></i>`).join(''); } }
   { const card = $('#pcard'), stage = $('.pcard-stage');

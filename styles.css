@@ -651,3 +651,16 @@ body::after{opacity:.55;background:
 .banner{background:linear-gradient(120deg,rgba(10,34,48,.5),rgba(18,55,73,.18) 55%,rgba(31,95,191,.12))}
 .pcard-stage{isolation:isolate}
 .hero-ghost{inset:auto 0 3% 0;-webkit-text-stroke:2px rgba(111,178,255,.2)}
+
+/* Floating companion chibis */
+.floaters{position:absolute;inset:0;pointer-events:none;z-index:1}
+.floater{position:absolute;width:clamp(70px,8vw,112px);opacity:.92;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45)) drop-shadow(0 0 14px rgba(111,178,255,.35))}
+.floater::before{content:"";position:absolute;left:50%;top:52%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(111,178,255,.22),transparent 62%);z-index:-1}
+.floater svg{display:block;width:100%;height:auto}
+.fl-bob{animation:flBob var(--fd,7s) ease-in-out infinite}
+.floater.f1{left:44%;top:9%;--fd:7s;rotate:-8deg}
+.floater.f2{left:1.5%;top:30%;--fd:8.5s;rotate:6deg;width:clamp(60px,6.5vw,92px);opacity:.8}
+.floater.f3{left:55%;top:70%;--fd:6.2s;rotate:-4deg;width:clamp(64px,7vw,100px)}
+@keyframes flBob{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(6px,-14px) rotate(3deg)}50%{transform:translate(-4px,-22px) rotate(-2deg)}75%{transform:translate(-8px,-8px) rotate(2deg)}}
+@media(max-width:860px){.floater.f1{left:auto;right:6%;top:2%}.floater.f2{display:none}.floater.f3{left:4%;top:auto;bottom:2%}}
+@media(prefers-reduced-motion:reduce){.fl-bob{animation:none}}
