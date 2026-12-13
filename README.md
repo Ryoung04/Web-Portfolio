@@ -11,7 +11,7 @@ My personal portfolio, built with a gacha-game theme. I'm a Computer Science stu
 - **Warp for a Project.** Pull a random project like a gacha banner, rated 3★ to 5★. Every project is also listed in full below.
 - **About Me and Currently.** Who I am, what got me into CS, and what I'm learning, playing and building right now.
 - **Story So Far.** A timeline from my first AP Computer Science class in 2021 to graduation.
-- **Off the Clock and Snapshots.** Travel, friends, gaming and certifications, each with its own page, plus an auto-sliding photo strip.
+- **Off the Clock.** Travel, friends, gaming and certifications, each with its own page and photos.
 - **Game Shelf** (on the Gaming page). Pull a game off the shelf to see why it stuck with me and what I would borrow from it as a game developer.
 - **Live from GitHub.** Recent pushes and active repos, pulled straight from the GitHub API.
 - **Project Cards and Case Studies.** The BeaconSD case study (2nd Place, SanD Hacks 2026) has its own page.

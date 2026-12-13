@@ -272,7 +272,9 @@ window.PORTFOLIO = {
       borrow: "How fast you can go from an idea to something people can actually play and share." }
   ],
 
-  // Photo strip under "Off the clock". Add or remove entries freely.
+  // Photo library. The Travel and Friends pages use these photos (and their alt text).
+  // Set galleryOnHome: true to show them as a sliding strip on the main page too.
+  galleryOnHome: false,
   gallery: [
     { src: "img/g-snow.jpg", alt: "Reise standing in deep snow by a misty river" },
     { src: "img/g-husky.jpg", alt: "Reise in snow gear taking a selfie with a husky" },
