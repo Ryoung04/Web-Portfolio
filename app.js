@@ -118,7 +118,7 @@
   // ---- experience ----
   $('#timeline').innerHTML = D.experience.map(e => `
     <li><p class="when">${esc(e.dates)}</p>
-      <div><h3>${esc(e.org)}</h3><p class="role">${esc(e.role)}</p>
+      <div><h3>${e.link ? `<a class="org-link" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.org)} <span aria-hidden="true">↗</span></a>` : esc(e.org)}</h3><p class="role">${esc(e.role)}</p>
       <ul>${e.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></li>`).join('');
 
   // ---- skills ----
