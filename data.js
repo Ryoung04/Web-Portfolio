@@ -164,8 +164,8 @@ window.PORTFOLIO = {
     "Fun fact: games are the reason I got into coding. I share more about that in About Me!",
     "If you're curious how I got here, Story So Far walks through it all, starting in 2021.",
     "Lately I've been playing HSR, Valorant and GTA VI. What have you been playing?",
-    "I love exploring new places! Scroll down to Snapshots to see a few of my favorite trips.",
-    "One day I'd love to build game worlds people get lost in. My Roblox game is a first step!",
+    "I love exploring new places! Check out Off the Clock to see a few of my favorite trips.",
+    "One day I'd love to help build game worlds people get lost in, like the ones that got me into coding.",
     "Thanks for hanging out! If you want to chat, come say hi in Contact & Socials."
   ],
 
@@ -185,7 +185,7 @@ window.PORTFOLIO = {
     { when: "Jun 2026", title: "Full-Stack at Electify", text: "Shipped TOTP two-factor auth, a live election observer portal, and configurable referendum thresholds across a FoalTS API and two React apps." },
     { when: "Nov 2026", title: "2nd Place at SanD Hacks", text: "Built the data pipeline and backend for BeaconSD, an accessibility map for wheelchair users, in about 25 hours." },
     { when: "Now", title: "Board Member at Pipeline", text: "Joined the board of a fellow-led community of 50+ undergrads across UCI, UCR and UCLA, planning events that help students in tech land internships." },
-    { when: "2027", title: "Next Chapter", text: "Earning Security+ and AWS Cloud Practitioner, and building my first Roblox game.", future: true },
+    { when: "2027", title: "Next Chapter", text: "Earning Security+ and AWS Cloud Practitioner.", future: true },
     { when: "Jun 2028", title: "B.S. Computer Science, UC Irvine", text: "Expected graduation.", future: true }
   ],
 
@@ -197,11 +197,7 @@ window.PORTFOLIO = {
     paragraphs: [
       "Growing up, I was always deep in some game. Every time I played, it felt like stepping into another world, and I'd find myself genuinely connecting with the characters I was playing as.",
       "Eventually I got curious about the other side of the screen: who builds these worlds, and how? That question is what pulled me into Computer Science. I want to be part of a team that makes games and help build worlds other people can lose themselves in, the same way I did."
-    ],
-    next: {
-      title: "Up Next: My Own Roblox Game",
-      text: "A story-driven game I'm planning now. It's a side project to test myself on every part of what makes a game stick: gameplay that's fun to come back to, holding players' attention, and a story with characters people care about."
-    }
+    ]
   },
 
   // "Currently" card in the About me section. Update the date when you change it.
@@ -246,42 +242,36 @@ window.PORTFOLIO = {
         headline: "Games are what got me into all of this.",
         paragraphs: [
           "Growing up, I was always deep in some game. Gacha games pull me in with their stories and characters, and shooters are what I grew up playing with friends.",
-          "These days I play with a second goal in mind: figuring out what makes a game stick, so I can build my own. That starts with the story-driven Roblox game I'm planning now."
+          "These days I play with a second goal in mind: figuring out what makes a game stick."
         ],
         shelf: true,
         // Extra apps on the Gaming PC. Edit freely.
         pc: {
-          devlog: {
-            title: "Untitled Story Game",
-            status: "Planning",
-            engine: "Roblox Studio",
-            pitch: "A story-driven Roblox game. It's my side project to test myself on every part of what makes a game stick.",
-            goals: ["Gameplay that's fun to come back to", "Holding players' attention from the first minute", "A story with characters people care about"],
-            log: [
-              { when: "Dec 2026", text: "Writing the story outline and sketching the main characters." },
-              { when: "Next", text: "Learning Luau scripting and blocking out the first area in Roblox Studio." }
-            ]
-          },
           // Shown under the PC. Drafts: edit them so they sound like you.
           lessons: [
             { from: "Theorycrafting Team Builds", to: "Breaking Problems Down", text: "Planning the right team for a hard fight is a lot like debugging: split the problem into parts, test one change at a time, and keep what works." },
             { from: "Ranked Matches with Friends", to: "Clear Team Communication", text: "Shooters taught me to give short, clear callouts and stay calm when a round goes wrong. The same habits help in stand-ups and code reviews." },
             { from: "Story-Driven Games", to: "Caring About the User", text: "The games I remember most made me feel something. I try to build software the same way, thinking about the person on the other side of the screen." }
           ],
-          roadmap: [
-            { step: "Play and Study", text: "Figure out what makes my favorite games stick.", state: "done" },
-            { step: "Write the Story", text: "Outline the plot and sketch the main characters.", state: "now" },
-            { step: "Learn Roblox Studio", text: "Pick up Luau scripting and the editor.", state: "next" },
-            { step: "First Playable Area", text: "Build one small area that's fun to explore.", state: "next" },
-            { step: "Playtest with Friends", text: "Watch people play, take notes, and fix what's confusing.", state: "next" },
-            { step: "Launch", text: "Publish the first chapter on Roblox.", state: "next" }
-          ],
+          // "Character Kit": me written up like a game character's skill page. Drafts.
+          kit: {
+            name: "Reise Young",
+            path: "Full-Stack",
+            element: "Blue",
+            skills: [
+              { type: "Basic Attack", name: "Clean Commit", text: "Writes small, readable changes that teammates can review quickly." },
+              { type: "Skill", name: "Debug Sweep", text: "Splits a problem into parts and tests one change at a time until the bug has nowhere left to hide." },
+              { type: "Ultimate", name: "Hackathon Mode", text: "Ships a working product on a deadline. Earned 2nd place at SanD Hacks." },
+              { type: "Talent", name: "Party Buff", text: "Board member at Pipeline. Plans events that help other students go from campus to career." },
+              { type: "Passive", name: "Curious Mind", text: "Always asking how things are built, which is how games led to Computer Science." }
+            ]
+          },
           // "Save Files": your gaming eras, oldest first. games must match titles in the shelf list. Drafts.
           saves: [
             { era: "Handheld Days", games: ["Pokémon (3DS & Switch)", "Terraria"], text: "Where it started: catching everything I could and digging way too deep into worlds I built myself." },
             { era: "Squad Up", games: ["Valorant"], text: "Shooters with friends, the games I grew up playing. This is where I learned to talk through a plan and play as a team." },
             { era: "Story Worlds", games: ["Honkai: Star Rail", "Genshin Impact", "Wuthering Waves", "Omori"], text: "Games that pulled me in with their characters and stories, and made me wonder how people build them." },
-            { era: "Builder Mode", games: ["Roblox"], text: "Now I play with a notebook open, taking notes for the Roblox game I'm planning.", current: true }
+            { era: "Right Now", games: ["Honkai: Star Rail", "Valorant", "Grand Theft Auto VI", "Roblox"], text: "A bit of everything: story games, ranked matches, and hanging out with friends in Roblox.", current: true }
           ],
           bin: [
             { name: "sleep_schedule.txt", note: "Corrupted after one more match." },
@@ -338,8 +328,8 @@ window.PORTFOLIO = {
     { title: "Pokémon (3DS & Switch)", short: "Pokémon", art: "handheld", genre: "Creature-Collecting RPG", status: "Grew Up Playing", color: "#d63a3a", ink: "#ffffff",
       why: "Where it all started. Catching, training and building a team was the first game loop I fell in love with.",
       borrow: "Collecting and team-building that makes every player's journey feel like their own." },
-    { title: "Roblox", art: "blocks", genre: "Sandbox · Creation", status: "Playing and Building", color: "#2c2f36", ink: "#e8f1f4",
-      why: "It's where I play with friends, and where I'm starting to build my own story-driven game.",
+    { title: "Roblox", art: "blocks", genre: "Sandbox · Creation", status: "Playing Now", color: "#2c2f36", ink: "#e8f1f4",
+      why: "It's where I hang out and play with friends, and every game on it feels like someone's idea brought to life.",
       borrow: "How fast you can go from an idea to something people can actually play and share." }
   ],
 

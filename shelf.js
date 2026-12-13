@@ -35,7 +35,7 @@
       <rect x="20" y="180" width="40" height="40" rx="4" fill="${k}" opacity=".4"/><rect x="140" y="40" width="34" height="34" rx="4" fill="${k}" opacity=".35"/><rect x="150" y="170" width="24" height="24" rx="3" fill="${k}" opacity=".25"/>`
   };
   if (mount && SH.length) {
-    const PC = D.about?.pages?.gaming?.pc || {}, DEV = PC.devlog, BIN = PC.bin || [];
+    const PC = D.about?.pages?.gaming?.pc || {}, BIN = PC.bin || [], KIT = PC.kit;
     const others = (D.about?.interests || []).filter(x => x.slug && x.slug !== 'gaming' && D.about?.pages?.[x.slug]);
     const svg = (g, cls) => ART[g.art] ? `<svg class="${cls}" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[g.art](g.ink)}</svg>` : '';
     const isPlay = g => /^playing/i.test(g.status || '');
@@ -45,7 +45,6 @@
     const gc = {}; SH.forEach(g => { const w = bucket(g); gc[w] = (gc[w] || 0) + 1; });
     const ranked = Object.keys(gc).sort((a, b) => gc[b] - gc[a]), top = ranked[0] || '';
     const SYS = [
-      DEV && { id: 'devlog', name: 'Roblox Devlog.txt', icon: '<span class="si si-note"><i></i><i></i><i></i></span>' },
       { id: 'stats', name: 'Genre Stats', icon: '<span class="si si-chart"><i style="--h:80%"></i><i style="--h:45%"></i><i style="--h:60%"></i><i style="--h:30%"></i></span>' },
       BIN.length && { id: 'bin', name: 'Recycle Bin', icon: '<span class="si si-bin"><i></i></span>' }
     ].filter(Boolean);
@@ -106,8 +105,9 @@
           <div class="sv-games">${(v.games || []).map(t => SH.findIndex(g => g.title === t)).filter(i => i > -1).map(i => `<button class="sv-g" type="button" data-i="${i}" title="${esc(SH[i].title)}" aria-label="Launch ${esc(SH[i].title)}" style="--sc:${esc(SH[i].color)};--si:${esc(SH[i].ink)}"><span class="gi-tile">${svg(SH[i], 'gi-art')}</span></button>`).join('')}</div></li>`).join('')}</ol></div>` : ''}
       ${(PC.lessons || []).length ? `<div class="g-sec" aria-labelledby="lsH"><div class="gal-head"><h2 id="lsH">What Gaming Taught Me as an Engineer</h2></div>
         <ul class="lessons">${PC.lessons.map(l => `<li><p class="ls-from">${esc(l.from)}</p><p class="ls-arrow" aria-hidden="true">▼</p><h3>${esc(l.to)}</h3><p>${esc(l.text)}</p></li>`).join('')}</ul></div>` : ''}
-      ${(PC.roadmap || []).length ? `<div class="g-sec" aria-labelledby="rmH"><div class="gal-head"><h2 id="rmH">Quest Line: My First Game</h2><p class="shelf-hint">The road from player to game developer.</p></div>
-        <ol class="roadmap">${PC.roadmap.map((r, i) => `<li class="rm-${esc(r.state)}"><span class="rm-node" aria-hidden="true">${r.state === 'done' ? '✓' : i + 1}</span><div><p class="rm-k">${r.state === 'done' ? 'Cleared' : r.state === 'now' ? 'In Progress' : 'Locked'}</p><h3>${esc(r.step)}</h3><p>${esc(r.text)}</p></div></li>`).join('')}</ol></div>` : ''}`;
+      ${KIT ? `<div class="g-sec" aria-labelledby="kitH"><div class="gal-head"><h2 id="kitH">Character Kit</h2><p class="shelf-hint">If I were a playable character, this is my skill page.</p></div>
+        <div class="kit"><div class="kit-id"><img class="kit-av" src="../img/reise-face.jpg" alt="" width="52" height="52"><div><b>${esc(KIT.name)}</b><span>Path: ${esc(KIT.path)} · Element: ${esc(KIT.element)}</span><span class="kit-stars" aria-label="5 star">★★★★★</span></div></div>
+        <ul class="kit-skills">${(KIT.skills || []).map((k, i) => `<li><span class="ks-ic ks-${i}" aria-hidden="true"></span><div><p class="ks-t">${esc(k.type)}</p><h3>${esc(k.name)}</h3><p>${esc(k.text)}</p></div></li>`).join('')}</ul></div></div>` : ''}`;
     const $m = sel => mount.querySelector(sel);
     const box = $m('#gameOpen'), launch = $m('#rigLaunch'), tbOpen = $m('#tbOpen'), menu = $m('#startMenu'), startBtn = $m('#tbStart');
     const icons = [...mount.querySelectorAll('.gicons .gicon')], seen = new Set();
@@ -147,10 +147,6 @@
       timer = setTimeout(() => openGame(i), 1100);
     };
     const APPS = {
-      devlog: () => win('Roblox Devlog.txt', '#e8f1f4', '#0b2347', `<div class="gw-note"><p class="nt-h"># ${esc(DEV.title)}</p>
-        <p><b>Status:</b> ${esc(DEV.status)} &nbsp; <b>Engine:</b> ${esc(DEV.engine)}</p><p>${esc(DEV.pitch)}</p>
-        <p class="nt-h">## Goals</p><ul>${(DEV.goals || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <p class="nt-h">## Log</p><ul class="nt-log">${(DEV.log || []).map(x => `<li><b>${esc(x.when)}</b> ${esc(x.text)}</li>`).join('')}</ul><span class="nt-caret" aria-hidden="true"></span></div>`, true),
       stats: () => { const max = Math.max(...ranked.map(k => gc[k]));
         win('Genre Stats', '#6fb2ff', '#06203f', `<div class="gw-stats"><p class="go-k">What my library looks like, by genre.</p><ul class="bars">${ranked.map(k => `<li><span>${esc(k)}</span><i style="--w:${(gc[k] / max * 100).toFixed(0)}%"><b>${gc[k]}</b></i></li>`).join('')}</ul>
           <p class="go-k">Status</p><ul class="bars">${[['Playing Now', playing.length], ['Finished', finished], ['In the Library', SH.length]].map(([k, n]) => `<li><span>${k}</span><i style="--w:${(n / SH.length * 100).toFixed(0)}%"><b>${n}</b></i></li>`).join('')}</ul></div>`, true); },
