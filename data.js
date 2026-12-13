@@ -264,8 +264,8 @@ window.PORTFOLIO = {
     }
   },
 
-  // Game Shelf in "Off the Clock". Each entry is a game case on the shelf; click one to open it.
-  // color/ink are the spine colors. Edit the words freely, they're drafts.
+  // Game Library on the Gaming page. Each entry is a game icon on the PC screen; click one to launch it.
+  // color/ink are the icon colors. Edit the words freely, they're drafts.
   shelf: [
     { title: "Honkai: Star Rail", art: "rail", genre: "Turn-Based RPG", status: "Playing Now", color: "#1f3f8f", ink: "#f2d27a",
       why: "The stories and characters are what keep me coming back. Every new update feels like opening the next chapter of a book.",

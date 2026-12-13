@@ -1,4 +1,4 @@
-// Game Shelf: renders window.PORTFOLIO.shelf into #shelfMount. Click a game case to open it.
+// Game Library: renders window.PORTFOLIO.shelf as a gaming PC desktop in #shelfMount. Click a game icon to launch it.
 {
   const D = window.PORTFOLIO || {};
   const SH = D.shelf || [];
@@ -35,30 +35,84 @@
       <rect x="20" y="180" width="40" height="40" rx="4" fill="${k}" opacity=".4"/><rect x="140" y="40" width="34" height="34" rx="4" fill="${k}" opacity=".35"/><rect x="150" y="170" width="24" height="24" rx="3" fill="${k}" opacity=".25"/>`
   };
   if (mount && SH.length) {
-    const hts = [212, 188, 224, 200, 180, 216, 194];
-    mount.innerHTML = `<div class="shelf-wrap">
-      <div class="gal-head"><h2 id="shelfH">Game Shelf</h2><p class="shelf-hint">Pick a game off the shelf.</p></div>
-      <div class="shelf" role="group" aria-labelledby="shelfH">${Array.from({ length: Math.ceil(SH.length / 6) }, (_, r) => `
-        <div class="shelf-row">${SH.slice(r * 6, r * 6 + 6).map((g, j) => { const i = r * 6 + j, lbl = g.short || g.title; return `<button class="spine${lbl.length > 12 ? ' long' : ''}" type="button" data-i="${i}" aria-expanded="false" aria-controls="gameOpen" style="--sc:${esc(g.color)};--si:${esc(g.ink)};--sh:${hts[i % hts.length]}px"><span class="sp-band" aria-hidden="true"></span><span class="sp-t">${esc(lbl)}</span><span class="sr"> (open)</span><span class="sp-star" aria-hidden="true">★</span></button>`; }).join('')}
-          ${r === 0 ? '<span class="bookend" aria-hidden="true"></span><span class="shelf-plant" aria-hidden="true"></span>' : '<span class="bookend" aria-hidden="true"></span><span class="shelf-orb" aria-hidden="true"></span>'}</div>
-        <div class="plank" aria-hidden="true"></div>`).join('')}
-      </div>
-      <div class="game-open" id="gameOpen" hidden></div></div>`;
-    const box = document.getElementById('gameOpen'), spines = [...mount.querySelectorAll('.spine')], seen = new Set();
+    const svg = (g, cls) => ART[g.art] ? `<svg class="${cls}" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[g.art](g.ink)}</svg>` : '';
+    const playing = SH.filter(g => /^playing/i.test(g.status || ''));
+    const finished = SH.filter(g => /finished/i.test(g.status || '')).length;
+    const gc = {}; SH.forEach(g => { const w = (g.genre || '').split(' ').pop(); gc[w] = (gc[w] || 0) + 1; }); const top = Object.keys(gc).sort((a, b) => gc[b] - gc[a])[0] || '';
+    mount.innerHTML = `<div class="rig">
+      <div class="gal-head"><h2 id="rigH">Game Library</h2><p class="shelf-hint">The PC's on. Click a game on the screen to launch it.</p></div>
+      <ul class="rig-stats">
+        <li><b>${SH.length}</b><span>Games in Library</span></li>
+        <li><b>${playing.length}</b><span>Playing Now</span></li>
+        <li><b>${finished}</b><span>Finished</span></li>
+        <li><b>${esc(top)}</b><span>Top Genre</span></li>
+      </ul>
+      <div class="rig-stage">
+        <div class="monitor">
+          <div class="screen" id="rigScreen">
+            <div class="desk-area">
+              <div class="lib-tabs" role="tablist" aria-label="Filter games">
+                <button role="tab" aria-selected="true" data-f="all">All Games <span>${SH.length}</span></button>
+                <button role="tab" aria-selected="false" data-f="playing">Playing Now <span>${playing.length}</span></button>
+              </div>
+              <ul class="gicons" aria-labelledby="rigH">${SH.map((g, i) => `
+                <li data-play="${/^playing/i.test(g.status || '') ? 1 : 0}"><button class="gicon" type="button" data-i="${i}" style="--sc:${esc(g.color)};--si:${esc(g.ink)}">
+                  <span class="gi-tile">${svg(g, 'gi-art')}${/^playing/i.test(g.status || '') ? '<i class="gi-live" title="Playing now"></i>' : ''}</span>
+                  <span class="gi-name">${esc(g.short || g.title)}</span></button></li>`).join('')}
+              </ul>
+              <div class="launch" id="rigLaunch" hidden aria-hidden="true"></div>
+              <div class="gwin" id="gameOpen" role="dialog" aria-modal="false" aria-labelledby="gwinT" hidden></div>
+            </div>
+            <div class="taskbar">
+              <span class="tb-start" aria-hidden="true">R</span>
+              <span class="tb-search" aria-hidden="true">Search games</span>
+              <span class="tb-open" id="tbOpen"></span>
+              <span class="tb-tray" aria-hidden="true"><i class="tb-wifi"></i><span id="tbClock"></span></span>
+            </div>
+          </div>
+          <div class="m-chin" aria-hidden="true"><i></i></div>
+          <div class="m-stand" aria-hidden="true"></div>
+        </div>
+        <div class="tower" aria-hidden="true"><i class="fan"></i><i class="fan"></i><i class="fan"></i><span class="t-strip"></span></div>
+        <div class="kb" aria-hidden="true"></div><div class="mouse" aria-hidden="true"></div>
+      </div></div>`;
+    const box = document.getElementById('gameOpen'), launch = document.getElementById('rigLaunch'), tbOpen = document.getElementById('tbOpen');
+    const icons = [...mount.querySelectorAll('.gicon')], seen = new Set();
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clock = document.getElementById('tbClock');
+    const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+    tick(); setInterval(tick, 30000);
     const unlock = () => { try { const s = new Set(JSON.parse(localStorage.getItem('ry-ach')) || []); s.add('shelf'); localStorage.setItem('ry-ach', JSON.stringify([...s])); } catch {} };
-    const show = i => {
-      const g = SH[i], was = box.dataset.i === String(i) && !box.hidden;
-      spines.forEach((s, k) => { const on = k === i && !was; s.classList.toggle('out', on); s.setAttribute('aria-expanded', on); });
-      if (was) { box.hidden = true; box.dataset.i = ''; return; }
-      box.dataset.i = i; box.style.setProperty('--sc', g.color); box.style.setProperty('--si', g.ink);
-      box.innerHTML = `<div class="go-cover" aria-hidden="true">${ART[g.art] ? `<svg class="go-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice">${ART[g.art](g.ink)}</svg>` : ''}<span class="go-stars">★★★★★</span><b>${esc(g.title)}</b><span>${esc(g.genre)}</span></div>
+    let lastIcon = null, timer;
+    const close = () => { box.hidden = true; launch.hidden = true; clearTimeout(timer); tbOpen.innerHTML = ''; icons.forEach(b => b.classList.remove('on')); lastIcon?.focus(); };
+    const openWin = i => {
+      const g = SH[i];
+      box.style.setProperty('--sc', g.color); box.style.setProperty('--si', g.ink);
+      box.innerHTML = `<div class="gw-bar"><span class="gw-ic" style="background:${esc(g.color)}"></span><b id="gwinT">${esc(g.title)}</b><span class="gw-dots" aria-hidden="true"><i>—</i><i>▢</i></span><button class="gw-x" type="button" aria-label="Close ${esc(g.title)}">✕</button></div>
+        <div class="gw-body"><div class="go-cover" aria-hidden="true">${svg(g, 'go-art')}<span class="go-stars">★★★★★</span><b>${esc(g.title)}</b><span>${esc(g.genre)}</span></div>
         <div class="go-body"><p class="go-k">${esc(g.genre)}${g.status ? ` · <span class="go-st">${esc(g.status)}</span>` : ''}</p><h3 class="go-h">${esc(g.title)}</h3>
-        <h4>Why It Stuck With Me</h4><p>${esc(g.why)}</p><h4>What I'd Borrow as a Game Dev</h4><p>${esc(g.borrow)}</p>
-        <button class="go-close btn ghost" type="button">Put It Back</button></div>`;
-      box.hidden = false; box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
-      box.querySelector('.go-close').addEventListener('click', () => { show(i); spines[i].focus(); });
+        <h4>Why It Stuck With Me</h4><p>${esc(g.why)}</p><h4>What I'd Borrow as a Game Dev</h4><p>${esc(g.borrow)}</p></div></div>`;
+      launch.hidden = true; box.hidden = false; box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+      tbOpen.innerHTML = `<span class="tb-app" style="--sc:${esc(g.color)}">${esc(g.short || g.title)}</span>`;
+      box.querySelector('.gw-x').addEventListener('click', close);
+      box.querySelector('.gw-x').focus({ preventScroll: true });
       seen.add(i); if (seen.size >= 3) unlock();
     };
-    spines.forEach((s, i) => s.addEventListener('click', () => show(i)));
+    const show = i => {
+      const g = SH[i]; lastIcon = icons[i]; clearTimeout(timer);
+      icons.forEach((b, k) => b.classList.toggle('on', k === i));
+      box.hidden = true;
+      if (calm) return openWin(i);
+      launch.style.setProperty('--sc', g.color); launch.style.setProperty('--si', g.ink);
+      launch.innerHTML = `${svg(g, 'ln-art')}<div class="ln-in"><b>${esc(g.title)}</b><span>Launching…</span><i class="ln-bar"><i></i></i></div>`;
+      launch.hidden = false; launch.classList.remove('go'); void launch.offsetWidth; launch.classList.add('go');
+      timer = setTimeout(() => openWin(i), 1100);
+    };
+    icons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    document.getElementById('rigScreen').addEventListener('keydown', e => { if (e.key === 'Escape' && (!box.hidden || !launch.hidden)) close(); });
+    mount.querySelectorAll('.lib-tabs button').forEach(t => t.addEventListener('click', () => {
+      mount.querySelectorAll('.lib-tabs button').forEach(x => x.setAttribute('aria-selected', x === t));
+      const f = t.dataset.f; mount.querySelectorAll('.gicons li').forEach(li => { li.hidden = f === 'playing' && li.dataset.play !== '1'; });
+    }));
   }
 }

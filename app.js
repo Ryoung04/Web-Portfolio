@@ -172,7 +172,7 @@
     ['five', 'Lucky Star', 'Pulled a 5-star project'],
     ['all', 'Full Collection', 'Pulled every project'],
     ['read', 'Researcher', 'Opened a project\'s details'],
-    ['shelf', 'Game Night', 'Pulled 3 games off the shelf'],
+    ['shelf', 'Game Night', 'Launched 3 games on the Gaming PC'],
     ['explore', 'Explorer', 'Made it to Contact & Socials']
   ];
   const got = new Set(load('ry-ach', []));
