@@ -243,7 +243,10 @@
     const p = bag.pop();
     const c = p.rarity >= 5 ? '#f2d27a' : p.rarity == 3 ? '#7fd3e6' : '#8fb8ff';
     const st = ov.querySelector('.streaks');
-    st.innerHTML = Array.from({length: 36}, (_, i) => `<i style="--a:${i*10 + Math.random()*8}deg;--c:${c};animation-delay:${(Math.random()*.25).toFixed(2)}s"></i>`).join('') + `<div class="flash" style="--c:${c}"></div>`;
+    const lines = Array.from({length: 64}, (_, i) => { const late = i % 2; return `<i style="--a:${(Math.random()*360).toFixed(0)}deg;--c:${late ? c : '#e8f1f4'};--w:${(1 + Math.random()*2).toFixed(1)}px;animation-delay:${(late ? .55 + Math.random()*.6 : Math.random()*.6).toFixed(2)}s"></i>`; }).join('');
+    st.style.setProperty('--c', c);
+    st.innerHTML = lines + `<svg class="sigil" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" class="sg1"/><circle cx="100" cy="100" r="74" class="sg2"/><circle cx="100" cy="100" r="56" class="sg3"/><path class="sg4" d="M100 8 L108 92 L192 100 L108 108 L100 192 L92 108 L8 100 L92 92Z"/></svg><div class="orb"></div><div class="shock"></div><div class="flash"></div>`;
+    ov.classList.remove('play', 'skipped'); void ov.offsetWidth; ov.classList.add('play');
     pulls++; const isNew = !seen.has(p.id); seen.add(p.id); save('ry-seen', [...seen]);
     $('#ovMeta').innerHTML = `Pull #${pulls}${isNew ? ' <b class="new">NEW!</b>' : ''}`;
     unlock('first'); if (p.rarity >= 5) unlock('five'); if (D.projects.every(x => seen.has(x.id))) unlock('all');
@@ -257,6 +260,7 @@
   const close = () => { ov.hidden = true; document.body.style.overflow = ''; lastFocus?.focus(); };
   $('#warpBtn').addEventListener('click', open);
   $('#againBtn').addEventListener('click', pull);
+  ov.addEventListener('click', e => { if (!e.target.closest('button, .card')) { ov.classList.add('skipped'); $('#againBtn').focus(); } });
   $('#closeBtn').addEventListener('click', close);
   ov.addEventListener('keydown', e => {
     if (e.key === 'Escape') close();

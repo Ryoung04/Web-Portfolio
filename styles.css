@@ -666,3 +666,41 @@ body::after{opacity:.55;background:
 .chat-hint.gone{opacity:0;animation:none}
 @keyframes hintPulse{50%{translate:0 -4px;box-shadow:0 8px 20px rgba(242,210,122,.45)}}
 @media(prefers-reduced-motion:reduce){.chat-hint{animation:none}}
+
+/* ===== warp sequence v2 (slower, ~2.8s) ===== */
+.warp-ov{background:radial-gradient(circle at 50% 50%,#0c2a44 0%,#040e14 70%)}
+.streaks i{width:var(--w,2px);height:160px;border-radius:2px;animation:none}
+.warp-ov.play .streaks i{animation:fly2 1.5s cubic-bezier(.55,0,.9,.6) forwards}
+@keyframes fly2{0%{opacity:0;transform:rotate(var(--a)) translateY(10px) scaleY(.1)}25%{opacity:.9}100%{opacity:0;transform:rotate(var(--a)) translateY(75vmax) scaleY(2.2)}}
+.sigil{position:absolute;left:50%;top:50%;width:min(70vmin,460px);translate:-50% -50%;opacity:0;overflow:visible}
+.sigil circle,.sigil path{fill:none;stroke:#e8f1f4;stroke-width:1.2;transform-origin:100px 100px;transition:stroke .4s}
+.sigil .sg1{stroke-dasharray:3 9}.sigil .sg2{stroke-dasharray:40 12 6 12;stroke-width:2}.sigil .sg3{stroke-dasharray:1 5;stroke-width:3}.sigil .sg4{stroke-width:1;opacity:.7}
+.warp-ov.play .sigil{animation:sigil 2.1s ease-in-out forwards}
+.warp-ov.play .sigil .sg1{animation:spin 3s linear infinite,tint 2s forwards}
+.warp-ov.play .sigil .sg2{animation:spin 2.2s linear infinite reverse,tint 2s forwards}
+.warp-ov.play .sigil .sg3{animation:spin 4s linear infinite,tint 2s forwards}
+.warp-ov.play .sigil .sg4{animation:spin 6s linear infinite,tint 2s forwards}
+@keyframes sigil{0%{opacity:0;scale:.4}20%{opacity:.9}75%{opacity:1;scale:1}88%{opacity:1;scale:.55}100%{opacity:0;scale:1.6}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes tint{0%,45%{stroke:#e8f1f4}60%,100%{stroke:var(--c)}}
+.orb{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 30px 10px var(--c),0 0 80px 30px color-mix(in srgb,var(--c) 50%,transparent);opacity:0}
+.warp-ov.play .orb{animation:orb 2.05s ease-in forwards}
+@keyframes orb{0%,25%{opacity:0;scale:.2}60%{opacity:1;scale:1}88%{opacity:1;scale:2.4}100%{opacity:0;scale:5}}
+.shock{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid var(--c);opacity:0}
+.warp-ov.play .shock{animation:shock .8s 1.85s ease-out forwards}
+@keyframes shock{0%{opacity:1;scale:1}100%{opacity:0;scale:28;border-width:1px}}
+.flash{background:radial-gradient(circle,#fff 0%,var(--c) 45%,transparent 80%);animation:none}
+.warp-ov.play .flash{animation:flash2 .9s 1.75s ease-out forwards}
+@keyframes flash2{0%{opacity:0}20%{opacity:.85}100%{opacity:0}}
+.ov-in .card,.ov-meta,.ov-actions{animation:none}
+.warp-ov.play .ov-in .card{animation:cardIn .8s 1.95s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes cardIn{0%{opacity:0;transform:perspective(900px) rotateY(85deg) scale(.7)}60%{opacity:1}100%{opacity:1;transform:none}}
+.warp-ov.play .ov-in .card .rar{display:inline-block;opacity:0;animation:starPop .45s 2.6s ease-out forwards}
+@keyframes starPop{0%{opacity:0;scale:.3;filter:drop-shadow(0 0 0 var(--c))}60%{opacity:1;scale:1.35;filter:drop-shadow(0 0 10px #f2d27a)}100%{opacity:1;scale:1}}
+.warp-ov.play .ov-meta{animation:reveal .4s 2.7s forwards}
+.warp-ov.play .ov-actions{animation:reveal .4s 2.9s forwards}
+.warp-ov.play:not(.skipped)::after{content:"Click anywhere to skip";position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.08em;color:#a9c0c9;opacity:0;animation:hintFade 2.6s forwards}
+@keyframes hintFade{0%,20%{opacity:0}35%,85%{opacity:.8}100%{opacity:0}}
+.warp-ov.skipped .streaks{display:none}
+.warp-ov.skipped .ov-in .card,.warp-ov.skipped .ov-meta,.warp-ov.skipped .ov-actions,.warp-ov.skipped .ov-in .card .rar{animation:none!important;opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.warp-ov .ov-in .card,.warp-ov .ov-meta,.warp-ov .ov-actions,.warp-ov .ov-in .card .rar{animation:none!important;opacity:1!important;transform:none!important}}
