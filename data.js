@@ -121,10 +121,11 @@ window.PORTFOLIO = {
       org: "Pipeline",
       link: "https://pipelineco.org/",
       role: "Board Member, Logistics Team",
-      dates: "Current",
+      dates: "2026 – Present",
       points: [
-        "Plan and run events for a student organization that helps college students at UCI, UCR and UCLA prepare for and land internships.",
-        "Coordinate event logistics with the board, and will join the Fellowship program to mentor fellow students through the internship process."
+        "Board member for Pipeline, a free, fellow-led community of 50+ undergrads across UCI, UCR and UCLA that helps underrepresented students in tech go from campus to career.",
+        "Plan and run community events on the logistics team, coordinating with the board on scheduling, venues and turnout.",
+        "Joining the Fellowship program to support fellow students with resume reviews, mock interviews and internship strategy."
       ]
     },
     {
@@ -183,7 +184,7 @@ window.PORTFOLIO = {
     { when: "Dec 2023", title: "First Internship: MyCentrality", text: "Web Design Intern. Redesigned navigation flows that cut user steps by 40% and refactored 50+ pages in Figma with a team of 7." },
     { when: "Jun 2026", title: "Full-Stack at Electify", text: "Shipped TOTP two-factor auth, a live election observer portal, and configurable referendum thresholds across a FoalTS API and two React apps." },
     { when: "Nov 2026", title: "2nd Place at SanD Hacks", text: "Built the data pipeline and backend for BeaconSD, an accessibility map for wheelchair users, in about 25 hours." },
-    { when: "Now", title: "Board Member at Pipeline", text: "Planning events on the logistics team for a student org that helps UCI, UCR and UCLA students land internships." },
+    { when: "Now", title: "Board Member at Pipeline", text: "Joined the board of a fellow-led community of 50+ undergrads across UCI, UCR and UCLA, planning events that help students in tech land internships." },
     { when: "2027", title: "Next Chapter", text: "Earning Security+ and AWS Cloud Practitioner, and building my first Roblox game.", future: true },
     { when: "Jun 2028", title: "B.S. Computer Science, UC Irvine", text: "Expected graduation.", future: true }
   ],
