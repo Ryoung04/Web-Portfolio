@@ -262,4 +262,18 @@
     if (e.key === 'Escape') close();
     if (e.key === 'Tab') { const f = [...ov.querySelectorAll('button')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
   });
+
+  // ---- hero showcase: floating motes + card tilt ----
+  { const m = $('#motes'); if (m) { const r = rng('motes'); m.innerHTML = Array.from({ length: 26 }, () => `<i style="left:${(r()*100).toFixed(1)}%;--d:${(6 + r()*10).toFixed(1)}s;--t:${(-r()*14).toFixed(1)}s;--s:${(2 + r()*4).toFixed(1)}px;--x:${((r()-.5)*60).toFixed(0)}px"></i>`).join(''); } }
+  { const card = $('#pcard'), stage = $('.pcard-stage');
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (card && stage && fine && !calm) {
+      stage.addEventListener('pointermove', e => {
+        const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+        card.style.setProperty('--rx', `${(0.5 - y) * 10}deg`); card.style.setProperty('--ry', `${(x - 0.5) * 12}deg`);
+        card.style.setProperty('--fx', `${x * 100}%`); card.style.setProperty('--fy', `${y * 100}%`); card.classList.add('tilting');
+      });
+      stage.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); card.classList.remove('tilting'); });
+    }
+  }
 }
