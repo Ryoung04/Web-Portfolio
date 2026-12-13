@@ -199,7 +199,7 @@
     $('#chibiBtn').innerHTML = K.reise();
     let li = 0, bt;
     $('#chibiBtn').addEventListener('click', () => {
-      const b = $('#bubble'); b.textContent = D.chibiLines[li++ % D.chibiLines.length]; b.classList.add('show');
+      const b = $('#bubble'); b.textContent = D.chibiLines[li++ % D.chibiLines.length]; b.classList.add('show'); $('#chatHint')?.classList.add('gone');
       clearTimeout(bt); bt = setTimeout(() => b.classList.remove('show'), 4500); unlock('hi');
     });
     // Pip
@@ -265,16 +265,6 @@
 
   // ---- floating companion chibis in the hero background ----
   { const f = $('#floaters'); if (f && window.CHIBI?.party) f.innerHTML = window.CHIBI.party().map((svg, i) => `<div class="floater f${i + 1}"><div class="fl-bob">${svg}</div></div>`).join(''); }
-  // ---- hero showcase: floating motes + card tilt ----
+  // ---- hero showcase: floating motes ----
   { const m = $('#motes'); if (m) { const r = rng('motes'); m.innerHTML = Array.from({ length: 26 }, () => `<i style="left:${(r()*100).toFixed(1)}%;--d:${(6 + r()*10).toFixed(1)}s;--t:${(-r()*14).toFixed(1)}s;--s:${(2 + r()*4).toFixed(1)}px;--x:${((r()-.5)*60).toFixed(0)}px"></i>`).join(''); } }
-  { const card = $('#pcard'), stage = $('.pcard-stage');
-    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (card && stage && fine && !calm) {
-      stage.addEventListener('pointermove', e => {
-        const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-        card.style.setProperty('--fx', `${x * 100}%`); card.style.setProperty('--fy', `${y * 100}%`); card.classList.add('tilting');
-      });
-      stage.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); card.classList.remove('tilting'); });
-    }
-  }
 }

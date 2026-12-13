@@ -630,11 +630,6 @@ body::after{opacity:.55;background:
   box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(242,210,122,.25),0 0 50px rgba(111,178,255,.18);animation:cardFloat 6s ease-in-out infinite}
 
 @keyframes cardFloat{50%{translate:0 -8px}}
-.foil{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;mix-blend-mode:color-dodge;opacity:.0;transition:opacity .3s ease;
-  background:radial-gradient(circle at var(--fx) var(--fy),rgba(255,255,255,.35),transparent 35%),linear-gradient(115deg,transparent 20%,rgba(111,178,255,.35) 35%,rgba(242,210,122,.35) 50%,rgba(200,140,255,.3) 62%,transparent 78%) var(--fx) var(--fy)/200% 200%}
-.pcard.tilting .foil{opacity:.55}
-.pcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.10) 48%,transparent 60%) -150% 0/250% 100% no-repeat;animation:cardSheen 7s ease-in-out infinite}
-@keyframes cardSheen{0%,60%{background-position:-150% 0}100%{background-position:150% 0}}
 @media(max-width:860px){.hero-ghost{font-size:clamp(80px,26vw,160px);inset:auto 0 2% 0}.slash{display:none}}
 @media(prefers-reduced-motion:reduce){.motes{display:none}.stage-ring,.pcard,.pcard::after{animation:none}}
 
@@ -664,3 +659,10 @@ body::after{opacity:.55;background:
 @keyframes flBob{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(6px,-14px) rotate(3deg)}50%{transform:translate(-4px,-22px) rotate(-2deg)}75%{transform:translate(-8px,-8px) rotate(2deg)}}
 @media(max-width:860px){.floater.f1{left:auto;right:6%;top:2%}.floater.f2{display:none}.floater.f3{left:4%;top:auto;bottom:2%}}
 @media(prefers-reduced-motion:reduce){.fl-bob{animation:none}}
+
+/* chat hint on the chibi */
+.chat-hint{position:absolute;right:4%;top:12px;z-index:2;font:600 12.5px/1 var(--head);letter-spacing:.02em;color:#0b2347;background:#f2d27a;padding:8px 11px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.3);pointer-events:none;animation:hintPulse 2.2s ease-in-out infinite;transition:opacity .25s}
+.chat-hint::after{content:"";position:absolute;right:78px;bottom:-5px;width:10px;height:10px;background:#f2d27a;rotate:45deg}
+.chat-hint.gone{opacity:0;animation:none}
+@keyframes hintPulse{50%{translate:0 -4px;box-shadow:0 8px 20px rgba(242,210,122,.45)}}
+@media(prefers-reduced-motion:reduce){.chat-hint{animation:none}}
