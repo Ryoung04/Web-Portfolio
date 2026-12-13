@@ -276,11 +276,12 @@ window.PORTFOLIO = {
             { step: "Playtest with Friends", text: "Watch people play, take notes, and fix what's confusing.", state: "next" },
             { step: "Launch", text: "Publish the first chapter on Roblox.", state: "next" }
           ],
-          moods: [
-            { label: "A Good Story", match: ["RPG"] },
-            { label: "Competitive", match: ["Shooter"] },
-            { label: "Explore a Big World", match: ["Open-World", "Open World"] },
-            { label: "Build Something", match: ["Sandbox"] }
+          // "Save Files": your gaming eras, oldest first. games must match titles in the shelf list. Drafts.
+          saves: [
+            { era: "Handheld Days", games: ["Pokémon (3DS & Switch)", "Terraria"], text: "Where it started: catching everything I could and digging way too deep into worlds I built myself." },
+            { era: "Squad Up", games: ["Valorant"], text: "Shooters with friends, the games I grew up playing. This is where I learned to talk through a plan and play as a team." },
+            { era: "Story Worlds", games: ["Honkai: Star Rail", "Genshin Impact", "Wuthering Waves", "Omori"], text: "Games that pulled me in with their characters and stories, and made me wonder how people build them." },
+            { era: "Builder Mode", games: ["Roblox"], text: "Now I play with a notebook open, taking notes for the Roblox game I'm planning.", current: true }
           ],
           bin: [
             { name: "sleep_schedule.txt", note: "Corrupted after one more match." },

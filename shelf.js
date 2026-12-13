@@ -100,9 +100,10 @@
         <div class="tower" aria-hidden="true"><i class="fan"></i><i class="fan"></i><i class="fan"></i><span class="t-strip"></span></div>
         <div class="kb" aria-hidden="true"></div><div class="mouse" aria-hidden="true"></div>
       </div></div>
-      ${(PC.moods || []).length ? `<div class="g-sec rec" aria-labelledby="recH"><div class="gal-head"><h2 id="recH">Ask Me for a Rec</h2><p class="shelf-hint">What are you in the mood for? I'll pick something from my library.</p></div>
-        <div class="rec-moods" role="group" aria-label="Pick a mood">${PC.moods.map((m, i) => `<button class="rec-m" type="button" data-m="${i}">${esc(m.label)}</button>`).join('')}</div>
-        <div class="rec-out" id="recOut" aria-live="polite"></div></div>` : ''}
+      ${(PC.saves || []).length ? `<div class="g-sec" aria-labelledby="svH"><div class="gal-head"><h2 id="svH">Save Files</h2><p class="shelf-hint">My gaming eras, from the first save to now. Click a game to launch it.</p></div>
+        <ol class="saves">${PC.saves.map((v, n) => `<li class="save${v.current ? ' cur' : ''}"><div class="sv-top"><span class="sv-slot">Save ${String(n + 1).padStart(2, '0')}</span>${v.current ? '<span class="sv-cur">Current Save</span>' : ''}</div>
+          <h3>${esc(v.era)}</h3><p>${esc(v.text)}</p>
+          <div class="sv-games">${(v.games || []).map(t => SH.findIndex(g => g.title === t)).filter(i => i > -1).map(i => `<button class="sv-g" type="button" data-i="${i}" title="${esc(SH[i].title)}" aria-label="Launch ${esc(SH[i].title)}" style="--sc:${esc(SH[i].color)};--si:${esc(SH[i].ink)}"><span class="gi-tile">${svg(SH[i], 'gi-art')}</span></button>`).join('')}</div></li>`).join('')}</ol></div>` : ''}
       ${(PC.lessons || []).length ? `<div class="g-sec" aria-labelledby="lsH"><div class="gal-head"><h2 id="lsH">What Gaming Taught Me as an Engineer</h2></div>
         <ul class="lessons">${PC.lessons.map(l => `<li><p class="ls-from">${esc(l.from)}</p><p class="ls-arrow" aria-hidden="true">▼</p><h3>${esc(l.to)}</h3><p>${esc(l.text)}</p></li>`).join('')}</ul></div>` : ''}
       ${(PC.roadmap || []).length ? `<div class="g-sec" aria-labelledby="rmH"><div class="gal-head"><h2 id="rmH">Quest Line: My First Game</h2><p class="shelf-hint">The road from player to game developer.</p></div>
@@ -174,18 +175,6 @@
         slot.innerHTML = `<button class="np-g" type="button" data-i="${SH.indexOf(g)}" style="--sc:${esc(g.color)};--si:${esc(g.ink)}"><span class="gi-tile">${svg(g, 'gi-art')}</span><span><b>${esc(g.short || g.title)}</b><span>${esc(g.status)}</span></span></button>`;
         slot.firstChild.addEventListener('click', () => show(+slot.firstChild.dataset.i)); };
       np(); if (!calm && playing.length > 1) setInterval(() => { if (!slot.contains(document.activeElement)) np(); }, 4000); }
-    // mood-based rec
-    const out = $m('#recOut'); let lastRec = -1;
-    mount.querySelectorAll('.rec-m').forEach(b => b.addEventListener('click', () => {
-      mount.querySelectorAll('.rec-m').forEach(x => x.classList.toggle('on', x === b));
-      const m = PC.moods[+b.dataset.m], pool = SH.map((g, i) => i).filter(i => m.match.some(t => (SH[i].genre || '').includes(t)));
-      if (!pool.length) return;
-      let i = pool[Math.floor(Math.random() * pool.length)]; if (pool.length > 1 && i === lastRec) i = pool[(pool.indexOf(i) + 1) % pool.length]; lastRec = i;
-      const g = SH[i];
-      out.innerHTML = `<div class="rec-card" style="--sc:${esc(g.color)};--si:${esc(g.ink)}"><span class="gi-tile">${svg(g, 'gi-art')}</span><div><p class="go-k">${esc(g.genre)}</p><h3>${esc(g.title)}</h3><p>${esc(g.why)}</p>
-        <button class="btn ghost rec-open" type="button">Launch It on the PC</button> <button class="btn ghost rec-again" type="button">Pick Another</button></div></div>`;
-      out.querySelector('.rec-open').addEventListener('click', () => { $m('.monitor').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); show(i); });
-      out.querySelector('.rec-again').addEventListener('click', () => b.click());
-    }));
+    mount.querySelectorAll('.sv-g').forEach(b => b.addEventListener('click', () => { $m('.monitor').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); show(+b.dataset.i); }));
   }
 }
